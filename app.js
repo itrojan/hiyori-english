@@ -94,7 +94,7 @@ function catalog(){
 }
 function courseHead(){
  const c=C()
- $('#banner').innerHTML=`<div class="title"><div class="tag"><b>第 ${pad(state.id+1)} 课</b> <span>${titles[volume]} · ${names[volume]}</span></div><h1 lang="en" class="${c.en.length>22?'long':''}">${esc(c.en)}</h1><div class="translation">${esc(c.zh)}${speak('title',c.en)}</div></div>`+btn('materials',icon('book',16)+'我的教材','material')
+ $('#banner').innerHTML=`<div class="title"><div class="tag"><b>第 ${pad(state.id+1)} 课</b> <span>${titles[volume]} · ${names[volume]}</span></div><h1 lang="en" class="${c.en.length>22?'long':''}">${esc(c.en)}</h1><div class="translation">${esc(c.zh)}${speak('title',c.en)}</div></div>`+btn('materials',icon('book',16)+(library.size?'四册教材':'我的教材'),'material')
  $('#tabs').innerHTML=tabs.map((t,i)=>btn('tab:'+i,icon(symbols[i],18)+t+(i<3?'<small>'+[c.w,lines(),c.g][i].length+'</small>':''),'tab '+(state.tab===i?'active':''))).join('')+btn('done',icon('done',17)+(has('done',state.id)?'已学完':'标记学完'),'finish '+(has('done',state.id)?'green':''))
 }
 function render(){
@@ -110,6 +110,10 @@ function render(){
 }
 function paintContent(){$('#content').innerHTML=[wordPage,textPage,grammarPage,exercisePage,cardPage,quizPage][state.tab]();highlight()}
 function showCurrent(){const el=$('#catalog .selected');if(el)$('#catalog').scrollTop=Math.max(0,el.offsetTop-115)}
+function switchBook(v){
+ const keepReading=library.size&&state.tab===1
+ go(v,states[v].id,keepReading?1:states[v].tab)
+}
 function go(v,l,t,target){
  closePanel();stop();cancelMic();document.body.classList.remove('navopen')
  const change=v!==volume||l!==state.id

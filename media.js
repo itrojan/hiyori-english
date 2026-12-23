@@ -2,10 +2,19 @@
 'use strict'
 const resources=new Map()
 const lessonKey=()=>volume+'-'+state.id
-const local=()=>resources.get(lessonKey())
+const individual=()=>resources.get(lessonKey())
+function local(){
+ const m=individual()
+ if(m?.on)return m
+ const row=packOn&&packed()
+ if(!row)return m
+ if(!row.audio)row.audio=URL.createObjectURL(row.blob)
+ row.on=true
+ return row
+}
 const usingLocal=()=>!!(local()?.on&&local().lines?.length)
 const lines=()=>usingLocal()?local().lines:C().text
-const localAudioTag=()=>local()?.on&&local().audio?'<div class="sectionHead">'+btn('localTrack',icon('play',14)+'播放本机录音','outline')+'<small>'+(usingLocal()&&lines().some(a=>a[2]!=null)?'字幕已关联原声':'无时间戳，单句使用合成发音')+'</small></div>':''
+const localAudioTag=()=>local()?.packed?'':local()?.on&&local().audio?'<div class="sectionHead">'+btn('localTrack',icon('play',14)+'播放本机录音','outline')+'<small>'+(usingLocal()&&lines().some(a=>a[2]!=null)?'字幕已关联原声':'无时间戳，单句使用合成发音')+'</small></div>':''
 let queue=[],at=0,paused=false,run=0,nextTimer,clipAudio,rec,stream,voiceURL,recToken=0,speech
 const player=$('#player')
 function stop(){
@@ -38,15 +47,31 @@ function playAll(tag,index){
  }
  const m=local()
  if(m?.on&&m.audio&&!usingLocal()&&!tag)return start([{s:'本机录音',src:m.audio,t:0}])
- const list=lines().map(([s,zh,t],i)=>({s,tag:'s'+i,...(usingLocal()&&m.audio&&t!=null?{src:m.audio,t,end:m.lines[i+1]?.[2]}:{})}))
+ const list=lines().map(([s,zh,t],i)=>({s,tag:'s'+i,...(usingLocal()&&m.audio&&t!=null?{src:m.audio,t,end:m.lines[i+1]?.[2]??m.end}:{})}))
  start(list,index||0)
+}
+function fullTrack(){
+ const m=local()
+ start([{s:'完整录音',src:m.audio,t:0,follow:usingLocal()&&m.lines.every(a=>a[2]!=null)?m.lines:null}])
+}
+function followLine(entry,time){
+ if(!entry.follow)return
+ const i=entry.follow.findLastIndex(row=>row[2]<=time)
+ if(i===entry.index)return
+ entry.index=i;entry.tag=i<0?null:'s'+i
+ entry.s=i<0?'完整录音 · 开场':entry.follow[i][0]
+ const title=$('.playingTitle b')
+ if(title)title.textContent=blind?'盲听中':entry.s
+ highlight(true)
 }
 function playerBar(){
  if(!queue.length)return
  player.hidden=false
- player.innerHTML=`<div class="playingTitle"><small>${at+1} / ${queue.length} · ${queue[at].src?'本机录音':accents[state.accent]+'合成朗读'}</small><b>${esc(blind||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
+ const slider=player.querySelector('input[type=range]')
+ player.innerHTML=`<div class="playingTitle"><small>${queue[at].follow?'完整录音':(at+1)+' / '+queue.length+' · '+(queue[at].src?'配套录音':accents[state.accent]+'合成朗读')}</small><b>${esc(blind||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
  <div class="transport">${ib('prev','prev','上一条')+ib('pause',paused?'play':'pause',paused?'继续':'暂停','playPause',17)+ib('next','next','下一条')}</div>
  <div class="playTools">${mode()}${speed()}${ib('stop','close','停止播放')}</div>`
+ if(slider&&clipAudio)$('.playingTitle').append(slider)
 }
 function playItem(){
  const entry=queue[at];if(!entry)return stop()
@@ -55,22 +80,25 @@ function playItem(){
  if(clipAudio){clearInterval(clipAudio.poll);clipAudio.pause();clipAudio=null}
  playerBar();highlight(true)
  let ended=false
- const fail=()=>{if(token!==run)return;stop();toast('未能朗读，请检查设备的英语语音或切换口音重试')}
+ const fail=()=>{if(token!==run)return;stop();toast(entry.src?'无法播放，请检查本机录音或重新导入教材包':'未能朗读，请检查设备的英语语音或切换口音重试')}
  const complete=()=>{
   if(token!==run||ended||paused)return
   ended=true
   if(queue.length===1&&state.mode!==2||state.mode===0&&at===queue.length-1)return stop()
+  if(clipAudio)clipAudio.inGap=true
   nextTimer=setTimeout(()=>{if(token!==run||paused)return;advance(1,true)},state.gap*1000)
  }
  if(entry.src){
   const audio=clipAudio=new Audio(entry.src)
   audio.playbackRate=state.speed
   audio.currentTime=entry.t
+  entry.index=null;followLine(entry,entry.t)
   audio.onended=complete;audio.onerror=fail
   const seek=document.createElement('input');seek.type='range';seek.min=0;seek.max=1000;seek.value=0;seek.setAttribute('aria-label','录音进度')
   $('.playingTitle').append(seek)
-  seek.oninput=()=>{audio.currentTime=entry.t+seek.value/1000*((entry.end||audio.duration)-entry.t)}
+  seek.oninput=()=>{if(!audio.duration)return;audio.currentTime=entry.t+seek.value/1000*((entry.end||audio.duration)-entry.t);followLine(entry,audio.currentTime)}
   audio.poll=setInterval(()=>{if(token!==run||paused)return
+   followLine(entry,audio.currentTime)
    if(audio.currentTime>=entry.end){audio.pause();clearInterval(audio.poll);complete()}
    if(audio.duration)seek.value=(audio.currentTime-entry.t)*1000/((entry.end||audio.duration)-entry.t)
   },40)
@@ -88,6 +116,11 @@ function playItem(){
 }
 function advance(n,auto=false){
  if(!queue.length)return
+ if(!auto&&queue[at].follow&&clipAudio){
+  const entry=queue[at],i=Math.min(entry.follow.length-1,Math.max(-1,entry.index+n))
+  clipAudio.currentTime=i<0?0:entry.follow[i][2]
+  followLine(entry,clipAudio.currentTime);return
+ }
  if(auto&&state.mode===3)at=(at+1+Math.floor(Math.random()*(queue.length-1)))%queue.length
  else if(!auto||state.mode!==2)at=(at+n+queue.length)%queue.length
  playItem()
@@ -95,7 +128,8 @@ function advance(n,auto=false){
 function pause(){
  if(!queue.length)return
  paused=!paused
- if(clipAudio&&!clipAudio.ended){if(paused)clipAudio.pause();else clipAudio.play().catch(stop)}
+ if(clipAudio?.inGap){clearTimeout(nextTimer);if(!paused)return advance(1,true)}
+ else if(clipAudio&&!clipAudio.ended){if(paused)clipAudio.pause();else clipAudio.play().catch(stop)}
  else if(window.speechSynthesis?.speaking){if(paused)window.speechSynthesis.pause();else window.speechSynthesis.resume()}
  else if(!paused)return playItem()
  const b=$('[data-do=pause]');b.innerHTML=icon(paused?'play':'pause',17);b.title=paused?'继续':'暂停';b.setAttribute('aria-label',b.title)
@@ -149,18 +183,18 @@ function parseText(raw){
  return rows
 }
 function materials(){
- const m=local(),links=[514394,514397,514400,514403]
- modal('我的教材',`<b>${titles[volume]} · 第 ${state.id+1} 课</b>
+ const m=individual(),links=[514394,514397,514400,514403]
+ modal('我的教材',`${libraryPanel()}<details class="personal"><summary>单课材料 · ${titles[volume]}第 ${state.id+1} 课</summary>
  <p>添加本课的双语文本或带时间戳的 LRC 字幕，可搭配 MP3、M4A 录音逐句播放。也可以选择 PDF 对照阅读。</p>
  <input type="file" id="materialFile" multiple accept=".lrc,.txt,.pdf,.mp3,.m4a,.wav,.ogg">
  <textarea id="pasted" placeholder="也可在此粘贴文本，每行一句。中英文用 | 分隔。" aria-label="双语文本"></textarea>
  <div class="inline">${btn('load','打开本课材料','primary')+ (m?btn('source',m.on?'切回配套例句':'使用本机材料','outline')+btn('clear','移除本机材料','outline'):'')}</div>
  ${m?.pdf?`<p><a href="${m.pdf}" target="_blank" rel="noopener">打开本机 PDF ↗</a></p>`:''}
- <p class="fine">文件仅在本页内存中使用，不上传或同步。刷新后需重新选择。无时间戳时，句子使用设备合成发音。</p>
+ <p class="fine">文件仅在本页内存中使用，不上传或同步。刷新后需重新选择。无时间戳时，句子使用设备合成发音。</p></details>
  <a target="_blank" rel="noopener" href="https://www.fltrp.com/c/2022-10-20/${links[volume]}.shtml">外研社 · ${names[volume]}教材介绍 ↗</a>`)
 }
 async function importFiles(){
- const key=lessonKey(),m=local()||{},files=Array.from($('#materialFile').files)
+ const key=lessonKey(),m=individual()||{},files=Array.from($('#materialFile').files)
  let raw=$('#pasted').value.trim()
  if(!raw&&!files.length)return toast('请选择文件或粘贴文本')
  for(const file of files){
@@ -178,7 +212,7 @@ async function importFiles(){
  go(volume,state.id,1)
  if(m.pdf)materials()
 }
-function clearMaterials(){for(const k of ['pdf','audio'])if(local()?.[k])URL.revokeObjectURL(local()[k]);resources.delete(lessonKey());go(volume,state.id,1)}
+function clearMaterials(){for(const k of ['pdf','audio'])if(individual()?.[k])URL.revokeObjectURL(individual()[k]);resources.delete(lessonKey());go(volume,state.id,1)}
 window.speechSynthesis?.getVoices()
 window.addEventListener('pagehide',()=>{stop();cancelMic()})
 

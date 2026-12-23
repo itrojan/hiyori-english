@@ -8,7 +8,7 @@ chdir(fileURLToPath(new URL('.',import.meta.url)))
 const read=f=>readFileSync(f,'utf8')
 const raw=read('course.js')
 const {books,ipa,american}=runInNewContext(raw+';({books,ipa,american})')
-const js=['app','study','media','controls'].map(f=>read(f+'.js')).join('\n;\n')
+const js=['app','study','library','media','controls'].map(f=>read(f+'.js')).join('\n;\n')
 const version=createHash('sha256').update(raw+js+read('account.js')+read('bootstrap.js')).digest('hex').slice(0,10)
 const json=obj=>JSON.stringify(obj).replaceAll('<','\\u003c')
 function dict(tbl,rows){

@@ -263,3 +263,22 @@ ruby{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
 #loadState button{margin-left:10px;text-decoration:underline}
 #toast:popover-open{display:block}
 @media(max-width:490px){.sentence{gap:7px}.sentence .speak,.sentence .record{width:29px;height:29px}.sentence{padding-inline:10px}.line{font-size:calc(var(--font) + 1px)}}
+
+.packBox{background:#eff6f1;border:1px solid #dcece1;padding:18px 20px;border-radius:14px}
+.packBox b{font-size:17px;color:var(--strong)}
+.packBox p{color:#4c675e;line-height:1.7;margin:7px 0 15px}
+.packBox p.fine{margin:12px 0 0;color:#5d7169}
+.personal{margin:16px 0 10px}
+.personal summary{font-weight:600;cursor:pointer;padding:6px 0}
+.packHead{padding:12px 18px;flex-wrap:wrap;gap:6px;background:#fafbf9}
+.packHead .outline{font-variant-numeric:tabular-nums;color:var(--green);background:white}
+.readingNote{display:flex;align-items:center;justify-content:space-between;background:#ecf4ee;color:var(--green);padding:9px 25px;font-size:13px}
+.readingNote span{font-size:12px;color:#587367}
+@media(max-width:620px){
+ .packBox{padding:15px}.readingNote{padding:9px 13px}
+ .packHead{padding:10px;gap:4px}.packHead .seg button{padding:5px 7px}
+ .packHead .outline{font-size:12px;gap:4px;padding:7px 8px}
+}
+@media(max-width:385px){
+ .packHead .outline svg{display:none}.packHead .seg button{font-size:12px;padding:5px}
+}
