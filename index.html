@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fafbf8">
+<link rel="icon" href="icon.svg"><title>日和英语 · 新概念英语 · 四册配套学习</title>
+<link rel="stylesheet" href="style.css?v=en1">
+</head>
+<body>
+<header>
+<button id="menu" aria-label="课程目录" data-do="menu"></button>
+<button class="brand" data-do="home" title="返回当前课程">
+<svg viewBox="0 0 48 44" width="44" height="42" aria-hidden="true"><circle cx="24" cy="14" r="11.5" fill="#ed754f"/><path fill="#206356" stroke="white" stroke-width="2" d="M2 13Q12 12 24 21Q34 12 46 13V34Q34 33 24 41Q14 33 2 34Z"/><path fill="none" stroke="white" stroke-width="2" d="M24 20V41M7 20Q14 20 20 25M41 20Q34 20 28 25M7 26Q14 26 20 31M41 26Q34 26 28 31"/></svg>日和英语</button>
+<div class="bookname">新概念英语 </div><div id="shelf" role="group" aria-label="切换教材"></div>
+<nav id="headtools"></nav>
+</header>
+<div class="scrim" data-do="menu"></div>
+<aside><div id="sideTitle"></div><div id="catalog"></div><div id="stats"></div></aside>
+<main><div class="wrap"><div id="banner"></div><div id="tabs"></div><section id="content"></section><div id="turn"></div></div></main>
+<div id="player" hidden></div>
+<dialog id="panel"></dialog>
+<div id="toast" role="status"></div>
+<input id="restore" type="file" accept="application/json" hidden>
+<script src="course.js?v=en1"></script>
+<script src="app.js?v=en1"></script>
+<script src="study.js?v=en1"></script>
+<script src="media.js?v=en1"></script>
+<script src="controls.js?v=en1"></script>
+<script src="auth-sdk.js"></script>
+<script src="cloud.js"></script>
+<script src="account.js?v=en1"></script>
+</body></html>

@@ -1,0 +1,128 @@
+
+'use strict'
+function search(){
+ modal('搜索四册','<input class="query" type="search" aria-label="搜索四册" placeholder="输入英文、中文或课号…"><div id="results"></div>')
+ const input=$('.query');input.focus()
+ input.oninput=()=>{
+  const q=input.value.toLowerCase().trim()
+  const result=[]
+  const add=(v,l,t,type,i,en,zh)=>result.push({v,l,t,type,i,en,zh,e:en.toLowerCase()===q||zh===q})
+  books.forEach((book,v)=>book.forEach((c,l)=>{
+   if(!q&&v!==volume)return
+   const match=(...parts)=>parts.join(' ').toLowerCase().includes(q)
+   if(!q||match(c.zh,c.en)||Number(q)===l+1)add(v,l,0,'lesson',0,c.en,c.zh)
+   if(!q)return
+   c.w.forEach(([w,,,m],i)=>{if(match(w,m))add(v,l,0,'word',i,w,m)})
+   c.text.forEach(([s,z],i)=>{if(match(s,z))add(v,l,1,'sent',i,s,z)})
+   c.p.forEach(([p,u],i)=>{if(match(p))add(v,l,2,'phrases',i,p,u)})
+  }))
+  $('#results').innerHTML=(q?'<p>共 '+result.length+' 项'+(result.length>100?'，显示前 100 项':'')+'</p>':'<p>当前册目录</p>')+
+   result.sort((a,b)=>Number(b.e)-Number(a.e)).slice(0,100).map(o=>btn(['hit',o.v,o.l,o.t,o.type,o.i].join(':'),`<span><b>${esc(o.en)}</b><br>${esc(o.zh)}</span><small>${titles[o.v]} · ${o.l+1} 课</small>`,'hit')).join('')
+ }
+ input.oninput()
+}
+function collection(type='favs'){
+ const arr=bookWords.flat().filter(o=>type==='due'?due(o):states[o.v][type].includes(o.key))
+ modal('复习本',`<div class="seg">${['favs','wrong','due'].map((k,i)=>btn('collection:'+k,['我的收藏','错题词','到期复习'][i],type===k?'on':'')).join('')}</div>
+ <p>共 ${arr.length} 词，点击单词回到对应课程。</p>
+ ${arr.map(o=>btn('hit:'+o.v+':'+o.l+':0:word:'+o.i,`<span><b>${esc(o.w[0])}</b>　${esc(o.w[3])}</span><small>${titles[o.v]} · ${o.l+1} 课</small>`,'hit')).join('')||'<p>给单词点星即可收藏。完成闪卡或测验后，系统会安排复习。</p>'}`)
+}
+function progress(){
+ modal('学习进度',states.map((s,v)=>`<div class="statline">${btn('vol:'+v,titles[v]+' · '+names[v],'green')}<b>${s.done.length} / ${books[v].length} 课</b></div><div class="bar"><div style="width:${s.done.length/books[v].length*100}%"></div></div><p>掌握 ${s.known.length} / ${bookWords[v].length} 词　收藏 ${s.favs.length}　错题 ${s.wrong.length}</p>`).join('')+btn('collection:due','查看到期复习','primary'))
+}
+function settings(){
+ modal('学习设置',`<div class="setting">朗读口音 ${accent()}</div><div class="setting">语速 ${speed()}</div><div class="setting">跟读间隔 ${choices('gap',gaps.map(x=>x+' 秒'),gaps.indexOf(state.gap),'跟读间隔')}</div><div class="setting">播放方式 ${mode()}</div><div class="setting">字体大小 ${choices('large',['标准','大号'],Number(state.large),'字体大小')}</div>
+ <p>朗读使用设备提供的英语合成语音，实际口音取决于已安装的声音。空格键可暂停或继续。音标为词典读音，部分词仅有一种音标。</p>
+ <div class="inline">${btn('backup','导出进度','outline')}${btn('restore','导入进度','outline')}${btn('stats','学习统计','outline')}</div>
+ <p>配套学习站按四册编排，收录分课词汇、学习笔记及双语仿写。请用「我的教材」打开个人课文与录音。<a href="https://github.com/itrojan/hiyori-english#readme" target="_blank" rel="noopener">来源与使用说明 ↗</a></p><a href="https://ja.tabsix.com" target="_blank" rel="noopener">日和日语 ↗</a>`,'settings')
+}
+function backup(){
+ const link=document.createElement('a')
+ link.download='日和英语-'+new Date().toISOString().slice(0,10)+'.json'
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({site:'hiyori-english',volume,states})],{type:'application/json'}))
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+$('#restore').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value=''
+ try{
+  const obj=JSON.parse(await f.text())
+  if(obj.site!=='hiyori-english'||obj.states.length!==4)throw Error()
+  const merged=states.map((s,v)=>{
+   const from=obj.states[v],next={...s,work:{...cleanWork(from.work),...s.work}}
+   for(const k of ['favs','known','wrong','done']){
+    const valid=k==='done'?books[v].map((_,i)=>i):bookWords[v].map(o=>o.key)
+    next[k]=valid.filter(x=>s[k].includes(x)||from[k].includes(x))
+   }
+   return next
+  })
+  states.splice(0,4,...merged);state=states[volume];save();go(volume,state.id,state.tab);toast('已合并四册进度')
+ }catch{toast('请使用日和英语导出的 JSON 备份')}
+}
+document.addEventListener('change',e=>{
+ const key=e.target.dataset.select,i=Number(e.target.value)
+ if(!key)return
+ if(key==='vol')return go(i,states[i].id,states[i].tab)
+ if(key==='scope'||key==='filter'){
+  stop();if(key==='scope')scope=i;else filter=i;resetPractice()
+ }else{
+  state[key]=key==='gap'?gaps[i]:key==='speed'?rates[i]:key==='large'?!!i:i
+  save()
+  if(queue.length){if(['speed','accent'].includes(key))playItem();else playerBar()}
+ }
+ render()
+ if(panel.open&&panel.className==='settings')settings()
+})
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-do]')
+ if(!el)return
+ const [a,x,y,z,type,idx]=el.dataset.do.split(':'),i=Number(x)
+ switch(a){
+ case 'menu':document.body.classList.toggle('navopen');return
+ case 'home':return go(volume,state.id,0)
+ case 'unit':if(expanded.has(i))expanded.delete(i);else expanded.add(i);return catalog()
+ case 'expand':expanded=expanded.size?new Set():new Set(sections());return catalog()
+ case 'vol':return go(i,states[i].id,states[i].tab)
+ case 'lesson':return go(volume,i,state.tab)
+ case 'tab':return go(volume,state.id,i)
+ case 'done':toggle('done',state.id);catalog();courseHead();return
+ case 'fav':case 'known':toggle(a==='fav'?'favs':'known',state.id+'-'+i);paintContent();return
+ case 'detail':return detail(i)
+ case 'resetFilter':filter=scope=0;resetPractice();return paintContent()
+ case 'hide':state.hide=!state.hide;save();return paintContent()
+ case 'reveal':el.classList.toggle('masked');return
+ case 'search':return search()
+ case 'hit':scope=filter=0;if(type==='sent'){const m=resources.get(i+'-'+y);if(m)m.on=false}
+  return go(i,Number(y),Number(z),type==='phrases'?type:type+'-'+idx)
+ case 'favorites':return collection()
+ case 'collection':return collection(x)
+ case 'stats':return progress()
+ case 'settings':return settings()
+ case 'backup':return backup()
+ case 'restore':return $('#restore').click()
+ case 'account':return account?account.open():toast('账号服务尚未连接，可先使用游客模式')
+ case 'materials':return materials()
+ case 'load':return importFiles().catch(()=>toast('读取文件失败'))
+ case 'clear':return clearMaterials()
+ case 'source':local().on=!local().on;return go(volume,state.id,1)
+ case 'record':return record(i)
+ case 'close':return closePanel()
+ case 'word':case 'sent':case 'play':return playAll(a==='play'?null:a,i)
+ case 'title':return start([{s:C().en}])
+ case 'sample':return start([{s:sample()}])
+ case 'phrase':return start([{s:C().p[i][0]}])
+ case 'pause':return pause()
+ case 'prev':case 'next':return advance(a==='next'?1:-1)
+ case 'stop':return stop()
+ default:studyAction(a,i)
+ }
+})
+panel.addEventListener('click',e=>{if(e.target===panel&&!(e.clientX>=panel.getBoundingClientRect().left&&e.clientX<=panel.getBoundingClientRect().right&&e.clientY>=panel.getBoundingClientRect().top&&e.clientY<=panel.getBoundingClientRect().bottom))closePanel()})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')document.body.classList.remove('navopen')
+ if(e.target.matches('input,textarea,select')||panel.open)return
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}
+ if(e.code==='Space'&&queue.length){e.preventDefault();pause()}
+ if(/^[1-4]$/.test(e.key))$('[data-do="quiz:'+(+e.key-1)+'"],[data-do="pick:'+(+e.key-1)+'"]')?.click()
+})
+render();showCurrent()
+
