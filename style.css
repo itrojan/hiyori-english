@@ -257,3 +257,9 @@ hr{border:none;border-top:1px solid var(--border)}
 @media(max-width:389px){.brand svg,.choice.mode>svg:first-child,.tools .primary svg{display:none}#headtools{gap:1px}.title{width:72%}.choice,.outline,.primary{padding-inline:7px}.seg button{padding-inline:6px}}
 @media(max-width:350px){.brand{font-size:0;gap:0}.brand svg{display:block}.tools>div{gap:4px}.choice,.outline,.primary{padding-inline:5px}.playTools .choice{padding-inline:3px}.material svg{display:none}}
 
+ruby{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+.inlineRuby{display:inline-block;white-space:nowrap;max-width:100%}
+#loadState:not(:empty){font-size:13px;padding:9px 16px;color:var(--strong);background:#e6f4eb;border-radius:8px;margin-bottom:10px}
+#loadState button{margin-left:10px;text-decoration:underline}
+#toast:popover-open{display:block}
+@media(max-width:490px){.sentence{gap:7px}.sentence .speak,.sentence .record{width:29px;height:29px}.sentence{padding-inline:10px}.line{font-size:calc(var(--font) + 1px)}}

@@ -5,7 +5,7 @@ const lessonKey=()=>volume+'-'+state.id
 const local=()=>resources.get(lessonKey())
 const usingLocal=()=>!!(local()?.on&&local().lines?.length)
 const lines=()=>usingLocal()?local().lines:C().text
-const localAudioTag=()=>local()?.on&&local().audio?'':'' 
+const localAudioTag=()=>local()?.on&&local().audio?'<div class="sectionHead">'+btn('localTrack',icon('play',14)+'播放本机录音','outline')+'<small>'+(usingLocal()&&lines().some(a=>a[2]!=null)?'字幕已关联原声':'无时间戳，单句使用合成发音')+'</small></div>':''
 let queue=[],at=0,paused=false,run=0,nextTimer,clipAudio,rec,stream,voiceURL,recToken=0,speech
 const player=$('#player')
 function stop(){

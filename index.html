@@ -5,7 +5,272 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fafbf8">
 <link rel="icon" href="icon.svg"><title>日和英语 · 新概念英语 · 四册配套学习</title>
-<link rel="stylesheet" href="style.css?v=en1">
+<style>*{box-sizing:border-box}
+:root{--green:#206956;--strong:#185744;--text:#233831;--muted:#75837e;--border:#e4e9e4;--bg:#f7f8f5;--head:74px;--rail:252px;--mint:#e7f3ec;--jp:"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+body{margin:0;color:var(--text);background:var(--bg);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input{border:0;background:none;color:inherit;font:inherit}
+button,.choice{display:inline-flex;justify-content:center;gap:8px;align-items:center;cursor:pointer;padding:0;transition:background .16s,color .16s,border-color .16s}
+button:hover,.choice:hover{color:var(--green)}
+button:active{transform:translateY(1px)}
+:focus-visible,.choice:focus-within{outline:3px solid #7bbfa7;outline-offset:2px}
+svg{flex-shrink:0;vertical-align:middle}
+.ib{width:34px;height:34px;flex:none;border-radius:50%}
+.ib:hover{background:#f0f5f1}
+[hidden]{display:none!important}
+header{position:fixed;inset:0 0 auto;z-index:10;height:var(--head);display:flex;align-items:center;background:white;border-bottom:1px solid var(--border);padding-right:3vw}
+.brand{font-size:22px;font-weight:750;letter-spacing:1.7px;color:#194f42;width:var(--rail);justify-content:flex-start;padding-left:29px;gap:10px}
+.bookname{font-size:16px;font-weight:600;display:flex;align-items:center;gap:12px;border-left:1px solid var(--border);padding-left:clamp(24px,3vw,50px);line-height:25px}
+.bookname small{font-size:12px;color:#697971;background:#f2f4f1;padding:0 8px;font-weight:500;border-radius:5px}
+#headtools{display:flex;align-items:center;margin-left:auto;gap:24px}
+.search{height:37px;background:#f6f7f5;border:1px solid #e9ece7;border-radius:10px;color:#87908b;padding:0 11px;font-size:13px;gap:9px;width:clamp(205px,19vw,300px)}
+kbd{margin-left:auto;font:12px -apple-system,sans-serif;border-radius:4px;color:#87918d;padding:1px 5px;border:1px solid #dce2db;background:white}
+.favorites{font-weight:500;gap:7px}
+#menu{display:none}
+aside{position:fixed;inset:var(--head) auto 0 0;width:var(--rail);display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--border);z-index:8}
+#sideTitle{display:flex;justify-content:space-between;align-items:center;margin:21px 19px 11px 28px;font-size:16px}
+#sideTitle button{color:#85918b}
+#catalog{position:relative;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#d5ded9 transparent;padding:0 15px 24px}
+#catalog button{width:100%;border-radius:9px;justify-content:flex-start}
+.unit{font-size:14px;font-weight:600;height:43px;padding:0 13px;gap:11px;color:#475750;margin:4px 0}
+.unit svg{color:#839188}
+.unit svg:last-child{margin-left:auto}
+.unit.now svg:first-child{color:var(--green)}
+.lesson{height:44px;font-size:13.5px;padding:0 10px 0 14px;color:#606d67;gap:11px;margin-bottom:3px}
+.lesson span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lesson svg{margin-left:auto;color:var(--green)}
+.num{display:inline-grid;place-items:center;width:25px;height:25px;font:500 12px -apple-system,sans-serif;border:1px solid #e4e9e5;color:#77837e;flex-shrink:0;border-radius:7px}
+#catalog button:hover,.setting:hover,.hit:hover{background:#f5f8f5}
+#catalog .selected,#catalog .selected:hover{background:var(--mint);color:var(--strong);font-weight:600}
+.selected .num{background:var(--green);color:#fff;border-color:var(--green)}
+#stats{padding:19px 26px 26px;border-top:1px solid var(--border)}
+.progress{width:100%;font-size:13px;color:var(--green);font-weight:600}
+.progress span{margin-left:auto;font-size:12px;color:#65776f;font-weight:500}
+.bar{margin-top:11px;height:6px;background:#edf1ed;border-radius:4px;overflow:hidden}
+.bar div{height:100%;background:var(--green)}
+main{margin:var(--head) 0 0 var(--rail);padding:28px clamp(24px,3vw,55px) 115px}
+.wrap{max-width:1220px;margin:auto}
+dialog{border:none;border-radius:18px;padding:0;width:min(580px,94vw);color:var(--text);max-height:88dvh;box-shadow:0 15px 90px #0f211c30}
+dialog::backdrop,.scrim{background:#102f2859;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.modalhead{display:flex;justify-content:space-between;align-items:center;height:65px;padding:0 22px;border-bottom:1px solid var(--border)}
+.modalhead h3{font-size:18px;margin:0}
+.modalbody{max-height:calc(88dvh - 65px);padding:20px 24px;overflow:auto}
+.modalbody p{color:var(--muted);line-height:1.9}
+.accountBtn{position:relative;background:var(--mint);border-radius:30px;padding:7px 14px;gap:6px;color:var(--strong);font-weight:600;flex:none}
+.accountBtn:hover{background:#d8ede3}
+.accountBtn[data-state]:not([data-state=guest]):after{content:"";position:absolute;bottom:0;right:0;width:8px;height:8px;border-radius:50%;background:#cb812b;border:2px solid white}
+.accountBtn[data-state=ok]:after{background:#25956a}
+.accountBtn[data-state=busy]:after{background:#6688bf}
+.accountPanel{width:min(422px,94vw)}
+.accountPanel .modalbody{padding:20px 24px 24px}
+.accountPanel .modalbody p{color:#536960;line-height:1.7;margin:14px 0}
+.accountPanel p.fine{font-size:13px;color:#64746e}
+.authSwitch,.who,.accountFoot,.who>span{display:flex;align-items:center}
+.authSwitch{padding:4px;border-radius:12px;background:var(--bg);margin-bottom:20px}
+.authSwitch button{width:50%;border-radius:9px;line-height:36px;font-size:15px}
+.authSwitch [aria-pressed=true]{background:white;color:var(--strong);font-weight:650;box-shadow:0 1px 4px #163d3117}
+.accountPanel label{display:block;font-weight:550;margin:12px 0}
+.accountPanel input{display:block;font-size:16px;width:100%;padding:10px 12px;margin-top:6px;border:1px solid #c7d6d0;border-radius:11px;font-weight:400}
+.accountPanel form .primary{width:100%;font-size:16px;height:44px}
+.accountPanel button:disabled{opacity:.65;cursor:wait}
+.guestLink{display:flex;color:var(--green);margin:15px auto 0;font-weight:550}
+#accountNote:not(:empty){color:#9a462e;margin:14px 0;line-height:1.7}
+.who{gap:12px}
+.who>span{justify-content:center;background:var(--mint);width:46px;height:46px;border-radius:50%;color:var(--green);flex:none}
+#whoName{display:block;overflow-wrap:anywhere;font-size:17px}
+#syncNow{margin-left:auto;flex:none}
+#syncStatus{font-size:13px;color:var(--green)}
+#myTotals{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 0;margin-top:20px;border-radius:13px;background:#f1f7f3;color:#536960;text-align:center;font-size:13px}
+#myTotals b{display:block;font-size:21px;color:var(--strong);line-height:1.4}
+#myTotals div+div{border-left:1px solid #dce9e1}
+.mergeBox{background:#fbf6ec;border-radius:12px;padding:14px 16px}
+.accountPanel .mergeBox p{margin:5px 0 10px}
+.accountFoot{justify-content:space-between;padding-top:18px;margin-top:18px;border-top:1px solid var(--border);color:var(--green)}
+.accountFoot button:last-child{color:#a24634}
+
+:root{--rail:248px;--head:72px;--font:16px;--muted:#6c7e77;--bg:#f7f9f6}
+body.large{--font:19px}
+body{min-width:310px}
+a{color:var(--green);text-underline-offset:3px}
+small{color:var(--muted);font-size:12px;font-weight:450}
+h1,h2,h3,p{margin:0}
+button{line-height:1.4}
+button:disabled{opacity:.6}
+#sideTitle small{margin-right:auto;padding-left:10px;color:#84938a}
+#catalog .unit small{font-size:11px;color:#819289;letter-spacing:.2px}
+.unit.now{color:var(--green)}
+.num{border:none;background:#f4f6f3;min-width:27px;width:auto}
+#shelf,.seg{display:inline-flex;background:#f0f4f0;gap:2px;padding:4px;border-radius:11px;flex:none}
+#shelf{margin-left:21px}
+#shelf button,.seg button{padding:6px 14px;border-radius:8px;color:#596d64;white-space:nowrap;font-weight:550}
+#shelf button[aria-pressed=true],.seg .on,.primary,.playPause{background:var(--green);color:white;box-shadow:0 2px 4px #123e2a0d}
+#shelf .choice,.scrim{display:none}
+#headtools{gap:20px}
+#banner{position:relative;min-height:clamp(180px,14.7vw,226px);display:flex;align-items:center;background:#fcf6e8 url(london.svg) right center/auto 100% no-repeat;border-radius:18px;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 1px #433e1209}
+.title{width:58%;padding:22px 3.8%}
+.tag,.translation,.tools,.tools>div,.sectionHead,.inline,.actions,.pages,.statline,.playTools,.transport,.bank,.arranged,.setting,#turn{display:flex;align-items:center;gap:12px}
+.tag{color:#48685b;font-size:13px;font-weight:500}
+.tag b{color:#236853;background:#e1efe2;display:inline-block;padding:3px 10px;border-radius:6px;font-weight:650;letter-spacing:.5px}
+h1{margin:10px 0 9px;color:#163f36;font:700 clamp(35px,3.15vw,52px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.9px;text-wrap:balance}
+h1.long{font-size:clamp(25px,2.5vw,38px)}
+.translation{font-size:17px;color:#465e52;gap:8px}
+.material{position:absolute;right:18px;bottom:15px;background:#fffffff2;color:#235949;border-radius:9px;padding:8px 13px;font-size:13px;font-weight:550;box-shadow:0 2px 8px #09383122}
+#tabs{display:flex;align-items:stretch;gap:clamp(15px,2.3vw,39px);height:64px;border-bottom:1px solid #dde5de}
+.tab{font-size:16px;position:relative;padding:3px 4px 0;color:#64766c;font-weight:550;white-space:nowrap}
+.tab small,.labels small{background:#eaf0e9;line-height:20px;padding:0 6px;border-radius:6px}
+.tab.active{color:var(--green);font-weight:650}
+.tab.active small{color:var(--green);background:#deeee4}
+.tab.active:after{position:absolute;content:"";height:3px;inset:auto 0 -1px;background:var(--green);border-radius:4px}
+.finish{margin-left:auto;color:#607569;font-size:13px;white-space:nowrap}
+.green,.marks .green{color:var(--green);font-weight:600}
+.tools{justify-content:space-between;margin:21px 0 16px;flex-wrap:wrap}
+.tools>div,.inline,.bank,.arranged,.actions,.pages{flex-wrap:wrap;gap:9px}
+.choice,.outline,.primary{height:37px;font-size:13px;padding:0 13px;border-radius:9px;white-space:nowrap;font-weight:500}
+.choice,.outline{background:white;border:1px solid #dce5dd;color:#41594f}
+.primary{padding-inline:17px}
+.primary:hover,.playPause:hover,.playing .speak,.speak:hover{background:var(--strong);color:white}
+.choice{position:relative;gap:7px}
+.choice:hover,.outline:hover{border-color:#8eb2a3}
+.choice select{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.sheet{border-radius:15px;overflow:hidden;background:white;border:1px solid var(--border);box-shadow:0 3px 9px #174f2e03}
+.row{display:grid;grid-template-columns:minmax(200px,1.18fr) minmax(145px,.9fr) minmax(86px,.58fr) 1.5fr 88px;gap:14px;align-items:center;min-height:65px;padding:10px 26px;font-size:var(--font);overflow-wrap:anywhere}
+.row+.row,.sentence+.sentence,article+article,.phrase+.phrase{border-top:1px solid #edf0ed}
+.row:not(.labels):hover,.sentence:hover{background:#fafcfa}
+.labels{background:#f1f5f0;color:#627469;font-size:13px;min-height:45px;font-weight:550}
+.labels span:first-child{padding-left:3px}
+.labels span:last-child,.marks{justify-self:center}
+.labels small{color:#397660;background:#e3ede3;margin-left:5px;font-size:11px}
+.vocab,.marks,.sentence,.phrase{display:flex;align-items:center;gap:15px}
+.english,.phrase strong{font:600 calc(var(--font) + 2px)/1.42 -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-align:left;min-width:0;overflow-wrap:anywhere}
+.speak{height:32px;width:32px;border-radius:50%;color:#24765e;background:#e9f5ee}
+.translation .speak{background:#fff9;border:1px solid #dfdfcb}
+.ipa,rt{font:normal calc(var(--font) + 1px)/1.5 'Arial','Helvetica',sans-serif;color:#648077;overflow-wrap:anywhere}
+.pill{display:inline-block;border-radius:6px;padding:3px 9px;font-size:12px;color:#756046;background:#faf1dd;line-height:1.5}
+.pill.verb{color:#317098;background:#e9f3fc}
+.pill.adj{color:#7b549c;background:#f4edfa}
+.pill.noun{color:#276c54;background:#e5f4eb}
+.marks{gap:11px;color:#adbbb4}
+.marks .green svg,.green svg{stroke-width:2.2px}
+.gold{color:#efa838}
+.meaning button,.sub button,.line button{text-align:left}
+.masked{color:transparent!important;background:#e9eee9;border-radius:5px;user-select:none;min-width:72px;max-width:100%}
+#turn{justify-content:center;color:#64776f;margin-top:24px;gap:36px}
+#turn button{color:var(--green);font-weight:550}
+.sectionHead,.statline,.setting{justify-content:space-between}
+.sectionHead{background:#f2f6f2;color:#486454;padding:14px 25px;font-size:14px}
+.sentence,.phrase{padding:19px 26px;align-items:flex-start}
+.sentence>div,.phrase>div{min-width:0;flex:1}
+.sentence small{line-height:32px}
+.line{font-size:calc(var(--font) + 4px);line-height:1.65;overflow-wrap:anywhere}
+.sub,.fine,.hint{color:var(--muted);margin-top:6px}
+.sub{font-size:calc(var(--font) - 1px)}
+.fine{font-size:13px;margin-top:15px}
+rt{font-size:12px;color:#518376}
+ruby{line-height:2.3}
+.record{color:#6a887a;border:1px solid var(--border)}
+.recording,.fail{color:#b9422d}
+audio{width:min(280px,100%);height:39px;margin-top:8px}
+article{padding:24px 28px;font-size:var(--font)}
+article p{line-height:1.9;margin-top:11px;color:#53655b}
+article small{margin-right:12px;color:var(--green);font-size:16px}
+.pattern,.answer,.arranged{background:#f1f8f3;color:var(--strong);border-radius:10px;padding:13px 19px;margin:15px 0;overflow-wrap:anywhere}
+h3#phrases{margin:24px 0 14px;scroll-margin-top:110px}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);max-width:90vw;width:max-content;background:#203e35;color:white;box-shadow:0 5px 22px #1233;padding:10px 17px;border-radius:13px;opacity:0;transition:opacity .2s;z-index:30;pointer-events:none}
+#toast.on{opacity:1}
+#player{position:fixed;inset:auto 0 0 var(--rail);background:white;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;box-shadow:0 -3px 28px #15362610;padding:12px 3vw max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--border);z-index:7}
+.playingTitle{min-width:0}
+.playingTitle b,.playingTitle small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.playingTitle input{width:100%;accent-color:var(--green)}
+.playTools{justify-content:flex-end}
+.playPause{width:40px;height:40px}
+.playing,.found{background:#ecf8ed!important;box-shadow:inset 3px 0 var(--green)}
+.empty,.stage{text-align:center;padding:42px 6%}
+.stage h2{margin:12px auto 20px;max-width:850px;font-weight:550;font-size:calc(var(--font) + 8px)}
+.stage p{margin:15px 0}
+.stage>.outline{margin:5px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:700px;margin:25px auto;gap:14px}
+.options button{height:auto;min-height:56px;white-space:normal;font-size:var(--font);overflow-wrap:anywhere;padding:13px}
+.pages,.actions,.bank,.arranged{justify-content:center;margin:22px auto}
+.arranged{min-height:65px}
+.pages button{border-radius:8px;width:33px;height:33px;background:#f3f5f3}
+button.correct,.pass,.outline.green{color:#196448;background:#ddf4e5;border-color:#86c69e}
+button.incorrect{background:#fff0e7;color:#a64124;border-color:#dea790}
+.pages .here{outline:2px solid var(--green)}
+.flip{display:flex;flex-direction:column;gap:18px;min-height:180px;width:100%}
+.flip strong{font-size:calc(var(--font) + 17px);overflow-wrap:anywhere}
+.query,textarea{padding:12px;border:1px solid #cedbd2;border-radius:9px;font:16px/1.6 inherit;width:100%}
+textarea{margin:14px 0;min-height:98px;font:16px/1.55 -apple-system,sans-serif;color:inherit;resize:vertical;display:block}
+#response{max-width:650px;margin:14px auto}
+.hit{border-bottom:1px solid var(--border);padding:12px 0;text-align:left;width:100%;justify-content:space-between;gap:15px;overflow-wrap:anywhere}
+.hit small{flex:none}
+.modalbody p{margin:13px 0}
+.modalbody h2{margin:3px 0}
+.modalbody input{max-width:100%}
+.setting{padding:10px 0;border-bottom:1px solid var(--border)}
+hr{border:none;border-top:1px solid var(--border)}
+@media(max-width:1370px){
+ #headtools{gap:13px}.search{width:203px}#shelf button{padding-inline:11px}
+ #shelf{margin-left:14px}.bookname{padding-left:24px}
+}
+@media(max-width:1240px){
+ .bookname{display:none}:root{--rail:224px}#tabs{gap:14px;justify-content:space-between}.finish{margin-left:0}.tab{font-size:15px;gap:6px}
+ .row{grid-template-columns:1.2fr 1fr .66fr 1.32fr 78px;gap:10px;padding:10px 18px}
+ .vocab{gap:10px}.tools>div{gap:7px}.choice,.outline,.primary{padding:0 10px}
+ .tab small{display:none}
+}
+@media(max-width:1100px){
+ .search span,kbd{display:none}.search{width:32px;background:none;border:none}.tools{gap:10px}.tools>div{gap:6px}
+ .title{width:57%}#banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fcf6e8 0%,#fcf6e8b8 35%,transparent 64%);z-index:-1}
+ #player{gap:10px}.playTools{gap:4px}.transport{gap:5px}
+}
+@media(max-width:960px){
+ :root{--rail:0px;--head:64px}
+ #menu{display:flex;margin-left:18px;width:32px;height:36px}.brand{width:auto;padding:0 15px;font-size:19px;letter-spacing:1px}
+ aside{width:264px;transform:translateX(-100%);transition:transform .2s}.navopen aside{transform:none}.navopen .scrim{display:block;position:fixed;inset:var(--head) 0 0;z-index:8}.navopen{overflow:hidden}
+ #shelf{margin-left:0}.brand svg{width:34px}main{padding:21px 3vw 125px}
+}
+@media(max-width:795px){
+ #headtools{gap:8px}#headtools button span{display:none}.accountBtn{width:32px;height:32px;padding:0}.brand{padding:0 11px}
+ .tab svg{display:none}.finish{font-size:12px}.tools>div{gap:7px}#tabs{height:55px}
+ .row{grid-template-columns:1.25fr 1fr .67fr 1fr 69px;padding-inline:14px}.marks{gap:1px}
+ .playingTitle{grid-column:1/-1}.playingTitle small{float:right;margin-left:16px}#player{grid-template-columns:1fr auto}
+}
+@media(max-width:690px){
+ :root{--head:58px;--font:15px}#menu{margin-left:7px}.brand{font-size:17px;gap:5px;padding:0 9px 0 5px}.brand svg{width:30px}
+ header{padding-right:10px}#headtools{gap:4px}.favorites,.search,#headtools .ib{width:30px;height:32px;padding:0}
+ #shelf button{display:none}#shelf .choice{display:flex;background:transparent;border:none;font-size:13px;gap:3px;padding:0 5px;height:27px;font-weight:600;color:var(--green)}
+ main{padding:13px 12px 150px}
+ #banner{border-radius:14px;min-height:151px;background-size:auto 98%;background-position:calc(100% + 35px) bottom}
+ #banner:before{background:linear-gradient(90deg,#fcf6e8 5%,#fcf6e8ed 30%,#fcf6e8a1 47%,transparent 76%),linear-gradient(#fcf6e8 0%,transparent 10%)}
+ .title{padding:16px;width:64%}h1{font-size:30px;margin:12px 0 6px}h1.long{font-size:22px}.translation{font-size:14px}.translation .speak{width:26px;height:26px}
+ .tag{font-size:11px;gap:7px}.tag b{padding:2px 6px}.material{right:10px;bottom:9px;padding:6px 9px;font-size:11px;gap:5px}
+ .tools{margin:13px 0;gap:9px}.tools>div{gap:6px}.choice,.primary,.outline{height:34px;font-size:12px;gap:5px;padding-inline:9px}
+ #tabs{gap:0;height:49px}.tab{font-size:14px;padding:0 1px}.finish{gap:4px}
+ .row{grid-template-columns:minmax(0,1fr) auto 63px;gap:3px 7px;min-height:88px;padding:11px 10px 11px 13px}
+ .labels{display:none}.row>.ipa{grid-row:2;grid-column:1/3;margin-left:42px;font-size:14px}
+ .row>.meaning{grid-row:3;grid-column:1/3;margin-left:42px;font-size:14px}.row>.marks{grid-row:1/4;grid-column:3}
+ .marks .ib{width:31px}.pill{padding:2px 6px;font-size:11px}.english{font-size:calc(var(--font) + 2px)}
+ .sentence,.phrase,article,.stage{padding:16px 13px}.sentence,.phrase{gap:9px}.sentence small{display:none}.line{font-size:calc(var(--font) + 2px)}.sectionHead{font-size:12px;padding:11px 13px}.seg button{padding:6px 9px;font-size:13px}
+ .sub{font-size:14px}.modalbody{padding:15px}.modalhead{height:55px;padding:0 15px}
+ .options{gap:9px}.options button{font-size:14px}.stage h2{font-size:20px}#turn{gap:18px}
+}
+@media(max-width:490px){
+ #banner{background-size:auto 85%;background-position:calc(100% + 22px) bottom}
+ #banner:before{background:linear-gradient(90deg,#fcf6e8 0%,#fcf6e8ed 27%,#fcf6e89c 49%,transparent 75%),linear-gradient(#fcf6e8 0%,#fcf6e8 15%,transparent 34%)}
+ .title{width:67%;padding:14px}h1{font-size:27px}h1.long{font-size:20px}
+ .finish{font-size:0;gap:0}.finish svg{width:22px;height:22px}
+ #player{gap:6px}.transport{gap:0}.playTools .mode>svg:first-child{display:none}.playTools .choice{padding-inline:6px}
+}
+@media(max-width:389px){.brand svg,.choice.mode>svg:first-child,.tools .primary svg{display:none}#headtools{gap:1px}.title{width:72%}.choice,.outline,.primary{padding-inline:7px}.seg button{padding-inline:6px}}
+@media(max-width:350px){.brand{font-size:0;gap:0}.brand svg{display:block}.tools>div{gap:4px}.choice,.outline,.primary{padding-inline:5px}.playTools .choice{padding-inline:3px}.material svg{display:none}}
+
+ruby{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+.inlineRuby{display:inline-block;white-space:nowrap;max-width:100%}
+#loadState:not(:empty){font-size:13px;padding:9px 16px;color:var(--strong);background:#e6f4eb;border-radius:8px;margin-bottom:10px}
+#loadState button{margin-left:10px;text-decoration:underline}
+#toast:popover-open{display:block}
+@media(max-width:490px){.sentence{gap:7px}.sentence .speak,.sentence .record{width:29px;height:29px}.sentence{padding-inline:10px}.line{font-size:calc(var(--font) + 1px)}}
+</style>
 </head>
 <body>
 <header>
@@ -17,17 +282,654 @@
 </header>
 <div class="scrim" data-do="menu"></div>
 <aside><div id="sideTitle"></div><div id="catalog"></div><div id="stats"></div></aside>
-<main><div class="wrap"><div id="banner"></div><div id="tabs"></div><section id="content"></section><div id="turn"></div></div></main>
+<main><div class="wrap"><div id="loadState" role="status"></div><div id="banner"></div><div id="tabs"></div><section id="content"></section><div id="turn"></div></div></main>
 <div id="player" hidden></div>
 <dialog id="panel"></dialog>
 <div id="toast" role="status"></div>
 <input id="restore" type="file" accept="application/json" hidden>
-<script src="course.js?v=en1"></script>
-<script src="app.js?v=en1"></script>
-<script src="study.js?v=en1"></script>
-<script src="media.js?v=en1"></script>
-<script src="controls.js?v=en1"></script>
-<script src="auth-sdk.js"></script>
-<script src="cloud.js"></script>
-<script src="account.js?v=en1"></script>
+<script>
+const release="96cd1b5823",books=[[{"offset":0,"en":"Excuse me!","zh":"劳驾！","w":[["excuse","ɪkˈskjuːz","动词","原谅，宽恕","用 excuse me 礼貌地引起别人注意。"],["me","miː","代词","我（宾格）","作动词或介词的宾语，弱读时常读 /mi/。"],["yes","jes","副词","是的，对","单独用升调说 Yes? 表示回应对方。"],["is","ɪz","动词","是","be 的第三人称单数现在式，常与 it 或 that 缩写。"],["this","ðɪs","代词","这，这个","指靠近说话人的人或事物，复数是 these。"],["your","jɔː","限定词","你的，你们的","放在名词前，单独表示“你的”用 yours。"],["handbag","ˈhændbæɡ","名词","手提包","由 hand 和 bag 组成，重音在第一个音节。"],["pardon","ˈpɑːdn","感叹词","请再说一遍","没听清时用升调，礼貌地请对方重复。"],["it","ɪt","代词","它","用来指前面提过的单个事物。"],["thank you","θæŋk juː","短语","谢谢你","可以在后面接 for 表示感谢的原因。"],["very much","ˈveri mʌtʃ","短语","非常，很","放在 thank you 之后表示十分感谢。"]],"core":11,"g":[["一般疑问句 (Yes/No Question)","可以用yes或no回答的疑问句，通常需要用升调朗读","Be动词(Am/Is/Are) + 主语 + ...?","用于询问某物是否属于某人，或询问某事是否属实"],["指示代词 this/that 的用法","this指代离说话人较近的事物，that指代较远的事物","this/that + 名词","this用于指代近处的人或事物，在询问物品归属时常用this"],["肯定回答的简略形式","在口语中，回答时常用简略形式","Yes, it is. / No, it isn't.","回答一般疑问句时，可以用简略形式，避免重复完整句子"]],"p":[["Excuse me","用于引起他人注意、请求让路、或在打扰别人之前"],["Pardon?","用于没听清楚时礼貌地请求重复"],["It's mine","表示某物属于自己"]],"text":[["Excuse me, you dropped something.","劳驾，你掉了东西。"],["Pardon?","您说什么？"],["Is this your key?","这是你的钥匙吗？"],["Yes, it is!","是的，是我的！"],["It was under my seat.","它刚才在我的座位下面。"],["Thank you very much!","太谢谢你了！"],["Is this your pen?","这是你的钢笔吗？"],["Is this your umbrella?","这是你的雨伞吗？"],["Excuse me! Is this your coat?","打扰一下！这是你的外套吗？"],["Yes, it is my bag.","是的，它是我的包。"],["Thank you so much!","太感谢你了！"]],"r":6},{"en":"Is this your …?","zh":"这是你的……吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Sorry, sir.","zh":"对不起，先生。","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Is this your …?","zh":"物品归属问答","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Nice to meet you.","zh":"很高兴见到你","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What make is it?","zh":"它是什么牌子的？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Are you a teacher?","zh":"你是教师吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What's your job?","zh":"你做什么工作？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"How are you today?","zh":"你今天好吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Look at …","zh":"看一看……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Is this your shirt?","zh":"这是你的衬衫吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Whose is this?","zh":"这是谁的？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A New Dress","zh":"一件新连衣裙","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What colour is your …?","zh":"你的……是什么颜色？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Your Passports, Please","zh":"请出示护照","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Are you …?","zh":"你们是……吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"How do you do","zh":"很高兴见到您","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What are their jobs?","zh":"他们做什么工作？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Tired and Thirsty","zh":"又累又渴","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Look at them!","zh":"看看他们！","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Which Book?","zh":"哪一本书？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Give me …","zh":"给我……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Which Glasses?","zh":"哪几只杯子？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Give me some …","zh":"给我一些……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Mrs. Smith's Kitchen","zh":"史密斯太太的厨房","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Where is it?","zh":"它在哪里？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Mrs. Smith's Living Room","zh":"史密斯太太的客厅","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Where are they?","zh":"它们在哪里？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Come In, Amy","zh":"进来吧，埃米","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What must I do?","zh":"我必须做什么？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Where's Sally?","zh":"萨莉在哪儿？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What's he doing?","zh":"他正在做什么？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Fine Day","zh":"晴天","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What are they doing?","zh":"他们正在做什么？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Our Village","zh":"我们的村庄","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Where …?","zh":"在哪里？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Making a Bookcase","zh":"做书架","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What are you going to do?","zh":"你打算做什么？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Don't Drop It","zh":"别摔了！","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What are you going to do with …?","zh":"你打算怎样处理……？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Penny's Bag","zh":"彭妮的提包","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Is there a …?","zh":"有一个……吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Hurry Up","zh":"快点儿！","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Are there any …?","zh":"有一些……吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Boss's Letter","zh":"老板的信","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Can you …?","zh":"你能……吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Cup of Coffee","zh":"一杯咖啡","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Do you like …?","zh":"你喜欢……吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"At the Butcher's","zh":"在肉店","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"He likes …","zh":"他喜欢……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Pleasant Climate","zh":"宜人的气候","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What nationality are they?","zh":"他们是哪国人？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"An Interesting Climate","zh":"有趣的气候","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Where do they come from?","zh":"他们来自哪里？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Sawyer Family","zh":"索耶一家","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What do they usually do?","zh":"他们通常做什么？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"An Unusual Day","zh":"不平常的一天","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What do they usually do?","zh":"日常与此刻","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Is That All?","zh":"就这些吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What's the time?","zh":"现在几点？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Bad Cold","zh":"重感冒","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What's the matter with them?","zh":"他们怎么了？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Thank You, Doctor","zh":"谢谢你，医生","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Don't …!","zh":"不要……！","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Not a Baby","zh":"已经不是小孩子了","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What's the time?","zh":"时间表达","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Weekend","zh":"周末","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"When were they there?","zh":"他们什么时候在那儿？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Car Race","zh":"汽车比赛","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"When were they there?","zh":"过去的时间","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"He's Awful","zh":"他讨厌透了！","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"When did you …?","zh":"你什么时候……？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Way to King Street","zh":"去国王街的路","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What did they do?","zh":"他们做了什么？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Uncomfortable Shoes","zh":"不舒适的鞋子","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"When did you …?","zh":"什么时候发生的？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Terrible Toothache","zh":"牙痛得厉害","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"When did you …?","zh":"过去的动作","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Carol's Shopping List","zh":"卡罗尔的购物单","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"I must go to the …","zh":"我必须去……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Roast Beef and Potatoes","zh":"烤牛肉和土豆","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"I had …","zh":"我吃了……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Going on Holiday","zh":"度假","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Have you had …?","zh":"你已经吃过……了吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Paris in the Spring","zh":"巴黎之春","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What have you done?","zh":"你做了什么？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Car Crash","zh":"车祸","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Have you … yet?","zh":"你已经……了吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"For Sale","zh":"待售","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Have you … yet?","zh":"已经和尚未","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Poor Ian","zh":"可怜的伊恩","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"When will …?","zh":"什么时候会……？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Our New Neighbour","zh":"我们的新邻居","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"When did you …?","zh":"过去与将来","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Tickets, Please","zh":"请出示车票","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What's the exact time?","zh":"确切时间是几点？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Small Blue Case","zh":"一只蓝色的小箱子","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Whose is it?","zh":"它是谁的？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Ow","zh":"哎哟！","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"He says that …","zh":"他说……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Card From Jimmy","zh":"吉米的明信片","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"He says he …","zh":"转述他人的话","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The French Test","zh":"法语考试","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Too, very, enough","zh":"程度的表达","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Full of Mistakes","zh":"错误百出","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"I want you to …","zh":"我想让你……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"It's Too Small","zh":"太小了！","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"How do they compare?","zh":"怎样比较？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Good Idea","zh":"好主意","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"How do they compare?","zh":"数量与程度","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Most Expensive Model","zh":"最昂贵的型号","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"How do they compare?","zh":"比较级与最高级","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Small Change","zh":"零钱","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"I've got none.","zh":"我没有。","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Knock, Knock","zh":"敲敲门","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Every, no, any and some","zh":"不定代词","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Tommy's Breakfast","zh":"汤米的早餐","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What were you doing?","zh":"你当时在做什么？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A True Story","zh":"一个真实的故事","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"It had already happened.","zh":"已经发生了","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Man in a Hat","zh":"戴帽子的男士","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Who, whom and which","zh":"关系代词","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Trip to Australia","zh":"澳大利亚之行","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Who, whom and which","zh":"限定性定语从句","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Tea for Two","zh":"两个人喝的茶","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Have to and do not need to","zh":"必须与不必","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Famous Actress","zh":"著名女演员","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"He can't be …","zh":"他不可能是……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Seventy Miles an Hour","zh":"时速七十英里","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"He can't have been …","zh":"他过去不可能是……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Don't be So Sure","zh":"别那么肯定","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"He may be …","zh":"他可能是……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Sensational News","zh":"轰动的消息","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"He said that …","zh":"他说过……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Latest Report","zh":"最新报道","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"He said that …","zh":"间接引语","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Pleasant Dream","zh":"美好的梦","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"If …","zh":"如果……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Is That You, John?","zh":"是你吗，约翰？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"He wants to know …","zh":"他想知道……","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Sally's First Train Ride","zh":"萨莉第一次乘火车","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Someone invited Sally.","zh":"有人邀请了萨莉","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Walk Through the Woods","zh":"林中散步","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"He hasn't been served yet.","zh":"还没人为他服务","w":[],"text":[],"p":[],"g":[],"loading":true}],[{"offset":0,"en":"A Private Conversation","zh":"私人谈话","w":[["private","ˈpraɪvət","形容词","私人的，非公开的","in private 表示私下里。"],["conversation","ˌkɒnvəˈseɪʃn","名词","对话；交谈","指两人或多人的谈话"],["theatre","ˈθɪətə","名词","剧院；戏院","指表演戏剧、电影等的场所"],["seat","siːt","名词","座位","指剧院、电影院等场所的座位"],["play","pleɪ","名词","戏剧，戏剧演出","a play at the theatre 指剧院上演的一出戏。"],["loudly","ˈlaʊdli","副词","大声地","描述说话或发出声音的音量"],["angry","ˈæŋgri","形容词","生气的；愤怒的","描述人的情绪状态"],["angrily","ˈæŋgrɪli","副词","愤怒地",""],["attention","əˈtenʃn","名词","注意；关注","常与pay搭配使用"],["bear","beə","动词","忍受，容忍","常见于 can’t bear doing sth.。"],["business","ˈbɪznəs","名词","事务；事","常用于it's none of your business表示不关你的事"],["rudely","ˈruːdli","副词","无礼地，粗鲁地",""],["interesting","ˈɪntrəstɪŋ","形容词","有趣的；引起兴趣的","描述事物令人感兴趣"],["behind","bɪˈhaɪnd","介词","在...后面","表示位置关系"],["actor","ˈæktə","名词","演员","指戏剧或电影中的表演者"],["none","nʌn","代词","一点也不；毫无","用于强调否定意义"],["rude","ruːd","形容词","粗鲁的；无礼的","描述人的行为或言语不礼貌"]],"core":12,"g":[["一般过去时 (Past Simple Tense)","表示过去某一时间发生的动作或存在的状态","主语 + 动词过去式","用于描述过去发生的事件、动作或状态"],["情态动词 could 的用法","could 是 can 的过去式，表示过去的能力或可能性","主语 + could/could not + 动词原形","表示过去能够或不能做某事，用于否定句时表示无法忍受"],["直接引语 (Direct Speech)","直接引用别人的话，用引号括起来","主语 + said/said angrily + \"引语\"","用于直接转述某人说的话，保持原话的语气和用词"]],"p":[["turn round","转身；扭转身体"],["pay attention","注意；关注"],["in the end","最后；终于"],["could not bear","无法忍受"],["none of your business","不关你的事"],["private conversation","私人对话"],["talk loudly","大声说话"],["get angry","生气"],["enjoy the play","欣赏戏剧"],["look at","看着；注视"]],"text":[["We reached the theatre just before eight.","我们将近八点才到剧院。"],["A woman was sitting in my seat.","一位女士正坐在我的座位上。"],["She quietly showed me her ticket.","她轻声示意我看她的票。"],["The seat number was right, but I was a day early!","座位号没错，可我早来了一天！"],["Yesterday I went to the park.","昨天我去了公园。"],["Last night I watched TV at home.","昨晚我在家看电视。"],["I could not understand the lesson.","我听不懂这节课。"],["She could not sleep last night.","她昨晚睡不着。"],["It's none of your business what I do.","我做什么不关你的事。"],["She got very tired after work.","她下班后变得非常累。"],["They got excited when they heard the news.","他们听到这个消息时变得很兴奋。"]],"r":4},{"en":"Breakfast or Lunch?","zh":"早餐还是午餐？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Please Send Me a Card","zh":"请寄张明信片给我","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"An Exciting Trip","zh":"一次令人兴奋的旅行","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"No Wrong Numbers","zh":"无错号之虞","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Percy Buttons","zh":"珀西·巴顿斯","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Too Late","zh":"太迟了","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Best and the Worst","zh":"最好的和最差的","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Cold Welcome","zh":"冷遇","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Not for Jazz","zh":"不适于演奏爵士乐","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"One Good Turn Deserves Another","zh":"礼尚往来","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Goodbye and Good Luck","zh":"一路顺风","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Greenwood Boys","zh":"绿林少年","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Do You Speak English?","zh":"你会讲英语吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Good News","zh":"佳音","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Polite Request","zh":"彬彬有礼的要求","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Always Young","zh":"青春常驻","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"He Often does This","zh":"他经常干这种事","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Sold Out","zh":"票已售完","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"One Man in a Boat","zh":"独坐孤舟","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Mad or Not?","zh":"是不是疯了？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Glass Envelope","zh":"玻璃信封","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A New House","zh":"新居","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"It Could be Worse","zh":"不幸中之万幸","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Do the English Speak English?","zh":"英国人讲的是英语吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Best Art Critics","zh":"最佳美术评论家","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Wet Night","zh":"雨夜","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"No Parking","zh":"禁止停车","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Taxi","zh":"出租汽车","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Football or Polo?","zh":"足球还是水球？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Success Story","zh":"成功者的故事","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Shopping Made Easy","zh":"购物变得很方便","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Out of the Darkness","zh":"冲出黑暗","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Quick Work","zh":"破案神速","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Stop Thief","zh":"捉贼！","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Across the Channel","zh":"横渡海峡","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Olympic Games","zh":"奥林匹克运动会","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Everything Except the Weather","zh":"唯独没有考虑天气","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Am I All Right?","zh":"我是否痊愈？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Food and Talk","zh":"进餐与交谈","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Do You Call That a Hat?","zh":"那也叫帽子吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Not Very Musical","zh":"并非很懂音乐","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Over the South Pole","zh":"飞越南极","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Through the Forest","zh":"穿过森林","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Clear Conscience","zh":"问心无愧","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Expensive and Uncomfortable","zh":"既昂贵又受罪","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Thirsty Ghost","zh":"嗜酒的鬼魂","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Did You Want to Tell Me Something?","zh":"你想对我说什么吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The End of a Dream","zh":"美梦告终","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Taken for a Ride","zh":"乘车兜风","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Reward for Virtue","zh":"对美德的奖赏","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Pretty Carpet","zh":"漂亮的地毯","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Hot Snake","zh":"触电的蛇","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Sticky Fingers","zh":"粘糊的手指","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Not a Gold Mine","zh":"并非金矿","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Faster Than Sound","zh":"比声音还快","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Can I Help You, Madam?","zh":"您要买什么，夫人？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Blessing in Disguise","zh":"因祸得福","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"In or Out?","zh":"进来还是出去？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Future","zh":"卜算未来","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Trouble with the Hubble","zh":"哈勃望远镜的困境","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"After the Fire","zh":"大火之后","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"She Was Not Amused","zh":"她并不觉得好笑","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Channel Tunnel","zh":"海峡隧道","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Jumbo Versus the Police","zh":"小象对警察","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Sweet as Honey","zh":"像蜜一样甜","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Volcanoes","zh":"火山","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Persistent","zh":"纠缠不休","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"But not Murder","zh":"并非谋杀","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Red for Danger","zh":"危险的红色","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Famous Clock","zh":"著名的大钟","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Car Called Bluebird","zh":"名叫蓝鸟的赛车","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Record-Holder","zh":"纪录保持者","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Out of the Limelight","zh":"舞台之外","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"SOS","zh":"呼救信号","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"April Fools' Day","zh":"愚人节","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Successful Operation","zh":"一次成功的手术","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Last One","zh":"最后一支烟","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"By Air","zh":"乘飞机","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Crystal Palace","zh":"水晶宫","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Escape","zh":"脱逃","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Monster or Fish?","zh":"是怪物还是鱼？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"After the Elections","zh":"大选之后","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"On Strike","zh":"罢工","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Never Too Old To Learn","zh":"活到老学到老","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Out of Control","zh":"失控","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Perfect Alibi","zh":"完美的不在场证明","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Trapped in a Mine","zh":"困在矿井里","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Slip of the Tongue","zh":"口误","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What's for Supper?","zh":"晚餐吃什么？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Three Men in a Basket","zh":"篮子里的三个人","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Asking for Trouble","zh":"自找麻烦","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Noble Gift","zh":"崇高的礼物","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Future Champions","zh":"未来的冠军","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Fantasy","zh":"纯属虚构","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Dead Return","zh":"亡灵返乡","w":[],"text":[],"p":[],"g":[],"loading":true}],[{"offset":0,"en":"A Puma at Large","zh":"逃遁的美洲狮","w":[["puma","ˈpjuːmə","名词","美洲狮","一种原产于美洲的大型猫科动物，可数名词"],["spot","spɒt","动词","发现，认出","指从背景中辨认出不易看见的事物。"],["evidence","ˈevɪdəns","名词","证据，迹象",""],["accumulate","əˈkjuːmjəleɪt","动词","积累；积聚","可作及物动词表示“积累某物”，也可作不及物动词表示“逐渐增多”"],["oblige","əˈblaɪdʒ","动词","迫使；使感到必须做","常用被动结构：be/feel obliged to do sth 表示“觉得有义务做某事”"],["hunt","hʌnt","名词","搜寻；捕猎","常用搭配：hunt for sb/sth 表示“搜寻某人/某物”"],["blackberry","ˈblækbəri","名词","黑莓",""],["human being","ˌhjuːmən ˈbiːɪŋ","名词","人，人类",""],["corner","ˈkɔːnə(r)","动词","使走投无路；逼入绝境","常用被动语态be cornered表示“被逼入绝境”"],["trail","treɪl","名词","痕迹；踪迹","指人或动物经过时留下的一系列痕迹，常用搭配：a trail of sth"],["print","prɪnt","名词","印迹，足迹",""],["cling","klɪŋ","动词","紧贴；附着","不及物动词，过去式和过去分词为clung，常用搭配：cling to sth"],["convince","kənˈvɪns","动词","使确信；使信服","常用结构：convince sb of sth / convince sb that 从句，被动结构be convinced that表示“坚信…”"],["somehow","ˈsʌmhaʊ","副词","不知怎么地",""],["disturb","dɪˈstɜːb","动词","打扰，使不安",""],["extraordinarily","ɪkˈstrɔːdnrəli","副词","极其；非常地","用于修饰形容词或副词，加强程度"],["confirm","kənˈfɜːm","动词","证实；确认","后可接名词、that从句或wh-从句，表示确认某件事的真实性"],["possession","pəˈzeʃn","名词","拥有；所有物","常用搭配：in the possession of sb 表示“为某人所有”，in possession of 表示“某人拥有某物”"],["disturbing","dɪˈstɜːbɪŋ","形容词","令人不安的；引起恐慌的","用于修饰事物，区别于disturbed（感到不安的，修饰人）"]],"core":15,"g":[["情态动词表推测（对过去的肯定推测）","用来表示对过去已经发生的事情的确定性推断，说话人对推测的内容有较高的把握","must have done / must have been doing","仅用于肯定句中，否定推测用can't have done，疑问推测用can have done"],["同位语从句","在复合句中用作同位语的从句，用于解释说明前面名词的具体内容","抽象名词（news, fact, report, idea, thought等）+ that + 完整陈述语序的从句","that在同位语从句中不充当任何成分，仅起连接作用，无实际含义，一般不可省略"],["让步/原因状语从句的省略","当状语从句的主语和主句主语一致，且从句谓语含有be动词时，可以省略从句的主语和be动词","连词（when, while, if, though等）+ 现在分词/过去分词/介词短语/形容词","现在分词表示和主语是主动关系，过去分词表示和主语是被动关系"]],"p":[["at large","表示（危险的人或动物）在逃、逍遥法外；也可表示“总的来说”"],["take sth seriously","认真对待某事，重视某事，否定形式为not take sth seriously"],["feel obliged to do sth","觉得有义务做某事，被迫做某事，强调主观上的责任感"],["leave behind","留下；遗留，宾语可放在leave和behind之间，也可放在behind之后"],["complain of","抱怨；诉说（病痛、不适等），后接名词或动名词"],["in the possession of","为某人所有，主语是被拥有的事物，注意和in possession of（主语是拥有者）区分"],["go on","持续；继续，此处表示事件持续发生，后可接一段时间"]],"text":[["At dawn, a farmer spotted a line of prints in the snow.","黎明时分，一位农夫发现雪地里有一行足迹。"],["The trail led straight to a shed where he kept his tools.","足迹直通他存放工具的棚屋。"],["Convinced that a puma was hiding inside, he called a ranger.","他确信里面藏着美洲狮，便打电话叫来护林员。"],["The camera above the door told a different story.","门上方的摄像头却揭示了另一番景象。"],["Two enormous dogs had spent the night there.","两只大狗在那里过了一夜。"],["It is exciting to think that we will go to the beach for vacation next week.","想到我们下周要去海边度假，就很令人兴奋。"],["It is disappointing to think that he failed the exam again after studying so hard.","想到他这么努力学习还是考试不及格，就很令人失望。"],["However, as the complaints from customers began to accumulate, the company felt obliged to recall the product, for the design flaw had caused several safety accidents.","然而，随着消费者的投诉越来越多，公司感到有必要召回产品，因为这个设计缺陷已经造成了多起安全事故。"],["However, as the waste in the river began to accumulate, the local residents felt obliged to report to the environmental department, for the water had become too dirty to use.","然而，随着河里的垃圾越积越多，当地居民觉得有必要向环保部门举报，因为水已经脏得没法用了。"],["The project proved challenging, for we lacked the professional technology and enough funding.","这个项目很有挑战性，因为我们缺少专业技术和足够的资金。"],["The final exam proved easy, for all the questions were from the exercises we had done before.","期末考试很简单，因为所有题目都来自我们之前做过的练习。"]],"r":5},{"en":"Thirteen Equals One","zh":"十三等于一","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"An Unknown Goddess","zh":"无名女神","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Double Life of Alfred Bloggs","zh":"阿尔弗雷德的双重生活","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Facts","zh":"确切数字","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Smash and Grab","zh":"砸橱窗抢劫","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Mutilated Ladies","zh":"残钞鉴别组","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Famous Monastery","zh":"著名的修道院","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Flying Cats","zh":"飞猫","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Loss of the Titanic","zh":"泰坦尼克号的沉没","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Not Guilty","zh":"无罪","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Life on a Desert Island","zh":"荒岛生活","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"It's Only Me","zh":"是我，别害怕","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Noble Gangster","zh":"贵族歹徒","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Fifty Pence Worth of Trouble","zh":"五十便士的麻烦","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Mary Had a Little Lamb","zh":"玛丽有一只小羊羔","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Longest Suspension Bridge in the World","zh":"世界上最长的吊桥","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Electric Currents in Modern Art","zh":"现代艺术中的电流","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Very Dear Cat","zh":"一只昂贵的猫","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Pioneer Pilots","zh":"飞行员的先驱","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Daniel Mendoza","zh":"丹尼尔·门多萨","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"By Heart","zh":"熟记台词","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"One Man's Meat is Another Man's Poison","zh":"各有所爱","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Skeleton in the Cupboard","zh":"家丑","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Cutty Sark","zh":"卡蒂萨克号帆船","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Wanted a Large Biscuit Tin","zh":"征求大饼干筒","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Nothing to Sell and Nothing to Buy","zh":"不卖也不买","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Five Pounds Too Dear","zh":"贵了五英镑","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Funny or Not?","zh":"是否可笑？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Death of a Ghost","zh":"幽灵之死","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Lovable Eccentric","zh":"可爱的怪人","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Lost Ship","zh":"沉船","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Day to Remember","zh":"值得纪念的一天","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Happy Discovery","zh":"幸运的发现","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Justice was Done","zh":"伸张正义","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Chance in a Million","zh":"百万分之一的机会","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Westhaven Express","zh":"威斯特海文快车","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The First Calendar","zh":"最早的日历","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Nothing to Worry About","zh":"不必担心","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Who's Who","zh":"真假难辨","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Illusions of Pastoral Peace","zh":"宁静田园的遐想","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Modern Cavemen","zh":"现代洞穴人","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Fully Insured","zh":"全额保险","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Speed and Comfort","zh":"又快又舒适","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Power of the Press","zh":"新闻界的力量","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Do It Yourself","zh":"自己动手","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Too High a Price?","zh":"代价太高？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Silent Village","zh":"沉默的村庄","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Ideal Servant","zh":"理想的仆人","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"New Year Resolutions","zh":"新年决心","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Predicting the Future","zh":"预测未来","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Mud is Mud","zh":"泥就是泥","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"In the Public Interest","zh":"为了公众的利益","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Instinct or Cleverness?","zh":"本能还是机智？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"From the Earth Greetings","zh":"来自地球的问候","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Our Neighbour, the River","zh":"河流，我们的邻居","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Back in the Old Country","zh":"重返故里","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Spot of Bother","zh":"一点儿小麻烦","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Collecting","zh":"收藏","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Too Early and Too Late","zh":"太早和太晚","w":[],"text":[],"p":[],"g":[],"loading":true}],[{"offset":0,"en":"Finding Fossil Man","zh":"发现化石人","w":[["fossil man","ˈfɒsl mæn","名词","化石人","指通过化石遗存研究的古人类。"],["recount","rɪˈkaʊnt","动词","讲述，叙述","指详细复述已经发生的事，宾语多为故事、经历等"],["saga","ˈsɑːgə","名词","英雄传说，长篇故事","指讲述家族、民族历史的长篇传奇叙事"],["legend","ˈledʒənd","名词","传说，传奇故事","指民间口头流传的历史相关故事，也可指传奇人物"],["migration","maɪˈgreɪʃn","名词","迁移，迁徙","可指人类、动物的大规模迁居，也可指数据、人口的流动迁移"],["anthropologist","ˌænθrəˈpɒlədʒɪst","名词","人类学家","指研究人类起源、发展、文化习俗的专业学者"],["ancestor","ˈænsestə(r)","名词","祖先，祖宗","指家族或民族的先辈，反义词为descendant（后代）"],["Polynesian","ˌpɒlɪˈniːʒɪən","形容词","波利尼西亚人的，波利尼西亚的",""],["Indonesia","ˌɪndəʊˈniːʒə","名词","印尼",""],["archaeologist","ˌɑːkiˈɒlədʒɪst","名词","考古学家","指通过研究古代遗存、文物还原历史的专业学者"],["flint","flɪnt","名词","燧石，火石","指一种坚硬的硅质岩石，古时用于制作工具或取火"],["rot","rɒt","动词","腐烂，腐败","指有机体被微生物分解变质，也可引申为制度、社会衰败"],["fossil","ˈfɒsl","名词","化石","指远古生物的遗骸、遗迹经地质作用形成的石头，也可引申指思想守旧的人"],["preserve","prɪˈzɜːv","动词","保存，保留","强调使事物保持原有状态不被损坏，也可指食物保鲜、腌制"],["remote","rɪˈməʊt","形容词","遥远的，久远的","可表示时间、空间上的遥远，也可指关系疏远"],["shape","ʃeɪp","动词","塑造，使成形","指将材料加工为特定形状，也可引申为影响、塑造性格、观点等"],["decay","dɪˈkeɪ","动词","腐烂，衰变","强调逐渐分解变坏的过程，可用于物质、建筑、社会制度等"]],"core":12,"g":[["关系副词where与关系代词who引导的限定性定语从句","限定性定语从句用于修饰先行词，对先行词的范围进行限定，删除从句后主句意思会不完整。where指代表示地点的先行词，在从句中作地点状语；who指代表示人的先行词，在从句中作主语或宾语。","1. 表地点的先行词 + where + 完整从句；2. 表人的先行词 + who + 从句（who充当主语/宾语）","当需要对表示地点、人的名词进行限定说明时使用，使表达更准确具体。"],["may have done结构表对过去的推测","该结构用于表示说话人对过去已经发生的事情的不确定推测，推测发生的可能性中等，语气较为委婉。","主语 + may/might + have + 动词过去分词","当没有确切证据证明过去某事是否发生，仅进行可能性推测时使用。"]],"p":[["hand down","动词短语，指将传统、故事、财产等代代传承，常用被动语态be handed down"],["read of","固定搭配，指读到、获悉某类信息，相当于read about"],["from generation to generation","副词短语，在句中作状语，表示一代接一代地"],["neither...nor...","并列连词短语，连接两个并列成分，表示“既不…也不…”，连接主语时谓语动词遵循就近原则"],["rot away","动词短语，指完全腐烂、烂掉，强调腐烂的最终结果"],["without trace","副词短语，在句中作状语，表示毫无踪迹、无影无踪"],["even now","副词短语，表强调，意为“即使到现在，即便在如今”"],["long ago","副词短语，指很久以前，常用于一般过去时的句子中"]],"text":[["A stone tool can outlast the hand that shaped it by thousands of years.","一件石器的留存时间可能比打造它的人长数千年。"],["Yet the stone alone tells us little about its maker.","然而单看这块石头，我们很难了解制作者。"],["It is the position of the tool among bones and ashes that gives the discovery its significance.","赋予这项发现意义的，是石器在骨骼和灰烬之间所处的位置。"],["An archaeologist therefore records the surroundings before moving a single object.","因此，考古学家在挪动任何物件之前都会先记录周围的环境。"],["The only way that you can get high marks in the final exam is to review all the lessons carefully.","你在期末考试中取得高分的唯一方法是认真复习所有课程。"],["The only way that the company can reduce costs is to improve production efficiency.","这家公司降低成本的唯一方法是提升生产效率。"],["These old photos are useful because they can tell us something about the city's great changes in the past 30 years.","这些老照片很有用，因为它们能告诉我们这座城市过去30年的巨大变化的相关信息。"],["These survey data are useful because they can tell us something about consumers' preference for new energy vehicles.","这些调查数据很有用，因为它们能告诉我们消费者对新能源汽车的偏好的相关信息。"],["Paper is easy to preserve, and so the ancient books written thousands of years ago have remained when even the palaces where they were stored have disappeared.","纸张容易保存，因此即使存放这些古籍的宫殿已经消失，数千年前写下的古籍依然留存了下来。"],["True love does not change, and so the promise they made to each other has remained when even the ring that witnessed their engagement has been lost.","真爱不会改变，因此即使见证他们订婚的戒指已经丢失，他们对彼此许下的承诺依然留存。"]],"r":4},{"en":"Spare That Spider","zh":"别伤害蜘蛛","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Matterhorn Man","zh":"马特霍恩峰征服者","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Seeing Hands","zh":"能看见东西的手","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Youth","zh":"青年","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Sporting Spirit","zh":"体育精神","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Bats","zh":"蝙蝠","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Trading Standards","zh":"贸易标准","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Royal Espionage","zh":"王室谍报活动","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Silicon Valley","zh":"硅谷","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"How to Grow Old","zh":"如何安度晚年","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Banks and Their Customers","zh":"银行和顾客","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Search for Oil","zh":"寻找石油","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Butterfly Effect","zh":"蝴蝶效应","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Secrecy in Industry","zh":"工业保密","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Modern City","zh":"现代城市","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"A Man-made Disease","zh":"人为的疾病","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Porpoises","zh":"海豚","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Stuff of Dreams","zh":"梦的本质","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Snake Poison","zh":"蛇毒","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"William S. Hart and the Early Western Film","zh":"威廉·哈特与早期西部片","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Knowledge and Progress","zh":"知识与进步","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Bird Flight","zh":"鸟的飞行","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Beauty","zh":"美","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Non-Auditory Effects of Noise","zh":"噪声的非听觉效应","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Past Life of the Earth","zh":"地球上的昔日生命","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Vasa","zh":"瓦萨号","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Patients and Doctors","zh":"病人与医生","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Hovercraft","zh":"气垫船","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Exploring the Sea-Floor","zh":"探索海底","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Sculptor Speaks","zh":"雕塑家的话","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Galileo Reborn","zh":"伽利略的复生","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Education","zh":"教育","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Adolescence","zh":"青春期","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Space Odyssey","zh":"太空探索","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Cost of Government","zh":"政府的开支","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Process of Ageing","zh":"衰老的过程","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Water and the Traveller","zh":"水与旅行者","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"What Every Writer Wants","zh":"作家之所求","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Waves","zh":"波浪","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Training Elephants","zh":"训练大象","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Recording an Earthquake","zh":"记录地震","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Are There Strangers in Space?","zh":"宇宙中有外星人吗？","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Patterns of Culture","zh":"文化模式","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Of Men and Galaxies","zh":"人和星系","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Hobbies","zh":"业余爱好","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"The Great Escape","zh":"大逃亡","w":[],"text":[],"p":[],"g":[],"loading":true},{"en":"Planning a Share Portfolio","zh":"规划股票投资组合","w":[],"text":[],"p":[],"g":[],"loading":true}]],ipa={"excuse":"ɪkˈskjuːz","me":"miː","yes":"jes","is":"ɪz","this":"ðɪs","your":"jɔː","handbag":"ˈhændbæɡ","pardon":"ˈpɑːdn","it":"ɪt","thank you":"θæŋk juː","very much":"ˈveri mʌtʃ","you":"juː","dropped":"drɒpt","something":"ˈsʌmθɪŋ","key":"kiː","was":"wɒz","under":"ˈʌndə","my":"maɪ","seat":"siːt","thank":"θæŋk","very":"ˈveri","much":"mʌtʃ","pen":"pen","umbrella":"ʌmˈbrelə","coat":"kəʊt","bag":"bæg","so":"səʊ","private":"ˈpraɪvət","conversation":"ˌkɒnvəˈseɪʃən","theatre":"ˈθɪətə","play":"pleɪ","loudly":"ˈlaʊdli","angry":"ˈæŋgri","angrily":"ˈæŋgrɪli","attention":"əˈtenʃən","bear":"beə","business":"ˈbɪznɪs","rudely":"ˈruːdli","interesting":"ˈɪntrɪstɪŋ","behind":"bɪˈhaɪnd","actor":"ˈæktə","none":"nʌn","rude":"ruːd","we":"wiː","reached":"riːtʃt","the":"ðə","just":"dʒʌst","before":"bɪˈfɒː","eight":"eɪt","a":"ə","woman":"ˈwʊmən","sitting":"ˈsɪtɪŋ","in":"ɪn","she":"ʃiː","quietly":"ˈkwaɪətli","her":"hɜː","ticket":"ˈtɪkɪt","number":"ˈnʌmbə","right":"raɪt","but":"bʌt","i":"aɪ","day":"deɪ","early":"ˈɜːli","yesterday":"ˈjestədi","went":"went","to":"tuː","park":"pɑːk","last":"lɑːst","night":"naɪt","at":"æt","home":"həʊm","could":"kʊd","not":"nɒt","understand":"ˌʌndəˈstænd","lesson":"ˈlesn","sleep":"sliːp","it's":"ɪts","of":"ɒv","what":"hwɒt","do":"duː","got":"gɒt","tired":"taɪəd","after":"ˈɑːftə","work":"wɜːk","they":"ðeɪ","excited":"ɪkˈsaɪtɪd","when":"hwen","heard":"hɜːd","news":"njuːz","puma":"ˈpjuːmə","spot":"spɒt","evidence":"ˈevɪdəns","accumulate":"əˈkjuːmjəleɪt","oblige":"əˈblaɪdʒ","hunt":"hʌnt","blackberry":"ˈblækbəri","human being":"ˌhjuːmən ˈbiːɪŋ","corner":"ˈkɒːnə","trail":"treɪl","print":"prɪnt","cling":"klɪŋ","convince":"kənˈvɪns","somehow":"ˈsʌmhaʊ","disturb":"dɪˈstɜːb","extraordinarily":"ɪkˈstrɔːdnrəli","confirm":"kənˈfɜːm","possession":"pəˈzeʃən","disturbing":"dɪˈstɜːbɪŋ","dawn":"dɒːn","farmer":"ˈfɑːmə","spotted":"ˈspɒtɪd","line":"laɪn","snow":"snəʊ","led":"led","straight":"streɪt","shed":"ʃed","where":"hwєə","he":"hiː","kept":"kept","his":"hɪz","tools":"tuːlz","convinced":"kənˈvɪnst","that":"ðæt","hiding":"ˈhaɪdɪŋ","inside":"ˈɪnˈsaɪd","ranger":"ˈreɪnʒə","camera":"ˈkæmərə","above":"əˈbʌv","door":"dɒː","told":"təʊld","different":"ˈdɪfərənt","story":"ˈstɒːri","two":"tuː","enormous":"ɪˈnɒːməs","had":"hæd","spent":"spent","there":"ðeə","exciting":"ɪkˈsaɪtɪŋ","think":"θɪŋk","will":"wɪl","go":"goʊ","beach":"biːtʃ","for":"fɒː","vacation":"veɪˈkeɪʃən","next":"ˈnekst","week":"wiːk","disappointing":"ˌdɪsəˈpɔɪntɪŋ","exam":"ɪgˈzæm","again":"əˈɡen","hard":"hɑːd","however":"haʊˈevə","as":"æz","complaints":"kəmˈpleɪnts","from":"frɒm","began":"bɪˈgæn","company":"ˈkʌmpəni","felt":"felt","recall":"rɪˈkɒːl","product":"ˈprɒdʌkt","design":"dɪˈzaɪn","flaw":"flɔː","several":"ˈsevərəl","safety":"ˈseɪfti","waste":"weɪst","river":"ˈrɪvə","local":"ˈləʊkəl","report":"rɪˈpɒːt","environmental":"ɪnˌvaɪərənˈmentəl","department":"dɪˈpɑːtmənt","water":"ˈwɒːtə","become":"bɪˈkʌm","too":"tuː","dirty":"ˈdɜːti","use":"juːs","project":"ˈprɒdʒekt","challenging":"ˈtʃælɪndʒɪŋ","lacked":"lækt","professional":"prəˈfeʃənl","technology":"tekˈnɒlədʒi","and":"ænd","enough":"ɪˈnʌf","funding":"ˈfʌndɪŋ","final":"ˈfaɪnl","easy":"ˈiːzi","all":"ɒːl","were":"wɜː","done":"dʌn","fossil man":"ˈfɒsl mæn","recount":"rɪˈkaʊnt","saga":"ˈsɑːgə","legend":"ˈledʒənd","migration":"maɪˈgreɪʃn","anthropologist":"ˌænθrəˈpɒlədʒɪst","ancestor":"ˈænsestə(r)","polynesian":"ˌpɒlɪˈniːʒɪən","indonesia":"ˌɪndəʊˈniːʒə","archaeologist":"ˌɑːkiˈɒlədʒɪst","flint":"flɪnt","rot":"rɒt","fossil":"ˈfɒsəl","preserve":"prɪˈzɜːv","remote":"rɪˈməʊt","shape":"ʃeɪp","decay":"dɪˈkeɪ","stone":"stəʊn","tool":"tuːl","can":"kæn","outlast":"ˌaʊtˈlɑːst","hand":"hænd","shaped":"ʃeɪpt","by":"baɪ","yet":"jet","alone":"əˈləʊn","us":"ʌs","little":"ˈlɪtl","about":"əˈbaʊt","its":"ɪts","maker":"ˈmeɪkə","position":"pəˈzɪʃən","among":"əˈmʌŋ","bones":"bəʊnz","discovery":"dɪsˈkʌvəri","significance":"sɪgˈnɪfɪkəns","an":"æn","therefore":"ˈðєəfɒː","surroundings":"səˈrajndɪŋz","moving":"ˈmuːvɪŋ","single":"ˈsɪŋgl","object":"ˈɒbdʒekt","only":"ˈəʊnli","way":"weɪ","get":"get","high":"haɪ","review":"rɪˈvjuː","lessons":"ˈlesənz","carefully":"ˈkєəfʊli","reduce":"rɪˈdjuːs","improve":"ɪmˈpruːv","production":"prəˈdʌkʃən","efficiency":"ɪˈfɪʃənsi","these":"ðiːz","old":"əʊld","are":"ɑː","useful":"ˈjuːsfʊl","because":"bɪˈkɒːz","tell":"tel","great":"greɪt","past":"pɑːst","survey":"səˈveɪ","data":"ˈdeɪtə","preference":"ˈprefərəns","new":"njuː","energy":"ˈenədʒi","paper":"ˈpeɪpə","ancient":"ˈeɪnʃənt","written":"ˈrɪtn","ago":"əˈgəʊ","have":"hæv","remained":"rɪˈmeɪnd","even":"ˈiːvən","palaces":"ˈpælɪsɪz","true":"truː","love":"lʌv","does":"dʌz","change":"tʃeɪndʒ","promise":"ˈprɒmɪs","made":"meɪd","each":"iːtʃ","other":"ˈʌðə","has":"hæz","ring":"rɪŋ","witnessed":"ˈwɪtnɪst","their":"ðeə","engagement":"ɪnˈgeɪdʒdmənt","been":"biːn","lost":"lɒst"},american={"excuse":"ɪkˈskjuːz","me":"miː","yes":"jes","is":"ɪz","this":"ðɪs","your":"jɔːr","handbag":"ˈhændˌbæɡ","pardon":"ˈpɑrdən","it":"ɪt","thank you":"θæŋk juː","very much":"ˈveri mʌtʃ","you":"juː","dropped":"ˈdrɑpt","something":"ˈsəmθɪŋ","key":"ˈki","was":"ˈwɑz","under":"ˈəndɝ","my":"ˈmaɪ","seat":"ˈsit","thank":"ˈθæŋk","very":"ˈvɛri","much":"ˈmətʃ","pen":"ˈpɛn","umbrella":"ˈəmˌbrɛɫə","coat":"ˈkoʊt","bag":"ˈbæɡ","so":"ˈsoʊ","private":"ˈpraɪvət","conversation":"ˌkɑnvɝˈseɪʃən","theatre":"ˈθiətɝ","play":"ˈpɫeɪ","loudly":"ˈɫaʊdɫi","angry":"ˈæŋɡri","angrily":"ˈæŋɡrəɫi","attention":"əˈtɛnʃən","bear":"ˈbɛr","business":"ˈbɪznəs","rudely":"ˈrudɫi","interesting":"ˈɪntɝəstɪŋ","behind":"bɪˈhaɪnd","actor":"ˈæktɝ","none":"ˈnən","rude":"ˈrud","we":"ˈwi","reached":"ˈritʃt","the":"ðə","just":"ˈdʒəst","before":"ˌbiˈfɔr","eight":"ˈeɪt","a":"ə","woman":"ˈwʊmən","sitting":"ˈsɪtɪŋ","in":"ˈɪn","she":"ˈʃi","quietly":"ˈkwaɪətɫi","her":"ˈhɝ","ticket":"ˈtɪkət","number":"ˈnəmbɝ","right":"ˈraɪt","but":"ˈbət","i":"ˈaɪ","day":"ˈdeɪ","early":"ˈɝɫi","yesterday":"ˈjɛstɝˌdeɪ","went":"ˈwɛnt","to":"tuː","park":"ˈpɑrk","last":"ˈɫæs","night":"ˈnaɪt","at":"ˈæt","home":"ˈhoʊm","could":"ˈkʊd","not":"ˈnɑt","understand":"ˌəndɝˈstænd","lesson":"ˈɫɛsən","sleep":"ˈsɫip","it's":"ˈɪts","of":"ˈəv","what":"ˈhwət","do":"ˈdu","got":"ˈɡɑt","tired":"ˈtaɪɝd","after":"ˈæftɝ","work":"ˈwɝk","they":"ˈðeɪ","excited":"ɪkˈsaɪtəd","when":"ˈhwɛn","heard":"ˈhɝd","news":"ˈnjuz","puma":"ˈpumə","spot":"ˈspɑt","evidence":"ˈɛvədəns","accumulate":"əkˈjumjəˌɫeɪt","oblige":"əˈbɫaɪdʒ","hunt":"ˈhənt","blackberry":"ˈbɫækˌbɛri","human being":"ˈhjumən ˈbiɪŋ","corner":"ˈkɔrnɝ","trail":"ˈtreɪɫ","print":"ˈprɪnt","cling":"ˈkɫɪŋ","convince":"kənˈvɪns","somehow":"ˈsəmˌhaʊ","disturb":"dɪˈstɝb","extraordinarily":"ɛkˌstrɔrdəˈnɛrəɫi","confirm":"kənˈfɝm","possession":"pəˈzɛʃən","disturbing":"dɪˈstɝbɪŋ","dawn":"ˈdɔn","farmer":"ˈfɑrmɝ","spotted":"ˈspɑtɪd","line":"ˈɫaɪn","snow":"ˈsnoʊ","led":"ˈɫɛd","straight":"ˈstreɪt","shed":"ˈʃɛd","where":"ˈhwɛr","he":"ˈhi","kept":"ˈkæpt","his":"ˈhɪz","tools":"ˈtuɫz","convinced":"kənˈvɪnst","that":"ˈðæt","hiding":"ˈhaɪdɪŋ","inside":"ˈɪnˌsaɪd","ranger":"ˈreɪndʒɝ","camera":"ˈkæmɝə","above":"əˈbəv","door":"ˈdɔr","told":"ˈtoʊɫd","different":"ˈdɪfɝənt","story":"ˈstɔri","two":"ˈtu","enormous":"iˈnɔrməs","had":"ˈhæd","spent":"ˈspɛnt","there":"ˈðɛr","exciting":"ɪkˈsaɪtɪŋ","think":"ˈθɪŋk","will":"ˈwɪɫ","go":"ˈɡoʊ","beach":"ˈbitʃ","for":"ˈfɔr","vacation":"veɪˈkeɪʃən","next":"ˈnɛks","week":"ˈwik","disappointing":"ˌdɪsəˈpɔɪnɪŋ","exam":"ɪɡˈzæm","again":"əˈɡeɪn","hard":"ˈhɑrd","however":"ˌhaʊˈɛvɝ","as":"ˈæz","complaints":"kəmˈpɫeɪnts","from":"ˈfrəm","began":"biˈɡæn","company":"ˈkəmpəˌni","felt":"ˈfɛɫt","recall":"ˈriˌkɔɫ","product":"ˈprɑdəkt","design":"dɪˈzaɪn","flaw":"ˈfɫɔ","several":"ˈsɛvɝəɫ","safety":"ˈseɪfti","waste":"ˈweɪst","river":"ˈrɪvɝ","local":"ˈɫoʊkəɫ","report":"riˈpɔrt","environmental":"ɪnˌvaɪrənˈmɛnəɫ","department":"dɪˈpɑrtmənt","water":"ˈwɔtɝ","become":"bɪˈkəm","too":"ˈtu","dirty":"ˈdɝti","use":"ˈjus","project":"ˈprɑdʒɛkt","challenging":"ˈtʃæɫəndʒɪŋ","lacked":"ˈɫækt","professional":"prəˈfɛʃənəɫ","technology":"tɛkˈnɑɫədʒi","and":"ˈænd","enough":"iˈnəf","funding":"ˈfəndɪŋ","final":"ˈfaɪnəɫ","easy":"ˈizi","all":"ˈɔɫ","were":"ˈwɝ","done":"ˈdən","fossil man":"ˈfɑsəɫ ˈmæn","recount":"ˌriˈkaʊnt","saga":"ˈsɑɡə","legend":"ˈɫɛdʒənd","migration":"maɪˈɡreɪʃən","anthropologist":"ˌænθrəˈpɑɫədʒəst","ancestor":"ˈænˌsɛstɝ","polynesian":"ˌpɑˌɫɪˈniʒən","indonesia":"ˌɪndoʊˈniʒə","archaeologist":"ˌɑrkiˈɑɫədʒɪst","flint":"ˈfɫɪnt","rot":"ˈrɑt","fossil":"ˈfɑsəɫ","preserve":"prəˈzɝv","remote":"riˈmoʊt","shape":"ˈʃeɪp","decay":"dɪˈkeɪ","stone":"ˈstoʊn","tool":"ˈtuɫ","can":"ˈkæn","outlast":"ˈaʊtˌɫæst","hand":"ˈhænd","shaped":"ˈʃeɪpt","by":"ˈbaɪ","yet":"ˈjɛt","alone":"əˈɫoʊn","us":"ˈəs","little":"ˈɫɪtəɫ","about":"əˈbaʊt","its":"ˈɪts","maker":"ˈmeɪkɝ","position":"pəˈzɪʃən","among":"əˈməŋ","bones":"ˈboʊnz","discovery":"ˌdɪsˈkəvri","significance":"səɡˈnɪfɪkəns","an":"ˈæn","therefore":"ˈðɛrˌfɔr","surroundings":"sɝˈaʊndɪŋz","moving":"ˈmuvɪŋ","single":"ˈsɪŋɡəɫ","object":"ˈɑbdʒɛkt","only":"ˈoʊnɫi","way":"ˈweɪ","get":"ˈɡɛt","high":"ˈhaɪ","review":"ˌrivˈju","lessons":"ˈɫɛsənz","carefully":"ˈkɛrfəɫi","reduce":"rəˈdus","improve":"ˌɪmˈpruv","production":"pɝˈdəkʃən","efficiency":"ɪˈfɪʃənsi","these":"ˈðiz","old":"ˈoʊɫd","are":"ˈɑr","useful":"ˈjusfəɫ","because":"bɪˈkɑz","tell":"ˈtɛɫ","great":"ˈɡreɪt","past":"ˈpæst","survey":"ˈsɝˌveɪ","data":"ˈdætə","preference":"ˈprɛfɝəns","new":"ˈnju","energy":"ˈɛnɝdʒi","paper":"ˈpeɪpɝ","ancient":"ˈeɪnʃənt","written":"ˈrɪtən","ago":"əˈɡoʊ","have":"ˈhæv","remained":"riˈmeɪnd","even":"ˈivɪn","palaces":"ˈpæɫəsəz","true":"ˈtru","love":"ˈɫəv","does":"ˈdəz","change":"ˈtʃeɪndʒ","promise":"ˈprɑməs","made":"ˈmeɪd","each":"ˈitʃ","other":"ˈəðɝ","has":"ˈhæz","ring":"ˈrɪŋ","witnessed":"ˈwɪtnəst","their":"ˈðɛr","engagement":"ɛnˈɡeɪdʒmənt","been":"ˈbɪn","lost":"ˈɫɔst"}
+</script>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], pad=x=>String(x).padStart(2,'0')
+const paths={
+ person:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1a8 6 0 0 1 16 0v1',
+ menu:'M3 6h18M3 12h18M3 18h18', list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
+ search:'M18 10.5a7.5 7.5 0 1 1-15 0a7.5 7.5 0 1 1 15 0ZM16 16l5 5',
+ star:'M12 2l3.15 6.45 7.1 1-5.12 5 .99 7.05L12 18.12 5.8 21.5l1.1-7.05-5.15-5 7.1-1Z',
+ gear:'M10 2h4l.6 2.5 2 .9 2.3-1.2 2.6 3.1-1.6 2 .5 2.1 2.1 1.4-1 3.8-2.6.1-1.4 1.7.2 2.4L14 22l-1.7-2H10l-1.6 1.7-3.5-2 .6-2.5-1.2-1.8-2.5-.5-.3-4 2.4-1 .8-2.1-1.2-2.1L6.6 3l2.1 1.4ZM15.3 12a3.3 3.3 0 1 1-6.6 0a3.3 3.3 0 0 1 6.6 0Z',
+ book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15',
+ words:'M6 3h14v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 19a2 2 0 0 1 2-2h14M9 13l3-7 3 7M10 11h4',
+ chat:'M5 18l-2 4 6-2h6a7 7 0 0 0 7-7v-3a7 7 0 0 0-7-7H9a7 7 0 0 0-7 7v3q0 3 3 5ZM7 9h10M7 14h6',
+ grammar:'M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM14 2v6h6M8 12h8M8 16h6',
+ cards:'M3 8l-1 1 5 12 3-1M8 5l11-2 3 15-11 2Z M12 9l5-1M13 13l3-.5',
+ quiz:'M8 5H5Q3 5 3 7v13q0 2 2 2h14q2 0 2-2V7q0-2-2-2h-3M8 2h8v5H8ZM8 14l3 3 5-6',
+ play:'M6 4Q6 2 8 3l13 8q1 1 0 2L8 21q-2 1-2-1Z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',
+ next:'M5 5v14l10-7ZM18 5v14',prev:'M19 5v14L9 12ZM6 5v14',
+ down:'M6 9l6 6 6-6',up:'M6 15l6-6 6 6',right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',
+ check:'M4 12l5 5L20 6',done:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M7.5 12l3 3 6-6',
+ audio:'M11 4L6 9H2v6h4l5 5ZM15 8q4 4 0 8M18 4.5q7 7.5 0 15',
+ eye:'M1.5 12Q12-4 22.5 12Q12 28 1.5 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+ blind:'M2 2l20 20M3 9L1 12q7 10 15 6M8 5q8-3 15 7l-3 4',
+ loop:'M3 11V9a4 4 0 0 1 4-4h13l-3-3M20 5l-3 3M21 13v2a4 4 0 0 1-4 4H4l3 3M4 19l3-3',
+ order:'M3 5h18M3 12h18M3 19h10M17 16l4 3-4 3',
+ filter:'M3 6h12M19 6h2M3 17h3M10 17h11M15 4h4v4h-4ZM6 15h4v4H6Z',
+ close:'M5 5l14 14M5 19L19 5',chart:'M4 20V10h3v10ZM11 20V4h3v16ZM18 20v-7h3v7Z',
+ folder:'M2 6q0-2 2-2h5l2 3h9q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z',
+ zoom:'M4 12h16M12 4v16',minus:'M4 12h16',
+ time:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M12 6v6l4 2'}
+function icon(n,size=18,solid=false){return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${solid||['play','pause'].includes(n)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[n]}"/></svg>`}
+const btn=(act,html,cls='',label='')=>`<button type="button" data-do="${act}" class="${cls}" ${label?'title="'+label+'" aria-label="'+label+'"':''}>${html}</button>`
+const ib=(act,n,label,cls='',sz=18)=>btn(act,icon(n,sz),'ib '+cls,label)
+
+Object.assign(paths,{mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6',repeat:'M3 9a4 4 0 0 1 4-4h12l-3-3M19 5l-3 3M21 15a4 4 0 0 1-4 4H5l3 3M5 19l3-3M11 11l1-1v5',shuffle:'M3 5h3c6 0 6 14 12 14h3l-3-3M21 19l-3 3M3 19h3q2 0 4-4M14 9q2-4 4-4h3l-3-3M21 5l-3 3'})
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+const titles=['第一册','第二册','第三册','第四册'], names=['英语初阶','实践与进步','培养技能','流利英语']
+const tabs=['单词','课文','语法','练习','闪卡','测验'],symbols=['words','book','grammar','list','cards','quiz']
+const modes=['顺序播放','列表循环','单句循环','随机播放'],rates=[.6,.75,.85,1,1.15,1.25,1.5],gaps=[0,.65,1.5,3,5], accents=['英式','美式']
+const keys=books.map((_,v)=>'english.v1.'+v)
+const prefKeys=['speed','gap','mode','hide','large','showIPA','accent']
+const indexBook=(b,v)=>b.flatMap((c,l)=>c.w.map((w,i)=>({v,l,w,i,key:l+'-'+i})))
+const bookWords=books.map(indexBook)
+function newState(){return {id:0,tab:0,favs:[],known:[],wrong:[],done:[],work:{},speed:1,gap:.65,mode:0,hide:false,large:false,showIPA:false,accent:0}}
+function loadJSON(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
+function cleanWork(obj){return Object.fromEntries(Object.entries(obj||{}).filter(([k,v])=>/^\d{1,3}-(?:[a-z]+)-\d{1,3}$/.test(k)&&typeof v==='string'&&v.length<600))}
+function validVolume(v){return Number.isInteger(v)&&books[v]?v:0}
+const states=keys.map(k=>Object.assign(newState(),loadJSON(k)))
+let volume=validVolume(loadJSON('english.current')),course=books[volume],state=states[volume],all=bookWords[volume],account=null
+let scope=0,filter=0,blind=false,timer,expanded=new Set(),panel=$('#panel')
+const unitSize=()=>[12,12,10,8][volume],uid=()=>Math.floor(state.id/unitSize()),C=()=>course[state.id],has=(k,x)=>state[k].includes(x)
+const sections=()=>Array.from({length:course.length/unitSize()},(_,i)=>i)
+expanded.add(uid())
+function save(){
+ for(const b of states)for(const k of prefKeys)b[k]=state[k]
+ if(account?.save())return
+ try{states.forEach((s,v)=>localStorage.setItem(keys[v],JSON.stringify(s)));localStorage.setItem('english.current',JSON.stringify(volume))}
+ catch{toast('本机存储不可用，请导出进度备份')}
+}
+function toast(msg){const t=$('#toast');(panel.open?panel:document.body).append(t);$('#toast').textContent=msg;$('#toast').className='on';clearTimeout(timer);timer=setTimeout(()=>$('#toast').className='',2500)}
+function toggle(k,x){if(has(k,x))state[k]=state[k].filter(y=>y!==x);else state[k].push(x);save()}
+function modal(title,body,cls=''){
+ document.body.append($('#toast'));panel.className=cls
+ panel.innerHTML=`<div class="modalhead"><h3>${esc(title)}</h3>${ib('close','close','关闭')}</div><div class="modalbody">${body}</div>`
+ if(!panel.open)panel.showModal()
+}
+function closePanel(){if(panel.open){document.body.append($('#toast'));panel.close()}}
+function choices(key,arr,i,caption,ic=''){
+ return `<label class="choice ${key}">${ic?icon(ic,16):''}${arr[i]}${icon('down',14)}<select data-select="${key}" aria-label="${caption}">${arr.map((a,n)=>`<option value="${n}" ${i===n?'selected':''}>${a}</option>`).join('')}</select></label>`
+}
+const speed=()=>choices('speed',rates.map(r=>r===1?'1.0×':r+'×'),rates.indexOf(state.speed),'播放速度')
+const mode=()=>choices('mode',modes,state.mode,'播放方式',['order','loop','repeat','shuffle'][state.mode])
+const accent=()=>choices('accent',accents,state.accent,'发音口音')
+const speak=(a,txt)=>ib(a,'audio',esc('朗读 '+txt),'speak',17)
+const startButton=()=>btn('play',icon('play',14)+'全部播放','primary')
+const hiddenBtn=txt=>btn('hide',icon(state.hide?'blind':'eye',17)+(state.hide?'显示':'隐藏')+txt,'outline')
+const reveal=(str,hidden)=>hidden?btn('reveal',esc(str),'masked','点按查看'):esc(str)
+function header(){
+ document.title=C().en+' · 新概念英语'+titles[volume]+' · 日和英语'
+ document.body.classList.toggle('large',state.large)
+ $('#menu').innerHTML=icon('menu',23)
+ $('#shelf').innerHTML=titles.map((a,v)=>`<button data-do="vol:${v}" aria-pressed="${v===volume}">${a}</button>`).join('')+choices('vol',titles,volume,'切换教材')
+ $('#headtools').innerHTML=btn('search',icon('search')+'<span>搜索单词、课文…</span><kbd>⌘ K</kbd>','search','搜索四册')+btn('favorites',icon('star',19)+'<span>我的收藏</span>','favorites','我的收藏')+ib('settings','gear','学习设置','',21)+btn('account',icon('person',18)+'<span>登录</span>','accountBtn','登录与学习账号')
+ account?.paint()
+}
+function stats(){
+ $('#stats').innerHTML=btn('stats',icon('chart',17)+'学习进度<span>'+state.done.length+' / '+course.length+' 课</span>','progress')+`<div class="bar"><div style="width:${100*state.done.length/course.length}%"></div></div>`
+}
+function catalog(){
+ $('#sideTitle').innerHTML='<b>课程目录</b><small>'+names[volume]+'</small>'+ib('expand',expanded.size?'up':'down',expanded.size?'全部收起':'全部展开')
+ $('#catalog').innerHTML=sections().map(u=>{
+  const start=u*unitSize(),open=expanded.has(u)
+  return btn('unit:'+u,icon('folder',17)+'第'+('一二三四五六七八九十'[u]||['十一','十二'][u-10])+'单元<small>'+pad(start+1)+' – '+pad(start+unitSize())+'</small>'+icon(open?'up':'down',15),'unit '+(uid()===u?'now':''))+(open?course.slice(start,start+unitSize()).map((l,j)=>btn('lesson:'+(start+j),`<span class="num">${pad(start+j+1)}</span><span>${esc(l.zh)}</span>${has('done',start+j)?icon('done',15):''}`,'lesson '+(state.id===start+j?'selected':''),esc(l.en))).join(''):'')
+ }).join('')
+ stats()
+}
+function courseHead(){
+ const c=C()
+ $('#banner').innerHTML=`<div class="title"><div class="tag"><b>第 ${pad(state.id+1)} 课</b> <span>${titles[volume]} · ${names[volume]}</span></div><h1 lang="en" class="${c.en.length>22?'long':''}">${esc(c.en)}</h1><div class="translation">${esc(c.zh)}${speak('title',c.en)}</div></div>`+btn('materials',icon('book',16)+'我的教材','material')
+ $('#tabs').innerHTML=tabs.map((t,i)=>btn('tab:'+i,icon(symbols[i],18)+t+(i<3?'<small>'+[c.w,lines(),c.g][i].length+'</small>':''),'tab '+(state.tab===i?'active':''))).join('')+btn('done',icon('done',17)+(has('done',state.id)?'已学完':'标记学完'),'finish '+(has('done',state.id)?'green':''))
+}
+function render(){
+ header();catalog()
+ if(C().loading){
+  $('#banner').innerHTML='<div class="title"><h1>'+esc(C().en)+'</h1><div class="translation">'+esc(C().zh)+'</div></div>'
+  $('#tabs').innerHTML=$('#turn').innerHTML=''
+  $('#content').innerHTML='<div class="empty">正在载入本课… '+btn('first','先学本册第一课','green')+'</div>'
+  return
+ }
+ courseHead();paintContent()
+ $('#turn').innerHTML=(state.id>0?btn('lesson:'+(state.id-1),icon('left',15)+'上一课'):'')+'<span>'+titles[volume]+' · 第 '+(state.id+1)+' 课</span>'+(state.id<course.length-1?btn('lesson:'+(state.id+1),'下一课'+icon('right',15)):'')
+}
+function paintContent(){$('#content').innerHTML=[wordPage,textPage,grammarPage,exercisePage,cardPage,quizPage][state.tab]();highlight()}
+function showCurrent(){const el=$('#catalog .selected');if(el)$('#catalog').scrollTop=Math.max(0,el.offsetTop-115)}
+function go(v,l,t,target){
+ closePanel();stop();cancelMic();document.body.classList.remove('navopen')
+ const change=v!==volume||l!==state.id
+ volume=v;course=books[v];all=bookWords[v];state=states[v];state.id=l;state.tab=t
+ if(change){scope=filter=0;expanded.clear()}
+ blind=false;expanded.add(uid());resetPractice()
+ save();render();showCurrent();window.scrollTo(0,0)
+ if(target){const el=document.getElementById(target);el?.scrollIntoView({block:'center'});el?.classList.add('found')}
+}
+const filters=['全部单词','未掌握','已掌握','已收藏','错题','待复习']
+const currentWords=()=>all.filter(o=>o.l===state.id)
+function wordList(f=filter){return currentWords().filter(o=>[true,!has('known',o.key),has('known',o.key),has('favs',o.key),has('wrong',o.key),due(o)][f]&&(!scope||(scope===1)===(o.i<C().core)))}
+function due(o){const val=states[o.v].work[o.l+'-review-'+o.i];return val&&Number(val.split('/')[1])<=Date.now()}
+function wordFilter(){return choices('filter',filters,filter,'筛选单词','filter')+(C().core<C().w.length?choices('scope',['全部范围','重点单词','扩展单词'],scope,'词汇范围'):'')}
+const phonetic=w=>state.accent&&american[w[0].toLowerCase()]||w[1]
+function wordPage(){
+ const list=wordList()
+ return `<div class="tools"><div>${startButton()}${mode()}${speed()}${accent()}</div><div>${hiddenBtn('释义')}${wordFilter()}</div></div>
+ <div class="sheet words"><div class="row labels"><span>单词 <small>${list.length}</small></span><span>国际音标</span><span>词性</span><span>中文释义</span><span>收藏　掌握</span></div>
+ ${list.map(({w,key,i})=>`<div class="row" id="word-${i}" data-track="w${i}">
+ <div class="vocab">${speak('word:'+i,w[0])}${btn('detail:'+i,esc(w[0]),'english',esc('查看 '+w[0]+' 的用法'))}</div>
+ <div class="ipa">/${esc(phonetic(w))}/</div><div><span class="pill ${/动词/.test(w[2])?'verb':/形容|副词/.test(w[2])?'adj':/名词/.test(w[2])?'noun':''}">${esc(w[2])}</span></div>
+ <div class="meaning">${reveal(w[3],state.hide)}</div><div class="marks">${btn('fav:'+i,icon('star',19,has('favs',key)),'ib '+(has('favs',key)?'gold':''),has('favs',key)?'取消收藏':'收藏')}${ib('known:'+i,'done',has('known',key)?'取消掌握':'标记掌握',has('known',key)?'green':'',20)}</div></div>`).join('')||empty()}</div>`
+}
+function empty(){return '<div class="empty">当前范围没有单词。'+btn('resetFilter','查看全部单词','green')+'</div>'}
+function detail(i){
+ const w=C().w[i],sample=lines().find(s=>(' '+s[0].toLowerCase().replace(/[.,?!]/g,' ')+' ').includes(' '+w[0].toLowerCase()+' '))
+ modal('单词详解',`<h2>${esc(w[0])} ${speak('word:'+i,w[0])}</h2><div class="ipa">/${esc(phonetic(w))}/</div><p><span class="pill">${esc(w[2])}</span>　${esc(w[3])}</p><p>${esc(w[4])}</p>${sample?'<hr>'+esc(sample[0])+'<p>'+esc(sample[1])+'</p>':''}<a target="_blank" rel="noopener noreferrer" href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/${encodeURIComponent(w[0].toLowerCase().replaceAll(' ','-'))}">查阅剑桥词典 ↗</a>`)
+}
+
+
+;
+
+'use strict'
+let practice,card,quiz,exType=0,exNo=0,parts=[],recording=false
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function annotated(s){
+ if(!state.showIPA)return esc(s)
+ return s.split(/([A-Za-z]+(?:['’][A-Za-z]+)?)/g).map(w=>{
+  const k=w.toLowerCase().replaceAll('’',"'"),pron=state.accent&&american[k]||ipa[k]
+  return typeof pron==='string'?`<span class="inlineRuby"><ruby>${esc(w)}<rt>${esc(pron)}</rt></ruby></span>`:esc(w)
+ }).join('')
+}
+function textPage(){
+ const local=usingLocal()
+ return `<div class="tools"><div>${startButton()}${mode()}${speed()}${accent()}</div><div>${btn('blind',icon(blind?'eye':'blind',16)+(blind?'显示原句':'盲听'),'outline')}${btn('ipa','音标注音','outline '+(state.showIPA?'green':''))}${hiddenBtn('译文')}</div></div>
+ <div class="sheet"><div class="sectionHead"><b>${local?'本机课文':C().r?'配套听读 · 原创情景与仿写':'配套听读 · 句型仿写'}</b>${btn('materials',icon('folder',16)+(local?'切换材料':'导入课文或录音'),'green')}</div>
+ ${localAudioTag()}
+ ${lines().map(([en,zh],i)=>`${!local&&i===C().r&&i>0?'<div class="sectionHead"><b>句型仿写</b></div>':''}<div class="sentence" id="sent-${i}" data-track="s${i}"><small>${pad(i+1)}</small>
+ ${speak('sent:'+i,en)}<div><div class="line" lang="en">${blind?reveal(en,true):annotated(en)}</div><div class="sub">${reveal(zh,state.hide||blind)}</div><div class="clip"></div></div>
+ ${ib('record:'+i,'mic','录音跟读，仅在本机回放','record')}</div>`).join('')}</div>
+ <p class="fine">麦克风用于跟读对比，录音只留在当前页面。${local?'':'本页使用配套例句，教材原文可在「我的教材」中导入。'}</p>`
+}
+function grammarPage(){
+ return `<div class="tools"><div><strong>语法与常用表达</strong></div><div>${btn('phrases',icon('down',16)+'短语搭配 '+C().p.length,'outline')}</div></div>
+ <div class="sheet">${C().g.map(([name,def,pattern,usage],i)=>`<article><h3><small>${pad(i+1)}</small>${esc(name)}</h3><p>${esc(def)}</p><div class="pattern">${esc(pattern)}</div><p>${esc(usage)}</p></article>`).join('')}</div>
+ <h3 id="phrases">短语搭配</h3><div class="sheet">${C().p.map(([p,u],i)=>`<div class="phrase">${speak('phrase:'+i,p)}<div><strong lang="en">${esc(p)}</strong><div class="sub">${esc(u)}</div></div></div>`).join('')}</div>`
+}
+function resetPractice(){practice=card=quiz=null;parts=[];exNo=0}
+const exTypes=['选词填空','听写','连词成句','中译英']
+const norm=s=>s.trim().toLowerCase().replaceAll('’',"'").replace(/[,.!?;:“”"]/g,'').replace(/\s+/g,' ')
+function makeExercise(){
+ const list=C().text
+ practice=list.map(([en,zh],i)=>{
+  const tokens=en.split(' '),matches=[...en.matchAll(/[a-z]+(?:['’][a-z]+)?/ig)].filter(m=>m[0].length>1)
+  const hit=matches.sort((a,b)=>b[0].length-a[0].length)[0]||en.match(/[a-z]+/i)
+  const key=state.id+'-'+['fill','listen','order','translate'][exType]+'-'+(i<C().offset?100+i:i-C().offset)
+  const choices=[...new Set([hit[0],...C().w.map(w=>w[0]).filter(w=>norm(w)!==norm(hit[0]))])].slice(0,4)
+  choices.push(...choices.splice(0,(i+state.id+1)%4))
+  return {en,zh,key,answer:exType===0?hit[0]:en,cloze:en.slice(0,hit.index)+' ______ '+en.slice(hit.index+hit[0].length),choices,tokens:shuffle(tokens)}
+ })
+}
+function exercisePage(){
+ if(!practice)makeExercise()
+ const {key,answer,en,zh,cloze,choices,tokens}=practice[exNo]
+ const result=state.work[key],right=result?.startsWith('+')
+ const prompt=[esc(cloze),btn('sample',icon('audio',22)+' 听句子','outline'),esc(zh),esc(zh)][exType]
+ return `<div class="tools"><div class="seg">${exTypes.map((s,i)=>btn('exType:'+i,s,i===exType?'on':'')).join('')}</div><div>已答 ${practice.filter(q=>state.work[q.key]).length} / ${practice.length}</div></div>
+ <div class="sheet stage worksheet"><div class="hint">${['选择合适的单词','听写完整英文句子','依次点选词块，拼出原句','用英文表达，再对照参考句自评'][exType]}</div><h2>${prompt}</h2>
+ ${!exType?'<p>'+esc(zh)+'</p>':''}
+ ${result?`<h3 class="${right?'pass':'fail'}">${right?'回答正确':'再练一次'}</h3><p>你的答案　${esc(result.slice(1))}</p><div class="answer">${speak('sample',en)}${esc(en)}<p>${esc(zh)}</p></div>${exType===3?btn('grade:'+(!right?1:0),right?'标为需要复习':'自评正确','outline'):''}${btn('retry','重做此题','outline')}`:
+ exType===0?`<div class="options">${choices.map((a,i)=>btn('pick:'+i,esc(a),'outline')).join('')}</div>`:
+ exType===2?`<div class="arranged">${parts.map((p,i)=>btn('remove:'+i,esc(tokens[p]),'outline')).join('')||'点选下方单词'}</div><div class="bank">${tokens.map((p,i)=>parts.includes(i)?'':btn('part:'+i,esc(p),'outline')).join('')}</div>${btn('submit','检查答案','primary')}`:
+ `<form id="answerForm"><textarea id="response" maxlength="500" required placeholder="输入英文…" aria-label="英文答案" lang="en" spellcheck="false"></textarea><button class="primary">${exType===3?'对照参考句':'提交答案'}</button></form>`}
+ <div class="pages">${practice.map((q,i)=>btn('exNo:'+i,i+1,(state.work[q.key]?.startsWith('+')?'correct':state.work[q.key]?'incorrect':'')+(exNo===i?' here':''))).join('')}</div></div>`
+}
+function submitAnswer(s){
+ const q=practice[exNo];if(!s.trim())return toast('请先作答')
+ state.work[q.key]=(norm(q.answer)===norm(s)?'+':'-')+s.slice(0,500);parts=[];save();paintContent()
+}
+function review(o,ok){
+ const s=states[o.v],k=o.l+'-review-'+o.i
+ const stage=ok?Math.min(5,(Number(s.work[k]?.split('/')[0])||0)+1):0
+ s.work[k]=stage+'/'+(Date.now()+[600000,86400000,259200000,604800000,1209600000,2592000000][stage])
+ const mark=(a,yes)=>{s[a]=s[a].filter(i=>i!==o.key);if(yes)s[a].push(o.key)}
+ mark('wrong',!ok);mark('known',ok);save()
+}
+function deckTop(d){return `<div class="tools"><div>${wordFilter()}</div><div>${d.num<d.list.length?d.num+1:d.num} / ${d.list.length} ${btn('restart',icon('loop',16)+'重新开始','outline')}</div></div>`}
+function endDeck(d){
+ return `<div class="sheet stage">${d.list.length?`<h2>本轮完成</h2><p>已掌握 ${d.ok} 个，还需复习 ${d.list.length-d.ok} 个</p>${btn('again','复习错题','outline')}${btn('restart','再来一轮','primary')}`:empty()}</div>`
+}
+function cardPage(){
+ if(!card)card={list:shuffle(wordList()),num:0,ok:0}
+ const o=card.list[card.num]
+ return deckTop(card)+(!o?endDeck(card):`<div class="sheet stage"><button class="flip" data-do="flip"><span class="hint">${card.back?'词义与用法':'回想词义，点击翻面'}</span><strong>${esc(card.back?o.w[3]:o.w[0])}</strong><span class="ipa">${esc(card.back?o.w[4]||o.w[0]:'/'+phonetic(o.w)+'/')}</span></button>${speak('sample',o.w[0])}<div class="actions">${btn('mark:0','还不熟','outline')}${btn('mark:1','记住了','primary')}</div></div>`)
+}
+function quizPage(){
+ if(!quiz)quiz={list:shuffle(wordList()),num:0,ok:0}
+ const o=quiz.list[quiz.num]
+ if(!o)return deckTop(quiz)+endDeck(quiz)
+ if(!quiz.options)quiz.options=shuffle([...new Set([o.w[3],...shuffle(C().w).map(w=>w[3])])].slice(0,4))
+ const answered=quiz.choice!=null
+ return deckTop(quiz)+`<div class="sheet stage"><div class="hint">选择正确的中文释义</div><h2>${esc(o.w[0])} ${speak('sample',o.w[0])}</h2><div class="options">${quiz.options.map((s,i)=>btn('quiz:'+i,esc(s),'outline '+(answered?s===o.w[3]?'correct':i===quiz.choice?'incorrect':'':''))).join('')}</div>${answered?`<p>${quiz.options[quiz.choice]===o.w[3]?'回答正确，已记录掌握':'已加入错题，绿色为正确答案'}</p>${btn('nextQuiz',quiz.num+1===quiz.list.length?'查看结果':'下一题','primary')}`:''}</div>`
+}
+function studyAction(a,i){
+ switch(a){
+ case 'blind':blind=!blind;break
+ case 'ipa':state.showIPA=!state.showIPA;save();break
+ case 'phrases':return $('#phrases').scrollIntoView({behavior:'smooth',block:'center'})
+ case 'exType':exType=i;resetPractice();break
+ case 'exNo':exNo=i;parts=[];break
+ case 'part':parts.push(i);break
+ case 'remove':parts.splice(i,1);break
+ case 'pick':return submitAnswer(practice[exNo].choices[i])
+ case 'submit':return submitAnswer(parts.map(p=>practice[exNo].tokens[p]).join(' '))
+ case 'retry':delete state.work[practice[exNo].key];save();break
+ case 'grade':{const k=practice[exNo].key;state.work[k]=(i?'+':'-')+state.work[k].slice(1);save();break}
+ case 'flip':card.back=!card.back;break
+ case 'mark':review(card.list[card.num++],!!i);card.ok+=i;card.back=false;break
+ case 'quiz':if(quiz.choice!=null)return;quiz.choice=i;{const o=quiz.list[quiz.num];const ok=quiz.options[i]===o.w[3];if(ok)quiz.ok++;review(o,ok)}break
+ case 'nextQuiz':quiz.num++;quiz.choice=quiz.options=null;break
+ case 'restart':resetPractice();break
+ case 'again':filter=4;scope=0;resetPractice();break
+ default:return
+ }
+ paintContent()
+}
+document.addEventListener('submit',e=>{if(e.target.id==='answerForm'){e.preventDefault();submitAnswer($('#response').value)}})
+
+
+;
+
+'use strict'
+const resources=new Map()
+const lessonKey=()=>volume+'-'+state.id
+const local=()=>resources.get(lessonKey())
+const usingLocal=()=>!!(local()?.on&&local().lines?.length)
+const lines=()=>usingLocal()?local().lines:C().text
+const localAudioTag=()=>local()?.on&&local().audio?'<div class="sectionHead">'+btn('localTrack',icon('play',14)+'播放本机录音','outline')+'<small>'+(usingLocal()&&lines().some(a=>a[2]!=null)?'字幕已关联原声':'无时间戳，单句使用合成发音')+'</small></div>':''
+let queue=[],at=0,paused=false,run=0,nextTimer,clipAudio,rec,stream,voiceURL,recToken=0,speech
+const player=$('#player')
+function stop(){
+ run++;clearTimeout(nextTimer);clearInterval(clipAudio?.poll)
+ if(clipAudio){clipAudio.pause();clipAudio=null}
+ if(speech){window.speechSynthesis?.cancel();speech=null}
+ paused=false;queue=[];player.hidden=true;highlight()
+}
+function highlight(scroll=false){
+ $$('.playing').forEach(x=>x.classList.remove('playing'))
+ const tag=queue[at]?.tag;if(!tag)return
+ const el=$('[data-track="'+tag+'"]')
+ if(el){
+  el.classList.add('playing')
+  const r=el.getBoundingClientRect()
+  if(scroll&&(r.top<80||r.bottom>innerHeight-100))el.scrollIntoView({block:'center',behavior:'smooth'})
+ }
+}
+function start(items,i=0){
+ stop()
+ if(!items.length)return toast('当前没有可以播放的内容')
+ if(recording)cancelMic()
+ $$('audio').forEach(el=>el.pause())
+ queue=items;at=i;playItem()
+}
+function playAll(tag,index){
+ if(state.tab===0||tag==='word'){
+  const items=wordList().map(({w,i})=>({s:w[0],tag:'w'+i}))
+  start(items,Math.max(0,items.findIndex(o=>o.tag==='w'+index)));return
+ }
+ const m=local()
+ if(m?.on&&m.audio&&!usingLocal()&&!tag)return start([{s:'本机录音',src:m.audio,t:0}])
+ const list=lines().map(([s,zh,t],i)=>({s,tag:'s'+i,...(usingLocal()&&m.audio&&t!=null?{src:m.audio,t,end:m.lines[i+1]?.[2]}:{})}))
+ start(list,index||0)
+}
+function playerBar(){
+ if(!queue.length)return
+ player.hidden=false
+ player.innerHTML=`<div class="playingTitle"><small>${at+1} / ${queue.length} · ${queue[at].src?'本机录音':accents[state.accent]+'合成朗读'}</small><b>${esc(blind||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
+ <div class="transport">${ib('prev','prev','上一条')+ib('pause',paused?'play':'pause',paused?'继续':'暂停','playPause',17)+ib('next','next','下一条')}</div>
+ <div class="playTools">${mode()}${speed()}${ib('stop','close','停止播放')}</div>`
+}
+function playItem(){
+ const entry=queue[at];if(!entry)return stop()
+ const token=++run;paused=false;clearTimeout(nextTimer)
+ if(speech)window.speechSynthesis.cancel()
+ if(clipAudio){clearInterval(clipAudio.poll);clipAudio.pause();clipAudio=null}
+ playerBar();highlight(true)
+ let ended=false
+ const fail=()=>{if(token!==run)return;stop();toast('未能朗读，请检查设备的英语语音或切换口音重试')}
+ const complete=()=>{
+  if(token!==run||ended||paused)return
+  ended=true
+  if(queue.length===1&&state.mode!==2||state.mode===0&&at===queue.length-1)return stop()
+  nextTimer=setTimeout(()=>{if(token!==run||paused)return;advance(1,true)},state.gap*1000)
+ }
+ if(entry.src){
+  const audio=clipAudio=new Audio(entry.src)
+  audio.playbackRate=state.speed
+  audio.currentTime=entry.t
+  audio.onended=complete;audio.onerror=fail
+  const seek=document.createElement('input');seek.type='range';seek.min=0;seek.max=1000;seek.value=0;seek.setAttribute('aria-label','录音进度')
+  $('.playingTitle').append(seek)
+  seek.oninput=()=>{audio.currentTime=entry.t+seek.value/1000*((entry.end||audio.duration)-entry.t)}
+  audio.poll=setInterval(()=>{if(token!==run||paused)return
+   if(audio.currentTime>=entry.end){audio.pause();clearInterval(audio.poll);complete()}
+   if(audio.duration)seek.value=(audio.currentTime-entry.t)*1000/((entry.end||audio.duration)-entry.t)
+  },40)
+  audio.play().catch(fail);return
+ }
+ if(!window.speechSynthesis)return fail()
+ const synth=window.speechSynthesis,lang=state.accent?'en-US':'en-GB'
+ const str=entry.s.replace(/…/g,'').replace(/\bsth\b/gi,'something').replace(/\bsb\b/gi,'somebody')
+ const u=speech=new SpeechSynthesisUtterance(str)
+ const voices=synth.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase()===lang.toLowerCase())
+ const voice=voices.find(v=>/Daniel|Samantha|Google UK English Female|Google US English|Natural/.test(v.name))||voices[0]
+ if(voice)u.voice=voice
+ u.lang=lang;u.rate=state.speed;u.onend=complete;u.onerror=fail
+ synth.resume();synth.speak(u)
+}
+function advance(n,auto=false){
+ if(!queue.length)return
+ if(auto&&state.mode===3)at=(at+1+Math.floor(Math.random()*(queue.length-1)))%queue.length
+ else if(!auto||state.mode!==2)at=(at+n+queue.length)%queue.length
+ playItem()
+}
+function pause(){
+ if(!queue.length)return
+ paused=!paused
+ if(clipAudio&&!clipAudio.ended){if(paused)clipAudio.pause();else clipAudio.play().catch(stop)}
+ else if(window.speechSynthesis?.speaking){if(paused)window.speechSynthesis.pause();else window.speechSynthesis.resume()}
+ else if(!paused)return playItem()
+ const b=$('[data-do=pause]');b.innerHTML=icon(paused?'play':'pause',17);b.title=paused?'继续':'暂停';b.setAttribute('aria-label',b.title)
+}
+function sample(){
+ if(state.tab===3)return practice[exNo].en
+ const d=state.tab===4?card:quiz
+ return d.list[d.num].w[0]
+}
+function cancelMic(){
+ recToken++;recording=false
+ if(rec?.state==='recording')rec.stop()
+ stream?.getTracks().forEach(t=>t.stop());stream=null;rec=null
+ if(voiceURL)URL.revokeObjectURL(voiceURL)
+ $$('.record').forEach(el=>el.classList.remove('recording'))
+ $$('.clip').forEach(el=>el.replaceChildren())
+}
+async function record(i){
+ if(recording&&rec){rec.stop();return}
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return toast('录音需要支持麦克风的 HTTPS 浏览器')
+ stop();cancelMic();const token=recToken,el=$('#sent-'+i)
+ try{
+  const mic=await navigator.mediaDevices.getUserMedia({audio:true})
+  if(token!==recToken||!el.isConnected){mic.getTracks().forEach(t=>t.stop());return}
+  stream=mic;rec=new MediaRecorder(stream);const chunks=[],r=rec
+  r.ondataavailable=e=>chunks.push(e.data)
+  r.onstop=()=>{
+   mic.getTracks().forEach(t=>t.stop());if(token!==recToken)return
+   recording=false;rec=null;el.querySelector('.record').classList.remove('recording')
+   voiceURL=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}))
+   el.querySelector('.clip').innerHTML=`<audio controls src="${voiceURL}"></audio>`
+   el.querySelector('audio').onplay=stop
+  }
+  r.start();recording=true;el.querySelector('.record').classList.add('recording')
+  el.querySelector('.clip').innerHTML=btn('record:'+i,'正在录音，点此结束','fail')
+  setTimeout(()=>{if(r.state==='recording')r.stop()},60000)
+ }catch{cancelMic();toast('无法录音，请允许此站点使用麦克风')}
+}
+function parseText(raw){
+ const rows=[]
+ for(const line of raw.split(/\r?\n/)){
+  const match=line.match(/^\s*\[(\d+):(\d+(?:\.\d+)?)\]/)
+  const s=line.replace(/^\s*(?:\[[^\]]*\])+\s*/,'').trim()
+  if(!s)continue
+  const time=match?Number(match[1])*60+Number(match[2]):null
+  if(!/[a-z]/i.test(s)){if(rows.length)rows.at(-1)[1]+=s;continue}
+  const split=s.search(/[\t|一-龥]/)
+  const en=split<0?s:s.slice(0,split).trim(),zh=split<0?'':s.slice(split).replace(/^[|\t]/,'').trim()
+  if(en)rows.push([en,zh,time])
+ }
+ return rows
+}
+function materials(){
+ const m=local(),links=[514394,514397,514400,514403]
+ modal('我的教材',`<b>${titles[volume]} · 第 ${state.id+1} 课</b>
+ <p>添加本课的双语文本或带时间戳的 LRC 字幕，可搭配 MP3、M4A 录音逐句播放。也可以选择 PDF 对照阅读。</p>
+ <input type="file" id="materialFile" multiple accept=".lrc,.txt,.pdf,.mp3,.m4a,.wav,.ogg">
+ <textarea id="pasted" placeholder="也可在此粘贴文本，每行一句。中英文用 | 分隔。" aria-label="双语文本"></textarea>
+ <div class="inline">${btn('load','打开本课材料','primary')+ (m?btn('source',m.on?'切回配套例句':'使用本机材料','outline')+btn('clear','移除本机材料','outline'):'')}</div>
+ ${m?.pdf?`<p><a href="${m.pdf}" target="_blank" rel="noopener">打开本机 PDF ↗</a></p>`:''}
+ <p class="fine">文件仅在本页内存中使用，不上传或同步。刷新后需重新选择。无时间戳时，句子使用设备合成发音。</p>
+ <a target="_blank" rel="noopener" href="https://www.fltrp.com/c/2022-10-20/${links[volume]}.shtml">外研社 · ${names[volume]}教材介绍 ↗</a>`)
+}
+async function importFiles(){
+ const key=lessonKey(),m=local()||{},files=Array.from($('#materialFile').files)
+ let raw=$('#pasted').value.trim()
+ if(!raw&&!files.length)return toast('请选择文件或粘贴文本')
+ for(const file of files){
+  if(/\.(lrc|txt)$/i.test(file.name))raw=await file.text()
+  else if(/\.(mp3|m4a|wav|ogg|pdf)$/i.test(file.name)){
+   const type=/\.pdf$/i.test(file.name)?'pdf':'audio'
+   if(m[type])URL.revokeObjectURL(m[type])
+   m[type]=URL.createObjectURL(file)
+  }
+ }
+ if(raw)m.lines=parseText(raw)
+ if(!m.lines?.length&&!m.audio&&!m.pdf)return toast('没有找到英文句子')
+ resources.set(key,m);m.on=true
+ if(key!==lessonKey())return
+ go(volume,state.id,1)
+ if(m.pdf)materials()
+}
+function clearMaterials(){for(const k of ['pdf','audio'])if(local()?.[k])URL.revokeObjectURL(local()[k]);resources.delete(lessonKey());go(volume,state.id,1)}
+window.speechSynthesis?.getVoices()
+window.addEventListener('pagehide',()=>{stop();cancelMic()})
+
+
+;
+
+'use strict'
+function search(){
+ modal('搜索四册','<input class="query" type="search" aria-label="搜索四册" placeholder="输入英文、中文或课号…"><div id="results"></div>')
+ const input=$('.query');input.focus()
+ input.oninput=()=>{
+  const q=input.value.toLowerCase().trim()
+  const result=[]
+  const add=(v,l,t,type,i,en,zh)=>result.push({v,l,t,type,i,en,zh,e:en.toLowerCase()===q||zh===q})
+  books.forEach((book,v)=>book.forEach((c,l)=>{
+   if(!q&&v!==volume)return
+   const match=(...parts)=>parts.join(' ').toLowerCase().includes(q)
+   if(!q||match(c.zh,c.en)||Number(q)===l+1)add(v,l,0,'lesson',0,c.en,c.zh)
+   if(!q)return
+   c.w.forEach(([w,,,m],i)=>{if(match(w,m))add(v,l,0,'word',i,w,m)})
+   c.text.forEach(([s,z],i)=>{if(match(s,z))add(v,l,1,'sent',i,s,z)})
+   c.p.forEach(([p,u],i)=>{if(match(p))add(v,l,2,'phrases',i,p,u)})
+  }))
+  $('#results').innerHTML=(q?'<p>共 '+result.length+' 项'+(result.length>100?'，显示前 100 项':'')+'</p>':'<p>当前册目录</p>')+
+   result.sort((a,b)=>Number(b.e)-Number(a.e)).slice(0,100).map(o=>btn(['hit',o.v,o.l,o.t,o.type,o.i].join(':'),`<span><b>${esc(o.en)}</b><br>${esc(o.zh)}</span><small>${titles[o.v]} · ${o.l+1} 课</small>`,'hit')).join('')
+ }
+ input.oninput()
+}
+function collection(type='favs'){
+ const arr=bookWords.flat().filter(o=>type==='due'?due(o):states[o.v][type].includes(o.key))
+ modal('复习本',`<div class="seg">${['favs','wrong','due'].map((k,i)=>btn('collection:'+k,['我的收藏','错题词','到期复习'][i],type===k?'on':'')).join('')}</div>
+ <p>共 ${arr.length} 词，点击单词回到对应课程。</p>
+ ${arr.map(o=>btn('hit:'+o.v+':'+o.l+':0:word:'+o.i,`<span><b>${esc(o.w[0])}</b>　${esc(o.w[3])}</span><small>${titles[o.v]} · ${o.l+1} 课</small>`,'hit')).join('')||'<p>给单词点星即可收藏。完成闪卡或测验后，系统会安排复习。</p>'}`)
+}
+function progress(){
+ modal('学习进度',states.map((s,v)=>`<div class="statline">${btn('vol:'+v,titles[v]+' · '+names[v],'green')}<b>${s.done.length} / ${books[v].length} 课</b></div><div class="bar"><div style="width:${s.done.length/books[v].length*100}%"></div></div><p>掌握 ${s.known.length} / ${bookWords[v].length} 词　收藏 ${s.favs.length}　错题 ${s.wrong.length}</p>`).join('')+btn('collection:due','查看到期复习','primary'))
+}
+function settings(){
+ modal('学习设置',`<div class="setting">朗读口音 ${accent()}</div><div class="setting">语速 ${speed()}</div><div class="setting">跟读间隔 ${choices('gap',gaps.map(x=>x+' 秒'),gaps.indexOf(state.gap),'跟读间隔')}</div><div class="setting">播放方式 ${mode()}</div><div class="setting">字体大小 ${choices('large',['标准','大号'],Number(state.large),'字体大小')}</div>
+ <p>朗读使用设备提供的英语合成语音，实际口音取决于已安装的声音。空格键可暂停或继续。音标为词典读音，部分词仅有一种音标。</p>
+ <div class="inline">${btn('backup','导出进度','outline')}${btn('restore','导入进度','outline')}${btn('stats','学习统计','outline')}</div>
+ <p>配套学习站按四册编排，收录分课词汇、学习笔记及双语仿写。请用「我的教材」打开个人课文与录音。<a href="https://github.com/itrojan/hiyori-english#readme" target="_blank" rel="noopener">来源与使用说明 ↗</a></p><a href="https://ja.tabsix.com" target="_blank" rel="noopener">日和日语 ↗</a>`,'settings')
+}
+function backup(){
+ const link=document.createElement('a')
+ link.download='日和英语-'+new Date().toISOString().slice(0,10)+'.json'
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({site:'hiyori-english',volume,states})],{type:'application/json'}))
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+$('#restore').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;if(books.some(b=>b.some(c=>c.loading)))return toast('四册加载完成后即可导入');e.target.value=''
+ try{
+  const obj=JSON.parse(await f.text())
+  if(obj.site!=='hiyori-english'||obj.states.length!==4)throw Error()
+  const merged=states.map((s,v)=>{
+   const from=obj.states[v],next={...s,work:{...cleanWork(from.work),...s.work}}
+   for(const k of ['favs','known','wrong','done']){
+    const valid=k==='done'?books[v].map((_,i)=>i):bookWords[v].map(o=>o.key)
+    next[k]=valid.filter(x=>s[k].includes(x)||from[k].includes(x))
+   }
+   return next
+  })
+  states.splice(0,4,...merged);state=states[volume];save();go(volume,state.id,state.tab);toast('已合并四册进度')
+ }catch{toast('请使用日和英语导出的 JSON 备份')}
+}
+document.addEventListener('change',e=>{
+ const key=e.target.dataset.select,i=Number(e.target.value)
+ if(!key)return
+ if(key==='vol')return go(i,states[i].id,states[i].tab)
+ if(key==='scope'||key==='filter'){
+  stop();if(key==='scope')scope=i;else filter=i;resetPractice()
+ }else{
+  state[key]=key==='gap'?gaps[i]:key==='speed'?rates[i]:key==='large'?!!i:i
+  save()
+  if(queue.length){if(['speed','accent'].includes(key))playItem();else playerBar()}
+ }
+ render()
+ if(panel.open&&panel.className==='settings')settings()
+})
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-do]')
+ if(!el)return
+ const [a,x,y,z,type,idx]=el.dataset.do.split(':'),i=Number(x)
+ switch(a){
+ case 'menu':document.body.classList.toggle('navopen');return
+ case 'first':return go(volume,0,0)
+ case 'home':return go(volume,state.id,0)
+ case 'unit':if(expanded.has(i))expanded.delete(i);else expanded.add(i);return catalog()
+ case 'expand':expanded=expanded.size?new Set():new Set(sections());return catalog()
+ case 'vol':return go(i,states[i].id,states[i].tab)
+ case 'lesson':return go(volume,i,state.tab)
+ case 'tab':return go(volume,state.id,i)
+ case 'done':toggle('done',state.id);catalog();courseHead();return
+ case 'fav':case 'known':toggle(a==='fav'?'favs':'known',state.id+'-'+i);paintContent();return
+ case 'detail':return detail(i)
+ case 'resetFilter':filter=scope=0;resetPractice();return paintContent()
+ case 'hide':state.hide=!state.hide;save();return paintContent()
+ case 'reveal':el.classList.toggle('masked');return
+ case 'search':return search()
+ case 'hit':scope=filter=0;if(type==='sent'){const m=resources.get(i+'-'+y);if(m)m.on=false}
+  return go(i,Number(y),Number(z),type==='phrases'?type:type+'-'+idx)
+ case 'favorites':return collection()
+ case 'collection':return collection(x)
+ case 'stats':return progress()
+ case 'settings':return settings()
+ case 'backup':return backup()
+ case 'restore':return $('#restore').click()
+ case 'account':return account?account.open():toast('账号服务还在加载，请稍后重试')
+ case 'materials':return materials()
+ case 'load':return importFiles().catch(()=>toast('读取文件失败'))
+ case 'clear':return clearMaterials()
+ case 'source':local().on=!local().on;return go(volume,state.id,1)
+ case 'localTrack':return start([{s:'本机录音',src:local().audio,t:0}])
+ case 'record':return record(i)
+ case 'close':return closePanel()
+ case 'word':case 'sent':case 'play':return playAll(a==='play'?null:a,i)
+ case 'title':return start([{s:C().en}])
+ case 'sample':return start([{s:sample()}])
+ case 'phrase':return start([{s:C().p[i][0]}])
+ case 'pause':return pause()
+ case 'prev':case 'next':return advance(a==='next'?1:-1)
+ case 'stop':return stop()
+ default:studyAction(a,i)
+ }
+})
+panel.addEventListener('close',()=>{if($('#toast'))document.body.append($('#toast'))})
+panel.addEventListener('click',e=>{if(e.target===panel&&!(e.clientX>=panel.getBoundingClientRect().left&&e.clientX<=panel.getBoundingClientRect().right&&e.clientY>=panel.getBoundingClientRect().top&&e.clientY<=panel.getBoundingClientRect().bottom))closePanel()})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')document.body.classList.remove('navopen')
+ if(e.target.matches('input,textarea,select')||panel.open)return
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}
+ if(e.code==='Space'&&queue.length){e.preventDefault();pause()}
+ if(/^[1-4]$/.test(e.key))$('[data-do="quiz:'+(+e.key-1)+'"],[data-do="pick:'+(+e.key-1)+'"]')?.click()
+})
+render();showCurrent()
+
+
+</script>
+<script>
+// Only a Supabase publishable key goes here. Authorization is enforced by RLS.
+window.HIYORI_BACKEND={"url":"https://vsyttoetlpqelkpddhdj.supabase.co","key":"sb_publishable_MYk8AUG_Y_B2PFkzgj6O3A_qGb58pHc"}
+
+</script>
+<script>
+
+'use strict'
+// The first lesson of every volume lives in the document. Fetch each remaining
+// volume independently so a slow request does not block reading or playback.
+const pending=new Set([0,1,2,3])
+const loader=$('#loadState')
+let running=false
+async function retryResource(fetchOne){
+ for(let round=0;round<3;round++){
+  try{return await fetchOne(round)}catch{if(round===2)return false}
+ }
+}
+function script(name){
+ return retryResource(attempt=>new Promise((resolve,reject)=>{
+  const el=document.createElement('script')
+  el.src=name+'.js?v='+release+(attempt?'&try='+attempt:'')
+  el.onload=()=>resolve(true);el.onerror=()=>{el.remove();reject()}
+  document.head.append(el)
+ }))
+}
+async function loadVolume(v){
+ const data=await retryResource(async attempt=>{
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),(12+attempt*9)*1000)
+  try{
+   const res=await fetch('volume'+(v+1)+'.json?v='+release+(attempt?'&try='+attempt:''),{signal:ctl.signal})
+   if(!res.ok)throw Error()
+   const data=await res.json()
+   if(data.build!==release||data.lessons.length!==books[v].length-1)throw Error()
+   return data
+  }finally{clearTimeout(timer)}
+ })
+ if(!data)return
+ books[v].splice(1,data.lessons.length,...data.lessons)
+ Object.assign(ipa,data.uk);Object.assign(american,data.us)
+ bookWords[v]=indexBook(books[v],v)
+ pending.delete(v)
+ if(v===volume){
+  all=bookWords[v]
+  if(state.id!==0){resetPractice();render();showCurrent()}
+ }
+ if(panel.open&&$('.query'))$('.query').oninput()
+}
+async function loadCourse(){
+ if(running||account)return
+ running=true
+ loader.textContent=''
+ if(C().loading)loader.textContent='正在加载教材，首课可直接学习。'
+ const sdk=window.HiyoriAuth||script('auth-sdk')
+ await Promise.all([...pending].map(loadVolume))
+ if(pending.size)loader.innerHTML='部分课程暂未加载，已打开的课程可继续学习。<button id="retryCourse">重新加载</button>'
+ else {
+  loader.textContent=''
+  if(await sdk&&window.HiyoriAuth&&await script('account')&&account){running=false;return}
+  loader.innerHTML='账号服务暂未连接，当前为游客模式。<button id="retryCourse">重新连接</button>'
+ }
+ running=false
+ $('#retryCourse').onclick=loadCourse
+}
+window.addEventListener('online',loadCourse)
+loadCourse()
+
+
+</script>
 </body></html>

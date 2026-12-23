@@ -6,13 +6,13 @@ function annotated(s){
  if(!state.showIPA)return esc(s)
  return s.split(/([A-Za-z]+(?:['’][A-Za-z]+)?)/g).map(w=>{
   const k=w.toLowerCase().replaceAll('’',"'"),pron=state.accent&&american[k]||ipa[k]
-  return typeof pron==='string'?`<ruby>${esc(w)}<rt>${esc(pron)}</rt></ruby>`:esc(w)
+  return typeof pron==='string'?`<span class="inlineRuby"><ruby>${esc(w)}<rt>${esc(pron)}</rt></ruby></span>`:esc(w)
  }).join('')
 }
 function textPage(){
  const local=usingLocal()
  return `<div class="tools"><div>${startButton()}${mode()}${speed()}${accent()}</div><div>${btn('blind',icon(blind?'eye':'blind',16)+(blind?'显示原句':'盲听'),'outline')}${btn('ipa','音标注音','outline '+(state.showIPA?'green':''))}${hiddenBtn('译文')}</div></div>
- <div class="sheet"><div class="sectionHead"><b>${local?'本机课文':C().r?'配套听读 · 原创短文与仿写':'配套听读 · 句型仿写'}</b>${btn('materials',icon('folder',16)+(local?'切换材料':'导入课文或录音'),'green')}</div>
+ <div class="sheet"><div class="sectionHead"><b>${local?'本机课文':C().r?'配套听读 · 原创情景与仿写':'配套听读 · 句型仿写'}</b>${btn('materials',icon('folder',16)+(local?'切换材料':'导入课文或录音'),'green')}</div>
  ${localAudioTag()}
  ${lines().map(([en,zh],i)=>`${!local&&i===C().r&&i>0?'<div class="sectionHead"><b>句型仿写</b></div>':''}<div class="sentence" id="sent-${i}" data-track="s${i}"><small>${pad(i+1)}</small>
  ${speak('sent:'+i,en)}<div><div class="line" lang="en">${blind?reveal(en,true):annotated(en)}</div><div class="sub">${reveal(zh,state.hide||blind)}</div><div class="clip"></div></div>
@@ -32,7 +32,7 @@ function makeExercise(){
  practice=list.map(([en,zh],i)=>{
   const tokens=en.split(' '),matches=[...en.matchAll(/[a-z]+(?:['’][a-z]+)?/ig)].filter(m=>m[0].length>1)
   const hit=matches.sort((a,b)=>b[0].length-a[0].length)[0]||en.match(/[a-z]+/i)
-  const key=state.id+'-'+['fill','listen','order','translate'][exType]+'-'+i
+  const key=state.id+'-'+['fill','listen','order','translate'][exType]+'-'+(i<C().offset?100+i:i-C().offset)
   const choices=[...new Set([hit[0],...C().w.map(w=>w[0]).filter(w=>norm(w)!==norm(hit[0]))])].slice(0,4)
   choices.push(...choices.splice(0,(i+state.id+1)%4))
   return {en,zh,key,answer:exType===0?hit[0]:en,cloze:en.slice(0,hit.index)+' ______ '+en.slice(hit.index+hit[0].length),choices,tokens:shuffle(tokens)}

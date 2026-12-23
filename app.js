@@ -37,7 +37,8 @@ const tabs=['单词','课文','语法','练习','闪卡','测验'],symbols=['wor
 const modes=['顺序播放','列表循环','单句循环','随机播放'],rates=[.6,.75,.85,1,1.15,1.25,1.5],gaps=[0,.65,1.5,3,5], accents=['英式','美式']
 const keys=books.map((_,v)=>'english.v1.'+v)
 const prefKeys=['speed','gap','mode','hide','large','showIPA','accent']
-const bookWords=books.map((b,v)=>b.flatMap((c,l)=>c.w.map((w,i)=>({v,l,w,i,key:l+'-'+i}))))
+const indexBook=(b,v)=>b.flatMap((c,l)=>c.w.map((w,i)=>({v,l,w,i,key:l+'-'+i})))
+const bookWords=books.map(indexBook)
 function newState(){return {id:0,tab:0,favs:[],known:[],wrong:[],done:[],work:{},speed:1,gap:.65,mode:0,hide:false,large:false,showIPA:false,accent:0}}
 function loadJSON(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 function cleanWork(obj){return Object.fromEntries(Object.entries(obj||{}).filter(([k,v])=>/^\d{1,3}-(?:[a-z]+)-\d{1,3}$/.test(k)&&typeof v==='string'&&v.length<600))}
@@ -54,14 +55,14 @@ function save(){
  try{states.forEach((s,v)=>localStorage.setItem(keys[v],JSON.stringify(s)));localStorage.setItem('english.current',JSON.stringify(volume))}
  catch{toast('本机存储不可用，请导出进度备份')}
 }
-function toast(msg){$('#toast').textContent=msg;$('#toast').className='on';clearTimeout(timer);timer=setTimeout(()=>$('#toast').className='',2500)}
+function toast(msg){const t=$('#toast');(panel.open?panel:document.body).append(t);$('#toast').textContent=msg;$('#toast').className='on';clearTimeout(timer);timer=setTimeout(()=>$('#toast').className='',2500)}
 function toggle(k,x){if(has(k,x))state[k]=state[k].filter(y=>y!==x);else state[k].push(x);save()}
 function modal(title,body,cls=''){
- panel.className=cls
+ document.body.append($('#toast'));panel.className=cls
  panel.innerHTML=`<div class="modalhead"><h3>${esc(title)}</h3>${ib('close','close','关闭')}</div><div class="modalbody">${body}</div>`
  if(!panel.open)panel.showModal()
 }
-function closePanel(){if(panel.open)panel.close()}
+function closePanel(){if(panel.open){document.body.append($('#toast'));panel.close()}}
 function choices(key,arr,i,caption,ic=''){
  return `<label class="choice ${key}">${ic?icon(ic,16):''}${arr[i]}${icon('down',14)}<select data-select="${key}" aria-label="${caption}">${arr.map((a,n)=>`<option value="${n}" ${i===n?'selected':''}>${a}</option>`).join('')}</select></label>`
 }
@@ -97,7 +98,14 @@ function courseHead(){
  $('#tabs').innerHTML=tabs.map((t,i)=>btn('tab:'+i,icon(symbols[i],18)+t+(i<3?'<small>'+[c.w,lines(),c.g][i].length+'</small>':''),'tab '+(state.tab===i?'active':''))).join('')+btn('done',icon('done',17)+(has('done',state.id)?'已学完':'标记学完'),'finish '+(has('done',state.id)?'green':''))
 }
 function render(){
- header();catalog();courseHead();paintContent()
+ header();catalog()
+ if(C().loading){
+  $('#banner').innerHTML='<div class="title"><h1>'+esc(C().en)+'</h1><div class="translation">'+esc(C().zh)+'</div></div>'
+  $('#tabs').innerHTML=$('#turn').innerHTML=''
+  $('#content').innerHTML='<div class="empty">正在载入本课… '+btn('first','先学本册第一课','green')+'</div>'
+  return
+ }
+ courseHead();paintContent()
  $('#turn').innerHTML=(state.id>0?btn('lesson:'+(state.id-1),icon('left',15)+'上一课'):'')+'<span>'+titles[volume]+' · 第 '+(state.id+1)+' 课</span>'+(state.id<course.length-1?btn('lesson:'+(state.id+1),'下一课'+icon('right',15)):'')
 }
 function paintContent(){$('#content').innerHTML=[wordPage,textPage,grammarPage,exercisePage,cardPage,quizPage][state.tab]();highlight()}

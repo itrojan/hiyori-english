@@ -43,7 +43,7 @@ function backup(){
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 $('#restore').onchange=async e=>{
- const f=e.target.files[0];if(!f)return;e.target.value=''
+ const f=e.target.files[0];if(!f)return;if(books.some(b=>b.some(c=>c.loading)))return toast('四册加载完成后即可导入');e.target.value=''
  try{
   const obj=JSON.parse(await f.text())
   if(obj.site!=='hiyori-english'||obj.states.length!==4)throw Error()
@@ -78,6 +78,7 @@ document.addEventListener('click',e=>{
  const [a,x,y,z,type,idx]=el.dataset.do.split(':'),i=Number(x)
  switch(a){
  case 'menu':document.body.classList.toggle('navopen');return
+ case 'first':return go(volume,0,0)
  case 'home':return go(volume,state.id,0)
  case 'unit':if(expanded.has(i))expanded.delete(i);else expanded.add(i);return catalog()
  case 'expand':expanded=expanded.size?new Set():new Set(sections());return catalog()
@@ -99,11 +100,12 @@ document.addEventListener('click',e=>{
  case 'settings':return settings()
  case 'backup':return backup()
  case 'restore':return $('#restore').click()
- case 'account':return account?account.open():toast('账号服务尚未连接，可先使用游客模式')
+ case 'account':return account?account.open():toast('账号服务还在加载，请稍后重试')
  case 'materials':return materials()
  case 'load':return importFiles().catch(()=>toast('读取文件失败'))
  case 'clear':return clearMaterials()
  case 'source':local().on=!local().on;return go(volume,state.id,1)
+ case 'localTrack':return start([{s:'本机录音',src:local().audio,t:0}])
  case 'record':return record(i)
  case 'close':return closePanel()
  case 'word':case 'sent':case 'play':return playAll(a==='play'?null:a,i)
@@ -116,6 +118,7 @@ document.addEventListener('click',e=>{
  default:studyAction(a,i)
  }
 })
+panel.addEventListener('close',()=>{if($('#toast'))document.body.append($('#toast'))})
 panel.addEventListener('click',e=>{if(e.target===panel&&!(e.clientX>=panel.getBoundingClientRect().left&&e.clientX<=panel.getBoundingClientRect().right&&e.clientY>=panel.getBoundingClientRect().top&&e.clientY<=panel.getBoundingClientRect().bottom))closePanel()})
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')document.body.classList.remove('navopen')
