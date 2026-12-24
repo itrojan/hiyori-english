@@ -28,9 +28,12 @@
 | [爱丁堡大学 CSTR VCTK 0.92](https://doi.org/10.7488/ds/2645)，按 speaker-info.txt 核对口音 | Junichi Yamagishi、Christophe Veaux、Kirsten MacDonald 及各文件所列说话人 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [LibriSpeech](https://www.openslr.org/12/)，按 SPEAKERS.TXT 编号核对 [LibriVox 朗读者自报的口音](https://wiki.librivox.org/index.php/Accents_Table) | LibriSpeech © 2014 Vassil Panayotov 及各文件所列 LibriVox 朗读者 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [LJ Speech 1.1](https://keithito.com/LJ-Speech-Dataset/)，[美音语料说明](https://www.isca-archive.org/speechprosody_2020/suni20_speechprosody.pdf#page=2) | Linda Johnson 朗读，Keith Ito 整理 | 原项目标注公有领域 |
+| [Mozilla Common Voice 17.0](https://huggingface.co/datasets/fsicoli/common_voice_17_0)，英语验证集及[另一份公开存档](https://huggingface.co/datasets/fixie-ai/common_voice_17_0/tree/main/en)，按志愿者自报口音筛选 | Mozilla Common Voice 英语志愿者，保留文件编号、原句及所在分卷或行号 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Tatoeba](https://tatoeba.org/en/downloads)，按音频编号和朗读者公开口音说明核对 | 对应的原始贡献者，逐条署名 | 按各音频标注的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 或 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 切片从已有语句中截取，用语音识别和文本对齐核对，再按音频停顿、词性和读音筛选。处理包括修整边界、短淡入淡出、调整电平和转为单声道 MP3。保留自然发音，个别切点、重读或地区口音可能与词典示范有差异。语料原句和教材原句来自不同录音。
+
+Common Voice 的原句、口音标注来自公开语料，未保留志愿者个人标识。只采用通过语料库验证、明确标注对应口音的录音。英格兰、威尔士、苏格兰等英国地区归入英音，美国各地区归入美音。原句的用法可能与课内不同，例如同音专名和不同拼写，详情见词条备注。
 
 ### 索引及许可
 

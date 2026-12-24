@@ -35,6 +35,7 @@ const used=new Set(),coverage=[]
 if(format!==1||Object.keys(additions).some(id=>!Object.hasOwn(lessons,id)))throw Error('Bad dictionary index')
 // Excerpts use local IDs. Preserve the original recording ID and cut times separately.
 const collections={
+ cv:['Common Voice','https://huggingface.co/datasets/','CC0'],
  slr83:['OpenSLR 83','https://www.openslr.org/83/','CC BY-SA 4.0'],
  vctk:['VCTK','https://doi.org/10.7488/ds/2645','CC BY 4.0'],
  librispeech:['LibriSpeech','https://www.openslr.org/12/','CC BY 4.0'],
@@ -47,6 +48,15 @@ function validSource(d){
  if(!Array.isArray(corpus)||!d.url.startsWith(corpus[1])||!corpus.slice(2).includes(d.license))return false
  if(d.collection!==corpus[0]||!Array.isArray(d.cut)||d.cut.length!==2||!d.cut.every(Number.isInteger))return false
  if(d.cut[0]<0||d.cut[1]-d.cut[0]<150||d.cut[1]-d.cut[0]>2200||!d.note||!d.speaker)return false
+ if(d.source==='cv'){
+  if(typeof d.dialect!=='string')return false
+  const labels=d.dialect.split(',')
+  const us=labels[0]==='United States English'&&labels.slice(1).every(label=>['Midwestern','Low','Demure','Minnesotan','Southern','New York'].includes(label))
+  const uk=labels.every(label=>['England English','Welsh English','Scottish English','British English','Northern Irish','Northern Irish English'].includes(label))
+  if(!(d.accent==='uk'?uk:us)||!/^common_voice_en_\d+\.mp3$/.test(d.file))return false
+  if(!/^https:\/\/huggingface\.co\/datasets\/(?:fixie-ai|fsicoli)\/common_voice_17_0\//.test(d.url))return false
+  return d.terms==='https://creativecommons.org/publicdomain/zero/1.0/'&&d.evidence==='https://huggingface.co/datasets/fsicoli/common_voice_17_0'&&d.sentence&&d.original
+ }
  if(d.evidence&&!/^https:\/\/(?:wiki\.librivox\.org|tatoeba\.org|www\.isca-archive\.org)\//.test(d.evidence))return false
  if(d.license==='Public domain')return d.terms===d.url
  return d.terms==='https://creativecommons.org/licenses/'+(d.license.includes('SA')?'by-sa':'by')+'/4.0/'

@@ -17,6 +17,9 @@ p{margin:9px 0;color:#53695f}
 .stats{margin:24px 0;gap:12px}
 .stats div{border:1px solid #d6e6dc;background:#edf6ef;border-radius:13px;flex:1;padding:16px 20px;color:#52695e}
 .stats strong{display:block;color:#185744;font-size:20px}
+details{margin-top:4px;font-size:14px}
+summary{cursor:pointer;color:#206956}
+details p{margin:3px 0}
 .toolbar input{flex:1;min-width:160px}
 input,select,button{background:white;color:#233831;font:inherit;padding:8px 12px;border-radius:9px;border:1px solid #d9e3dc;min-height:42px}
 select,button{cursor:pointer}
@@ -56,13 +59,14 @@ footer{margin-top:18px}
 <nav><a id="home" href="./?words=1">← 日和英语 · 单词</a><a download href="voice-gaps.tsv">下载缺词清单 ↓</a></nav>
 <h1>单词录音来源与缺词</h1>
 <p>教材原声优先。下表只列教材缺少词音的项目，每课的英音、美音分开统计。独立词音来自维基词典、Lingua Libre 和维基共享资源。原句切片来自开放语料库，保留自然语速和连读。本站截取原句中的词音并调整音量，统一转码为 MP3，逐条保留原许可。</p>
-<p>「待补录」表示暂未找到可公开复用、口音和读音匹配的录音。单词播放会跳过这些项目。</p>
+<p>Common Voice 的英音和美音按志愿者自报口音归类，展开可查看英文原句与口音标签。找不到匹配录音时显示「待补录」，连续播放时自动跳过。</p>
 <div class="stats" id="stats"></div>
+<p id="update"></p>
 <div class="toolbar">
 <input id="q" type="search" aria-label="搜索单词、录音库或署名" placeholder="搜索单词、录音库或署名">
 <select id="book" aria-label="教材"><option value="">全部四册</option><option value="1">第一册</option><option value="2">第二册</option><option value="3">第三册</option><option value="4">第四册</option></select>
 <select id="accent" aria-label="口音"><option value="">全部口音</option><option value="0">英音</option><option value="1">美音</option></select>
-<select id="status" aria-label="录音状态"><option value="">全部状态</option><option value="added">已补充</option><option value="clips">原句切片</option><option value="missing">待补录</option></select>
+<select id="status" aria-label="录音状态"><option value="">全部状态</option><option value="new">本次新增</option><option value="added">已补充</option><option value="clips">原句切片</option><option value="missing">待补录</option><option value="silent">双音均缺</option></select>
 </div>
 <div role="status" id="count"></div>
 <div role="alert" id="alert"></div>
@@ -76,6 +80,18 @@ const el=id=>document.getElementById(id)
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 const link=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`
 const accents=['英音','美音'],books=['第一册','第二册','第三册','第四册']
+const wordKey=([v,l,w])=>JSON.stringify([v,l,w])
+const recent=id=>files[id]?.batch===3
+function bothMissing(previous){
+ const masks=new Map()
+ for(const row of coverage){
+  const [,,,i,id]=row,key=wordKey(row)
+  if(!id||(previous&&recent(id)))masks.set(key,(masks.get(key)||0)|(1<<i))
+ }
+ return new Set([...masks].filter(([,mask])=>mask===3).map(([key])=>key))
+}
+const silent=bothMissing(false),prior=bothMissing(true)
+el('update').innerHTML=`<a href="#new">本次新增 ${coverage.filter(r=>recent(r[4])).length} 条录音</a>。原先双音均缺的 ${prior.size} 条分课词汇中，${prior.size-silent.size} 条已有真人发音，<a href="#silent">${silent.size} 条仍缺两种读音</a>。`
 el('stats').innerHTML=accents.map((name,i)=>{
  const rows=coverage.filter(r=>r[3]===i),ready=rows.filter(r=>r[4]).length
  return `<div><strong>${name} · 补充 ${ready} 条</strong>原缺 ${rows.length} 条　待补 ${rows.length-ready} 条</div>`
@@ -107,12 +123,18 @@ function render(n){
  stop()
  el('alert').textContent=''
  const q=el('q').value.trim().toLowerCase(),b=el('book').value,a=el('accent').value,s=el('status').value
- const rows=coverage.filter(([v,l,w,i,id])=>(!b||+b===v)&&(!a||+a===i)&&(!s||(s==='clips'?!!files[id]?.collection:(s==='added')===!!id))&&(!q||w.toLowerCase().includes(q)||files[id]?.credit.toLowerCase().includes(q)||files[id]?.collection?.toLowerCase().includes(q)))
+ const rows=coverage.filter(row=>{
+  const [v,l,w,i,id]=row,d=files[id]
+  if((b&&+b!==v)||(a&&+a!==i))return false
+  if(s==='silent'&&!silent.has(wordKey(row))||s==='new'&&!recent(id)||s==='clips'&&!d?.collection||s==='added'&&!id||s==='missing'&&id)return false
+  return !q||[w,d?.credit,d?.collection,d?.file].some(x=>x?.toLowerCase().includes(q))
+ })
+ if(s==='new')rows.sort((a,b)=>Number(prior.has(wordKey(b)))-Number(prior.has(wordKey(a))))
  const size=40,max=Math.max(1,Math.ceil(rows.length/size))
  page=Math.max(0,Math.min(n,max-1))
  el('prev').disabled=page===0
  el('next').disabled=page>=max-1
- el('count').textContent=`共 ${rows.length} 条分课记录`
+ el('count').textContent=`共 ${rows.length} 条分课记录`+(s==='silent'?`，涉及 ${new Set(rows.map(wordKey)).size} 条分课词汇`:'')
  el('page').textContent=`第 ${page+1} / ${max} 页`
  el('list').innerHTML=rows.slice(page*size,(page+1)*size).map(([v,l,w,i,id])=>{
   const d=files[id]
@@ -120,15 +142,17 @@ function render(n){
   if(!d)return `<article>${left}<span class="gap">待补录</span><div>${link('https://dictionary.cambridge.org/search/english-chinese-simplified/direct/?q='+encodeURIComponent(w),'查阅剑桥词典')}</div></article>`
   if(d.collection){
    const area=d.evidence?link(d.evidence,d.region):esc(d.region)
-   return `<article>${left}<button data-file="${id}" aria-label="试听 ${esc(w)} ${accents[i]}" aria-pressed="false">▶ 试听</button><div>${link(d.url,d.collection)} · ${area}<br><small>${esc(d.credit)} · ${link(d.terms,d.license)}<br>${d.work?esc(d.work)+' · ':''}${esc(d.file)} · ${esc(d.note)}</small></div></article>`
+   const sentence=d.sentence?`<details><summary>原句与口音</summary><p lang="en">${esc(d.sentence)}</p><small>${esc(d.dialect)}</small></details>`:''
+   return `<article>${left}<button data-file="${id}" aria-label="试听 ${esc(w)} ${accents[i]}" aria-pressed="false">▶ 试听</button><div>${link(d.url,d.collection)} · ${area}<br><small>${esc(d.credit)} · ${link(d.terms,d.license)}<br>${d.work?esc(d.work)+' · ':''}${esc(d.file)} · ${esc(d.note)}</small>${sentence}</div></article>`
   }
   const source=d.source==='commons'?(d.file.startsWith('LL-')?'Lingua Libre':'维基共享资源'):link('https://'+d.source+'.wiktionary.org/wiki/'+encodeURIComponent(d.entry)+(d.source==='en'?'#English':'#Anglais'),d.source==='en'?'维基词典英语版':'维基词典法语版')
   return `<article>${left}<button data-file="${id}" aria-label="试听 ${esc(w)} ${accents[i]}" aria-pressed="false">▶ 试听</button><div>${source} · ${esc(d.credit)}<br><small>${link(d.url,d.file)} · ${link(d.terms,d.license)}${d.note?'<br>'+esc(d.note):''}</small></div></article>`
  }).join('')||'<p class="empty">没有匹配的记录，请调整筛选条件。</p>'
 }
-for(const id of ['q','book','accent','status'])el(id).oninput=()=>render(0)
+for(const id of ['q','book','accent'])el(id).oninput=()=>render(0)
+el('status').oninput=()=>{history.replaceState(null,'','#'+el('status').value);render(0)}
 for(const [id,diff] of [['prev',-1],['next',1]])el(id).onclick=()=>{render(page+diff);el('q').scrollIntoView({block:'start'})}
-function fromHash(){el('status').value=location.hash==='#clips'?'clips':location.hash==='#missing'?'missing':location.hash==='#added'?'added':'';render(0)}
+function fromHash(){el('status').value=location.hash.slice(1);if(!el('status').value)el('status').value='';render(0)}
 window.addEventListener('hashchange',fromHash)
 window.addEventListener('pagehide',stop)
 fromHash()

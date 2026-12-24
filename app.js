@@ -164,7 +164,8 @@ function wordNote(i){
  if(!d)return '暂未找到可公开复用的'+['英音','美音'][state.accent]+'真人录音。'+(hasSound(i,1-state.accent)?'可切换到'+['美音','英音'][state.accent]+'试听。':'')+'全部播放时会跳过这个词。'
  if(d.collection){
   const region=d.evidence?sourceLink(d.evidence,d.region):esc(d.region)
-  return `真人原句切片 · ${region}<br>录音署名　${esc(d.credit)}<br>${sourceLink(d.url,d.collection)} · ${sourceLink(d.terms,d.license)}<br>${d.work?esc(d.work)+' · ':''}${esc(d.file)} · ${esc(d.note)}<br>截取并调整音量，转为 MP3，保留原许可。`
+  const sentence=d.sentence?`<details><summary>查看录音原句与自报口音</summary><span lang="en">${esc(d.sentence)}<br>${esc(d.dialect)}</span></details>`:''
+  return `真人原句切片 · ${region}<br>录音署名　${esc(d.credit)}<br>${sourceLink(d.url,d.collection)} · ${sourceLink(d.terms,d.license)}<br>${d.work?esc(d.work)+' · ':''}${esc(d.file)} · ${esc(d.note)}<br>截取并调整音量，转为 MP3，保留原许可。${sentence}`
  }
  const entry=d.source==='commons'?'':sourceLink('https://'+d.source+'.wiktionary.org/wiki/'+encodeURIComponent(d.entry)+(d.source==='fr'?'#Anglais':'#English'),d.source==='fr'?'维基词典法语版':'维基词典英语版')+' · '
  return `${d.note?esc(d.note)+'。<br>':''}录音署名　${esc(d.credit)}<br>${entry}${sourceLink(d.url,'原文件')} · ${sourceLink(d.terms,d.license)}<br>维基共享资源 · 转码为 MP3，保留原许可`
@@ -190,6 +191,6 @@ function detail(i){
  const controls=C().wordAudio?`<div class="wordSounds"><b>${clip?'课文原声':wordCaption(i)}</b>${recordingSelector('单词发音口音')}</div>`:''
  const note=wordNote(i)
  const source=ref?`<div class="sourceLine"><b>${titles[v-1]} · 第 ${num} 课 · ${index===-1?'课文标题':index?'正文第 '+index+' 句':'听前问题'}</b>${example?btn('context:'+i,icon('play',14)+(index===-1?'听开场':'听原句'),'outline'):''}</div>`:''
- modal('单词详解',`<h2 data-lexeme="${i}">${esc(w[0])} ${wordButton(i)}</h2><div class="ipa">/${esc(phonetic(w,i))}/</div><p><span class="pill">${esc(w[2])}</span>　${esc(w[3])}</p><p>${esc(w[4])}</p>${controls}<p class="fine soundCredit">${note}</p>${source}${example?'<p lang="en">'+esc(example[0])+'</p><p>'+esc(example[1])+'</p>':''}<a target="_blank" rel="noopener noreferrer" href="https://dictionary.cambridge.org/search/english-chinese-simplified/direct/?q=${encodeURIComponent(w[0])}">查阅剑桥词典 ↗</a>`,'wordDetail')
+ modal('单词详解',`<h2 data-lexeme="${i}">${esc(w[0])} ${wordButton(i)}</h2><div class="ipa">/${esc(phonetic(w,i))}/</div><p><span class="pill">${esc(w[2])}</span>　${esc(w[3])}</p><p>${esc(w[4])}</p>${controls}<div class="fine soundCredit">${note}</div>${source}${example?'<p lang="en">'+esc(example[0])+'</p><p>'+esc(example[1])+'</p>':''}<a target="_blank" rel="noopener noreferrer" href="https://dictionary.cambridge.org/search/english-chinese-simplified/direct/?q=${encodeURIComponent(w[0])}">查阅剑桥词典 ↗</a>`,'wordDetail')
 }
 

@@ -322,6 +322,7 @@ ruby{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
 .voiceOverview b{font-size:14px;white-space:nowrap}
 .voiceOverview a,.soundCredit a{font-size:12px;text-decoration:underline;text-underline-offset:3px}
 .soundCredit{overflow-wrap:anywhere;line-height:1.85}
+.soundCredit summary{cursor:pointer;color:var(--green)}
 .deckSource{font-size:13px;color:#526a60}
 @media(max-width:500px){.wordSounds>.voiceOverview:first-child{align-items:flex-start;flex-direction:column;gap:2px}}
 .wordByline:hover{text-decoration:underline}
