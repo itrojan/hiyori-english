@@ -28116,6 +28116,1265 @@
    "accentMethod": "inferred",
    "context": "… guests as a clever maitre d'hotel serves up as a …",
    "batch": 4
+  },
+  "25999722": {
+   "accent": "us",
+   "source": "commons",
+   "entry": "Peugeot",
+   "file": "En-us-Peugeot from France pronunciation (Voice of America).ogg",
+   "url": "https://commons.wikimedia.org/wiki/File:En-us-Peugeot_from_France_pronunciation_(Voice_of_America).ogg",
+   "license": "Public domain",
+   "sha1": "78296e8efc6136190fe3649eaa525813612844d9",
+   "batch": 5,
+   "credit": "Jim Tedder · Voice of America",
+   "provider": "VOA",
+   "terms": "https://commons.wikimedia.org/wiki/File:En-us-Peugeot_from_France_pronunciation_(Voice_of_America).ogg",
+   "note": "美国之音发音指南 · 美音 POO-zhoh · 已去除首尾静音",
+   "region": "美国",
+   "ipa": "ˈpuːʒoʊ"
+  },
+  "6912844829473": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "uk",
+   "entry": "Daewoo",
+   "region": "英音",
+   "file": "uk-daewoo.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "cd4b6f4de1d4d1b8172680bc9d04461f4a83cc75",
+   "original": "OpenAI Sound · 英音 B",
+   "cut": [
+    290,
+    1570
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的英音示范。",
+   "batch": 5,
+   "ipa": "ˈdeɪ.uː",
+   "trim": [
+    916,
+    982
+   ]
+  },
+  "6987632059791": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "us",
+   "entry": "Daewoo",
+   "region": "美音",
+   "file": "us-daewoo.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "93b33d2a382469fd47a4a2711614a5e84a45db4e",
+   "original": "OpenAI Sound · 美音 B",
+   "cut": [
+    723,
+    1520
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的美音示范。",
+   "batch": 5,
+   "ipa": "ˌdeɪˈwuː"
+  },
+  "6373878578255": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "sales rep",
+   "region": "第 1 册 · 第 17 课 · 英音",
+   "file": "uk/1-017.mp3",
+   "url": "https://en.tabsix.com/audio/uk/1-017.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "4e68bd3c46141131f9f5b468d6892597222aae3c",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/1-017.mp3",
+   "cut": [
+    65660,
+    66594
+   ],
+   "sentenceIndex": 14,
+   "context": "They're sales reps.",
+   "note": "原句为 sales reps，取对应词音 · 65.660–66.594 秒",
+   "batch": 5,
+   "originalForm": "sales reps"
+  },
+  "6998038264546": {
+   "accent": "us",
+   "source": "nce",
+   "entry": "sales rep",
+   "region": "第 1 册 · 第 17 课 · 美音",
+   "file": "1-017.mp3",
+   "url": "https://en.tabsix.com/audio/1-017.mp3",
+   "credit": "《新概念英语》美音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "6736432fb47a5d71091e5417a4cc8cb8046c3f50",
+   "collection": "教材原声",
+   "speaker": "教材美音朗读者",
+   "original": "audio/1-017.mp3",
+   "cut": [
+    68415,
+    69327
+   ],
+   "sentenceIndex": 14,
+   "context": "They're sales reps.",
+   "note": "原句为 sales reps，取对应词音 · 68.415–69.327 秒",
+   "batch": 5,
+   "originalForm": "sales reps"
+  },
+  "6476190339851": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "uk",
+   "entry": "Scotch whisky",
+   "region": "英音",
+   "file": "uk-scotch-whisky.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "65d21edbf785db825fda7b4def538ebc3f994bef",
+   "original": "OpenAI Sound · 英音 A",
+   "cut": [
+    2770,
+    4350
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的英音示范。",
+   "batch": 5
+  },
+  "6984435833132": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "uk",
+   "entry": "earache",
+   "region": "英音",
+   "file": "uk-earache.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "cd4b6f4de1d4d1b8172680bc9d04461f4a83cc75",
+   "original": "OpenAI Sound · 英音 B",
+   "cut": [
+    2780,
+    4100
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的英音示范。",
+   "batch": 5,
+   "trim": [
+    3320,
+    3470
+   ]
+  },
+  "6345605885933": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "uk",
+   "entry": "lean out of",
+   "region": "英音",
+   "file": "uk-lean-out-of.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "65d21edbf785db825fda7b4def538ebc3f994bef",
+   "original": "OpenAI Sound · 英音 A",
+   "cut": [
+    7790,
+    9370
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的英音示范。",
+   "batch": 5
+  },
+  "6173007525739": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "us",
+   "entry": "lean out of",
+   "region": "美音",
+   "file": "us-lean-out-of.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "4fe915d06fa2e7131edbaf4fcd1c585b5b10fd7a",
+   "original": "OpenAI Sound · 美音 A",
+   "cut": [
+    2780,
+    4350
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的美音示范。",
+   "batch": 5
+  },
+  "6597906307148": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "uk",
+   "entry": "thirstily",
+   "region": "英音",
+   "file": "uk-thirstily.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "65d21edbf785db825fda7b4def538ebc3f994bef",
+   "original": "OpenAI Sound · 英音 A",
+   "cut": [
+    10390,
+    11500
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的英音示范。",
+   "batch": 5
+  },
+  "6113219884049": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "litter basket",
+   "region": "第 1 册 · 第 143 课 · 英音",
+   "file": "uk/1-143.mp3",
+   "url": "https://en.tabsix.com/audio/uk/1-143.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "7eff531b624778d4d0b71003b4ccefb9bee8458a",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/1-143.mp3",
+   "cut": [
+    40389,
+    41256
+   ],
+   "sentenceIndex": 5,
+   "context": "Litter baskets have been placed under the …",
+   "note": "原句为 litter baskets，取对应词音 · 40.389–41.256 秒",
+   "batch": 5,
+   "originalForm": "litter baskets"
+  },
+  "6510095566275": {
+   "accent": "us",
+   "source": "nce",
+   "entry": "litter basket",
+   "region": "第 1 册 · 第 143 课 · 美音",
+   "file": "1-143.mp3",
+   "url": "https://en.tabsix.com/audio/1-143.mp3",
+   "credit": "《新概念英语》美音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "813df98dbb9d07ff92479f4af4f43b1610c86cbc",
+   "collection": "教材原声",
+   "speaker": "教材美音朗读者",
+   "original": "audio/1-143.mp3",
+   "cut": [
+    49488,
+    50575
+   ],
+   "sentenceIndex": 5,
+   "context": "Litter baskets have been placed under the …",
+   "note": "原句为 litter baskets，取对应词音 · 49.488–50.575 秒",
+   "batch": 5,
+   "originalForm": "litter baskets"
+  },
+  "6627087223884": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "uk",
+   "entry": "come into use",
+   "region": "英音",
+   "file": "uk-come-into-use.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "65d21edbf785db825fda7b4def538ebc3f994bef",
+   "original": "OpenAI Sound · 英音 A",
+   "cut": [
+    12780,
+    14440
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的英音示范。",
+   "batch": 5,
+   "ipa": "kʌm ˈɪntu juːs"
+  },
+  "6408107749159": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "Wayle",
+   "region": "第 2 册 · 第 30 课 · 英音",
+   "file": "uk/2-030.mp3",
+   "url": "https://en.tabsix.com/audio/uk/2-030.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "644c67fd40de2b3b42d54197ff28f999af9a6f01",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/2-030.mp3",
+   "cut": [
+    28200,
+    28702
+   ],
+   "sentenceIndex": 2,
+   "context": "I like sitting by the Wayle on fine afternoons.",
+   "note": "28.200–28.702 秒",
+   "batch": 5
+  },
+  "6787609887194": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "uk",
+   "entry": "save up",
+   "region": "英音",
+   "file": "uk-save-up.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "65d21edbf785db825fda7b4def538ebc3f994bef",
+   "original": "OpenAI Sound · 英音 A",
+   "cut": [
+    15380,
+    16840
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的英音示范。",
+   "batch": 5
+  },
+  "6692592876339": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "robot-arm",
+   "region": "第 2 册 · 第 61 课 · 英音",
+   "file": "uk/2-061.mp3",
+   "url": "https://en.tabsix.com/audio/uk/2-061.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "c20b472c3e976a88f4f364cb46ca408d2937a5b6",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/2-061.mp3",
+   "cut": [
+    62267,
+    63440
+   ],
+   "sentenceIndex": 8,
+   "context": "A robot-arm from the Endeavour will grab …",
+   "note": "62.267–63.440 秒",
+   "batch": 5
+  },
+  "6323051130960": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "Kivu",
+   "region": "第 2 册 · 第 67 课 · 英音",
+   "file": "uk/2-067.mp3",
+   "url": "https://en.tabsix.com/audio/uk/2-067.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "3da9db1952898a1728a7e30cc0e79dfe52c6ddc3",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/2-067.mp3",
+   "cut": [
+    35983,
+    36574
+   ],
+   "sentenceIndex": 2,
+   "context": "… 1948, he went to Lake Kivu in the Congo to observe …",
+   "note": "35.983–36.574 秒",
+   "batch": 5
+  },
+  "6424296591339": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "horsepower",
+   "region": "第 2 册 · 第 72 课 · 英音",
+   "file": "uk/2-072.mp3",
+   "url": "https://en.tabsix.com/audio/uk/2-072.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "02112f5d1d276698efed1fc0e28d11f18486e176",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/2-072.mp3",
+   "cut": [
+    51450,
+    52095
+   ],
+   "sentenceIndex": 4,
+   "context": "… and had a 2,500-horsepower engine.",
+   "note": "51.450–52.095 秒",
+   "batch": 5
+  },
+  "6376976385597": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "hitchhike",
+   "region": "第 2 册 · 第 73 课 · 英音",
+   "file": "uk/2-073.mp3",
+   "url": "https://en.tabsix.com/audio/uk/2-073.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "526a6851b138633b96ccfd7c87b5db4830072a81",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/2-073.mp3",
+   "cut": [
+    46293,
+    46974
+   ],
+   "sentenceIndex": 5,
+   "context": "He hitchhiked to Dover and towards evening …",
+   "note": "原句为 hitchhiked，取对应词音 · 46.293–46.974 秒",
+   "batch": 5,
+   "originalForm": "hitchhiked"
+  },
+  "6859245232834": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "busman",
+   "region": "第 2 册 · 第 84 课 · 英音",
+   "file": "uk/2-084.mp3",
+   "url": "https://en.tabsix.com/audio/uk/2-084.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "97b0b928b7c1dc8e4d3c0a4a26adc744e05fbabb",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/2-084.mp3",
+   "cut": [
+    18140,
+    18778
+   ],
+   "sentenceIndex": 1,
+   "context": "Busmen have decided to go on …",
+   "note": "原句为 busmen，末音节弱读为 /mən/，与 busman 同音 · 18.140–18.778 秒",
+   "batch": 5,
+   "originalForm": "busmen",
+   "ipa": "ˈbʌsmən"
+  },
+  "6714959714036": {
+   "source": "sound",
+   "collection": "教材＋合成",
+   "accent": "us",
+   "entry": "busman",
+   "region": "美音",
+   "file": "us-busman.mp3",
+   "credit": "《新概念英语》美音课文朗读 · OpenAI Sound",
+   "license": "教材授权＋AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "93b33d2a382469fd47a4a2711614a5e84a45db4e",
+   "original": "OpenAI Sound · 美音 B",
+   "cut": [
+    8727,
+    9040
+   ],
+   "note": "首音节 bus 取自第二册第 84 课 Busmen（15.200–15.636 秒），末音节 /mən/ 由 OpenAI Sound 生成，剪辑后合并。",
+   "batch": 5,
+   "ipa": "ˈbʌsmən",
+   "prefix": {
+    "original": "audio/2-084.mp3",
+    "cut": [
+     15200,
+     15636
+    ],
+    "sha1": "60638fd26def3da1efb56136c7e480d461b1d27f",
+    "url": "https://en.tabsix.com/audio/2-084.mp3"
+   }
+  },
+  "6687350690933": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "blare",
+   "region": "第 3 册 · 第 6 课 · 英音",
+   "file": "uk/3-006.mp3",
+   "url": "https://en.tabsix.com/audio/uk/3-006.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "c9ba683985f007bc3513e0e4df481cfb00aec13f",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/3-006.mp3",
+   "cut": [
+    60557,
+    60895
+   ],
+   "sentenceIndex": 7,
+   "context": "… headlights on and its horn blaring, roared down the arcade.",
+   "note": "截自 blaring，保留连读的 /r/ · 60.557–60.895 秒",
+   "batch": 5,
+   "originalForm": "blaring"
+  },
+  "6061912236429": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "windowsill",
+   "region": "第 3 册 · 第 9 课 · 英音",
+   "file": "uk/3-009.mp3",
+   "url": "https://en.tabsix.com/audio/uk/3-009.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "b508a2e8472f37a524efa32e44262b9ad1ad56e6",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/3-009.mp3",
+   "cut": [
+    92320,
+    92898
+   ],
+   "sentenceIndex": 13,
+   "context": "There are plenty of high-rise windowsills to fall from!",
+   "note": "原句为 windowsills，取对应词音 · 92.320–92.898 秒",
+   "batch": 5,
+   "originalForm": "windowsills"
+  },
+  "6026891182446": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "unscrew",
+   "region": "第 3 册 · 第 11 课 · 英音",
+   "file": "uk/3-011.mp3",
+   "url": "https://en.tabsix.com/audio/uk/3-011.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "2f3f787190f118015bb1db9889318ad1aa34633e",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/3-011.mp3",
+   "cut": [
+    115565,
+    116058
+   ],
+   "sentenceIndex": 25,
+   "context": "The Officer unscrewed the cap and put the …",
+   "note": "原句为 unscrewed，取对应词音 · 115.565–116.058 秒",
+   "batch": 5,
+   "originalForm": "unscrewed"
+  },
+  "6597379712291": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "uk",
+   "entry": "farmhand",
+   "region": "英音",
+   "file": "uk-farmhand.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "65d21edbf785db825fda7b4def538ebc3f994bef",
+   "original": "OpenAI Sound · 英音 A",
+   "cut": [
+    17660,
+    19100
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的英音示范。",
+   "batch": 5
+  },
+  "6565944725304": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "cowshed",
+   "region": "第 3 册 · 第 30 课 · 英音",
+   "file": "uk/3-030.mp3",
+   "url": "https://en.tabsix.com/audio/uk/3-030.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "a08a93c98c54d0c3a17edf38f46954b3b3387cdf",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/3-030.mp3",
+   "cut": [
+    44980,
+    45649
+   ],
+   "sentenceIndex": 6,
+   "context": "Hay had been cut and cowsheds had been cleaned.",
+   "note": "原句为 cowsheds，取对应词音 · 44.980–45.649 秒",
+   "batch": 5,
+   "originalForm": "cowsheds"
+  },
+  "6602021814899": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "prise",
+   "region": "第 3 册 · 第 34 课 · 英音",
+   "file": "uk/3-034.mp3",
+   "url": "https://en.tabsix.com/audio/uk/3-034.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "12af085a62d36e3da9e094425eb4b69eb6cae056",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/3-034.mp3",
+   "cut": [
+    120004,
+    120382
+   ],
+   "sentenceIndex": 18,
+   "context": "… so and the dealer reluctantly prised it open.",
+   "note": "原句为 prised，取对应词音 · 120.004–120.382 秒",
+   "batch": 5,
+   "originalForm": "prised"
+  },
+  "6193629032615": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "uk",
+   "entry": "of one's own accord",
+   "region": "英音",
+   "file": "uk-of-ones-own-accord.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "cd4b6f4de1d4d1b8172680bc9d04461f4a83cc75",
+   "original": "OpenAI Sound · 英音 B",
+   "cut": [
+    5270,
+    7260
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的英音示范。",
+   "batch": 5
+  },
+  "6058810704514": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "CD-ROM",
+   "region": "第 3 册 · 第 38 课 · 英音",
+   "file": "uk/3-038.mp3",
+   "url": "https://en.tabsix.com/audio/uk/3-038.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "6f194664154bee07ea4b43cd771fd167674d5832",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/3-038.mp3",
+   "cut": [
+    45701,
+    46435
+   ],
+   "sentenceIndex": 4,
+   "context": "Films, videos, CDs and CD-ROMs are just some of the …",
+   "note": "原句为 CD-ROMs，取对应词音 · 45.701–46.435 秒",
+   "batch": 5,
+   "originalForm": "CD-ROMs"
+  },
+  "6020549706718": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "uk",
+   "entry": "shed light on",
+   "region": "英音",
+   "file": "uk-shed-light-on.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "65d21edbf785db825fda7b4def538ebc3f994bef",
+   "original": "OpenAI Sound · 英音 A",
+   "cut": [
+    22740,
+    24340
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的英音示范。",
+   "batch": 5
+  },
+  "6769805144880": {
+   "accent": "us",
+   "source": "nce",
+   "entry": "stalagmite",
+   "region": "第 3 册 · 第 42 课 · 美音",
+   "file": "3-042.mp3",
+   "url": "https://en.tabsix.com/audio/3-042.mp3",
+   "credit": "《新概念英语》美音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "1a58edf88103d78b77ab6729ecd5271f2c1f3a2f",
+   "collection": "教材原声",
+   "speaker": "教材美音朗读者",
+   "original": "audio/3-042.mp3",
+   "cut": [
+    234102,
+    235091
+   ],
+   "sentenceIndex": 31,
+   "context": "they saw great stalagmites--some of them over forty …",
+   "note": "原句为 stalagmites，取对应词音 · 234.102–235.091 秒",
+   "batch": 5,
+   "originalForm": "stalagmites"
+  },
+  "6695353102916": {
+   "accent": "us",
+   "source": "nce",
+   "entry": "hawser",
+   "region": "第 3 册 · 第 43 课 · 美音",
+   "file": "3-043.mp3",
+   "url": "https://en.tabsix.com/audio/3-043.mp3",
+   "credit": "《新概念英语》美音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "b9bdd85cb0c9804c265df035a450537b4c258f47",
+   "collection": "教材原声",
+   "speaker": "教材美音朗读者",
+   "original": "audio/3-043.mp3",
+   "cut": [
+    157474,
+    158066
+   ],
+   "sentenceIndex": 17,
+   "context": "… was almost impossible to attach hawsers and chains to the rim …",
+   "note": "原句为 hawsers，取对应词音 · 157.474–158.066 秒",
+   "batch": 5,
+   "originalForm": "hawsers"
+  },
+  "6132152549630": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "quintuplet",
+   "region": "第 3 册 · 第 45 课 · 英音",
+   "file": "uk/3-045.mp3",
+   "url": "https://en.tabsix.com/audio/uk/3-045.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "d041dad4504d82c520a35d27948d2f695127e3c2",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/3-045.mp3",
+   "cut": [
+    110560,
+    111320
+   ],
+   "sentenceIndex": 15,
+   "context": "… suddenly became the parents of quintuplets, four girls and a …",
+   "note": "原句为 quintuplets，取对应词音 · 110.560–111.320 秒",
+   "batch": 5,
+   "originalForm": "quintuplets"
+  },
+  "6587857013535": {
+   "source": "sound",
+   "collection": "AI 合成",
+   "accent": "uk",
+   "entry": "handyman",
+   "region": "英音",
+   "file": "uk-handyman.mp3",
+   "credit": "日和英语 · OpenAI Sound",
+   "license": "AI 生成",
+   "speaker": "OpenAI Sound",
+   "url": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "65d21edbf785db825fda7b4def538ebc3f994bef",
+   "original": "OpenAI Sound · 英音 A",
+   "cut": [
+    25260,
+    26570
+   ],
+   "note": "暂无合适的真人录音，使用预先生成的英音示范。",
+   "batch": 5
+  },
+  "6627684852817": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "over-industrialized",
+   "region": "第 3 册 · 第 47 课 · 英音",
+   "file": "uk/3-047.mp3",
+   "url": "https://en.tabsix.com/audio/uk/3-047.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "ced2b7ac532c1df3c9e46c5f528a546b5570ceaf",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/3-047.mp3",
+   "cut": [
+    23222,
+    24496
+   ],
+   "sentenceIndex": 1,
+   "context": "… we pay for an overpopulated, overindustrialized planet.",
+   "note": "原文连写为 overindustrialized · 23.222–24.496 秒",
+   "batch": 5,
+   "originalForm": "overindustrialized"
+  },
+  "6668093405898": {
+   "accent": "us",
+   "source": "nce",
+   "entry": "over-industrialized",
+   "region": "第 3 册 · 第 47 课 · 美音",
+   "file": "3-047.mp3",
+   "url": "https://en.tabsix.com/audio/3-047.mp3",
+   "credit": "《新概念英语》美音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "ce7db3e8446b760366fc4ad5dbeaebfa2b6860fc",
+   "collection": "教材原声",
+   "speaker": "教材美音朗读者",
+   "original": "audio/3-047.mp3",
+   "cut": [
+    22427,
+    24048
+   ],
+   "sentenceIndex": 1,
+   "context": "… we pay for an overpopulated, overindustrialized planet.",
+   "note": "原文连写为 overindustrialized · 22.427–24.048 秒",
+   "batch": 5,
+   "originalForm": "overindustrialized"
+  },
+  "6933259454590": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "pitfall",
+   "region": "第 3 册 · 第 50 课 · 英音",
+   "file": "uk/3-050.mp3",
+   "url": "https://en.tabsix.com/audio/uk/3-050.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "5bd42ca116d1395db46e5062d51768a03dcb352a",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/3-050.mp3",
+   "cut": [
+    85666,
+    86157
+   ],
+   "sentenceIndex": 12,
+   "context": "Aware of these pitfalls, this year I attempted …",
+   "note": "原句为 pitfalls，取对应词音 · 85.666–86.157 秒",
+   "batch": 5,
+   "originalForm": "pitfalls"
+  },
+  "6766830204921": {
+   "accent": "uk",
+   "source": "lingua",
+   "entry": "coordinate",
+   "file": "LL-Q1860 (eng)-Vealhurl-colour coordinate (noun).wav",
+   "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-colour_coordinate_(noun).wav",
+   "license": "CC BY-SA 4.0",
+   "sha1": "43b15696dbdefb03e30a5378c6fdd05360412fd1",
+   "batch": 5,
+   "collection": "Lingua Libre",
+   "speaker": "Vealhurl",
+   "credit": "Vealhurl",
+   "region": "英国",
+   "original": "LL-Q1860 (eng)-Vealhurl-colour coordinate (noun).wav",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "cut": [
+    454,
+    1290
+   ],
+   "context": "colour coordinate (noun)",
+   "ipa": "kəʊˈɔːdɪnət",
+   "note": "截自 colour coordinate 的名词读音 · 0.454–1.290 秒"
+  },
+  "6292708053705": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "alpinist",
+   "region": "第 4 册 · 第 3 课 · 英音",
+   "file": "uk/4-003.mp3",
+   "url": "https://en.tabsix.com/audio/uk/4-003.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "116b45485071914e560ed5d8ee385ac7afa5c6ce",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/4-003.mp3",
+   "cut": [
+    19135,
+    19821
+   ],
+   "sentenceIndex": 1,
+   "context": "Modern alpinists try to climb mountains by …",
+   "note": "原句为 alpinists，取对应词音 · 19.135–19.821 秒",
+   "batch": 5,
+   "originalForm": "alpinists"
+  },
+  "6029145074743": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "social climber",
+   "region": "第 4 册 · 第 5 课 · 英音",
+   "file": "uk/4-005.mp3",
+   "url": "https://en.tabsix.com/audio/uk/4-005.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "f327d894fc129ead2eb17bf8018e1e32ede3ab0c",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/4-005.mp3",
+   "cut": [
+    91746,
+    92589
+   ],
+   "sentenceIndex": 17,
+   "context": "They are not anxious social climbers, and they have no …",
+   "note": "原句为 social climbers，取对应词音 · 91.746–92.589 秒",
+   "batch": 5,
+   "originalForm": "social climbers"
+  },
+  "6124368792413": {
+   "accent": "us",
+   "source": "nce",
+   "entry": "social climber",
+   "region": "第 4 册 · 第 5 课 · 美音",
+   "file": "4-005.mp3",
+   "url": "https://en.tabsix.com/audio/4-005.mp3",
+   "credit": "《新概念英语》美音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "2cdfbcb0add8d3c75146c0d3f7a20c2fdcd1df78",
+   "collection": "教材原声",
+   "speaker": "教材美音朗读者",
+   "original": "audio/4-005.mp3",
+   "cut": [
+    96808,
+    97754
+   ],
+   "sentenceIndex": 17,
+   "context": "They are not anxious social climbers, and they have no …",
+   "note": "原句为 social climbers，取对应词音 · 96.808–97.754 秒",
+   "batch": 5,
+   "originalForm": "social climbers"
+  },
+  "6352969741867": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "cliché",
+   "region": "第 4 册 · 第 5 课 · 英音",
+   "file": "uk/4-005.mp3",
+   "url": "https://en.tabsix.com/audio/uk/4-005.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "f327d894fc129ead2eb17bf8018e1e32ede3ab0c",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/4-005.mp3",
+   "cut": [
+    125410,
+    126005
+   ],
+   "sentenceIndex": 21,
+   "context": "… turn for protection to dreary cliches about respect for elders --",
+   "note": "原句为 cliches，取对应词音 · 125.410–126.005 秒",
+   "batch": 5,
+   "originalForm": "cliches"
+  },
+  "6409265532068": {
+   "accent": "us",
+   "source": "nce",
+   "entry": "hammer out",
+   "region": "第 4 册 · 第 8 课 · 美音",
+   "file": "4-008.mp3",
+   "url": "https://en.tabsix.com/audio/4-008.mp3",
+   "credit": "《新概念英语》美音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "21a63409edfb54a20a72ccd3fe454749172c8535",
+   "collection": "教材原声",
+   "speaker": "教材美音朗读者",
+   "original": "audio/4-008.mp3",
+   "cut": [
+    110153,
+    110758
+   ],
+   "sentenceIndex": 12,
+   "context": "… for medical devices and then hammer out different pacts covering, say, electronic …",
+   "note": "110.153–110.758 秒",
+   "batch": 5
+  },
+  "6375132882360": {
+   "accent": "us",
+   "source": "nce",
+   "entry": "AT&T",
+   "region": "第 4 册 · 第 10 课 · 美音",
+   "file": "4-010.mp3",
+   "url": "https://en.tabsix.com/audio/4-010.mp3",
+   "credit": "《新概念英语》美音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "cd1ce6d21bacb39c29731307b885e51aef9c60c6",
+   "collection": "教材原声",
+   "speaker": "教材美音朗读者",
+   "original": "audio/4-010.mp3",
+   "cut": [
+    130230,
+    131097
+   ],
+   "sentenceIndex": 11,
+   "context": "… tiny California company reopened an AT&T chip plant in Kansas City …",
+   "note": "130.230–131.097 秒",
+   "batch": 5
+  },
+  "6350135727915": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "overdraw",
+   "region": "第 4 册 · 第 12 课 · 英音",
+   "file": "uk/4-012.mp3",
+   "url": "https://en.tabsix.com/audio/uk/4-012.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "3a4059bc452adac8f29ff664854ffa0b9ac63657",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/4-012.mp3",
+   "cut": [
+    48145,
+    48646
+   ],
+   "sentenceIndex": 4,
+   "context": "… is in credit or is overdrawn.",
+   "note": "原句为 overdrawn，取对应词音 · 48.145–48.646 秒",
+   "batch": 5,
+   "originalForm": "overdrawn"
+  },
+  "6410634777906": {
+   "accent": "us",
+   "source": "nce",
+   "entry": "steepen",
+   "region": "第 4 册 · 第 27 课 · 美音",
+   "file": "4-027.mp3",
+   "url": "https://en.tabsix.com/audio/4-027.mp3",
+   "credit": "《新概念英语》美音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "34e085e756c7b598ec5a4d922c85df09fb11a23e",
+   "collection": "教材原声",
+   "speaker": "教材美音朗读者",
+   "original": "audio/4-027.mp3",
+   "cut": [
+    194178,
+    194572
+   ],
+   "sentenceIndex": 27,
+   "context": "… counteract the list but the steepening angle of the decks increased.",
+   "note": "原句为 steepening，取对应词音 · 194.178–194.572 秒",
+   "batch": 5,
+   "originalForm": "steepening"
+  },
+  "6848680629151": {
+   "accent": "us",
+   "source": "nce",
+   "entry": "Solent",
+   "region": "第 4 册 · 第 29 课 · 美音",
+   "file": "4-029.mp3",
+   "url": "https://en.tabsix.com/audio/4-029.mp3",
+   "credit": "《新概念英语》美音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "bcb07bd3cd3d80d8f6f0186fad957a5636a69c59",
+   "collection": "教材原声",
+   "speaker": "教材美音朗读者",
+   "original": "audio/4-029.mp3",
+   "cut": [
+    123963,
+    124626
+   ],
+   "sentenceIndex": 13,
+   "context": "The first tests on the Solent in 1959 caused a sensation.",
+   "note": "123.963–124.626 秒",
+   "batch": 5
+  },
+  "6985407919380": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "undercurrent",
+   "region": "第 4 册 · 第 32 课 · 英音",
+   "file": "uk/4-032.mp3",
+   "url": "https://en.tabsix.com/audio/uk/4-032.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "5f961e4476889e6e7bb901d6c50c9cedca8041b2",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/4-032.mp3",
+   "cut": [
+    102757,
+    103443
+   ],
+   "sentenceIndex": 13,
+   "context": "… new consciousness of the philosophical undercurrents in the scientific revolution,",
+   "note": "截自 undercurrents，词尾 /t/ 弱化 · 102.757–103.443 秒",
+   "batch": 5,
+   "originalForm": "undercurrents"
+  },
+  "6530189552102": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "seismometer",
+   "region": "第 4 册 · 第 42 课 · 英音",
+   "file": "uk/4-042.mp3",
+   "url": "https://en.tabsix.com/audio/uk/4-042.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "d1091d4eb98d95e1eb0833b4710435cfa02ee5b6",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/4-042.mp3",
+   "cut": [
+    109585,
+    110451
+   ],
+   "sentenceIndex": 17,
+   "context": "… of the early instruments (seismometers) for recording earthquake waves.",
+   "note": "原句为 seismometers，取对应词音 · 109.585–110.451 秒",
+   "batch": 5,
+   "originalForm": "seismometers"
+  },
+  "6582089395764": {
+   "accent": "us",
+   "source": "nce",
+   "entry": "ninepin",
+   "region": "第 4 册 · 第 42 课 · 美音",
+   "file": "4-042.mp3",
+   "url": "https://en.tabsix.com/audio/4-042.mp3",
+   "credit": "《新概念英语》美音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "596a279b12dc4fd42734ed4f2ba369e0fd06f0bf",
+   "collection": "教材原声",
+   "speaker": "教材美音朗读者",
+   "original": "audio/4-042.mp3",
+   "cut": [
+    39604,
+    40290
+   ],
+   "sentenceIndex": 4,
+   "context": "… stand up on end like ninepins.",
+   "note": "原句为 ninepins，取对应词音 · 39.604–40.290 秒",
+   "batch": 5,
+   "originalForm": "ninepins"
+  },
+  "6967659431851": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "megacycle",
+   "region": "第 4 册 · 第 43 课 · 英音",
+   "file": "uk/4-043.mp3",
+   "url": "https://en.tabsix.com/audio/uk/4-043.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "8f570e8ebe6e1ca4b34205a637926e1ca8408377",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/4-043.mp3",
+   "cut": [
+    252197,
+    252943
+   ],
+   "sentenceIndex": 35,
+   "context": "… the 21-cm wavelength, or 1420 megacycles per second.",
+   "note": "原句为 megacycles，取对应词音 · 252.197–252.943 秒",
+   "batch": 5,
+   "originalForm": "megacycles"
+  },
+  "6855942896715": {
+   "accent": "us",
+   "source": "nce",
+   "entry": "megacycle",
+   "region": "第 4 册 · 第 43 课 · 美音",
+   "file": "4-043.mp3",
+   "url": "https://en.tabsix.com/audio/4-043.mp3",
+   "credit": "《新概念英语》美音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "1bedd418426a8029e47e5b06405aafc900d35afc",
+   "collection": "教材原声",
+   "speaker": "教材美音朗读者",
+   "original": "audio/4-043.mp3",
+   "cut": [
+    278886,
+    279664
+   ],
+   "sentenceIndex": 35,
+   "context": "… the 21-cm wavelength, or 1420 megacycles per second.",
+   "note": "原句为 megacycles，取对应词音 · 278.886–279.664 秒",
+   "batch": 5,
+   "originalForm": "megacycles"
+  },
+  "6320265588144": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "maître d'hôtel",
+   "region": "第 4 册 · 第 47 课 · 英音",
+   "file": "uk/4-047.mp3",
+   "url": "https://en.tabsix.com/audio/uk/4-047.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "277b5257797cc0262c91a00284abc1d4cb22cfd3",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/4-047.mp3",
+   "cut": [
+    109692,
+    110755
+   ],
+   "sentenceIndex": 12,
+   "context": "… to say boo to a maître d'hôtel.",
+   "note": "109.692–110.755 秒",
+   "batch": 5
+  },
+  "6732962868171": {
+   "accent": "uk",
+   "source": "nce",
+   "entry": "tipster",
+   "region": "第 4 册 · 第 48 课 · 英音",
+   "file": "uk/4-048.mp3",
+   "url": "https://en.tabsix.com/audio/uk/4-048.mp3",
+   "credit": "《新概念英语》英音课文朗读",
+   "license": "教材授权",
+   "terms": "https://github.com/itrojan/hiyori-english/blob/main/audio/README.md",
+   "sha1": "e65bcc4c608aba6bf87483f28f32e8c970185d25",
+   "collection": "教材原声",
+   "speaker": "教材英音朗读者",
+   "original": "audio/uk/4-048.mp3",
+   "cut": [
+    22012,
+    22534
+   ],
+   "sentenceIndex": 1,
+   "context": "There is no shortage of tipsters around offering 'get-rich-quick' opportunities.",
+   "note": "原句为 tipsters，取对应词音 · 22.012–22.534 秒",
+   "batch": 5,
+   "originalForm": "tipsters"
   }
  },
  "lessons": {
@@ -28157,7 +29416,12 @@
    "10": [
     "Peugeot",
     "8126358242500",
-    null
+    "25999722"
+   ],
+   "12": [
+    "Daewoo",
+    "6912844829473",
+    "6987632059791"
    ]
   },
   "1-008": {
@@ -28252,6 +29516,11 @@
     "representative",
     "9509496709023",
     "1157492"
+   ],
+   "8": [
+    "sales rep",
+    "6373878578255",
+    "6998038264546"
    ]
   },
   "1-018": {
@@ -28430,7 +29699,7 @@
    ],
    "14": [
     "Scotch whisky",
-    null,
+    "6476190339851",
     "8064970510575"
    ]
   },
@@ -28643,7 +29912,7 @@
    ],
    "2": [
     "earache",
-    null,
+    "6984435833132",
     "152351396"
    ],
    "5": [
@@ -28684,6 +29953,11 @@
     "so",
     "9614606618275",
     null
+   ],
+   "8": [
+    "lean out of",
+    "6345605885933",
+    "6173007525739"
    ]
   },
   "1-067": {
@@ -29134,6 +30408,11 @@
     "surround",
     null,
     "1780424"
+   ],
+   "9": [
+    "litter basket",
+    "6113219884049",
+    "6510095566275"
    ]
   },
   "1-144": {
@@ -29357,7 +30636,7 @@
    ],
    "15": [
     "come into use",
-    null,
+    "6627087223884",
     "8323515981070"
    ],
    "16": [
@@ -29477,6 +30756,11 @@
    "13": [
     "suddenly",
     "9824136346825",
+    null
+   ],
+   "18": [
+    "Wayle",
+    "6408107749159",
     null
    ]
   },
@@ -29728,7 +31012,7 @@
    ],
    "13": [
     "save up",
-    null,
+    "6787609887194",
     "7322380263980"
    ]
   },
@@ -29937,6 +31221,11 @@
     "repair",
     "8688684966007",
     null
+   ],
+   "22": [
+    "robot-arm",
+    "6692592876339",
+    null
    ]
   },
   "2-062": {
@@ -30089,6 +31378,11 @@
     "threaten",
     "128660018",
     "1762787"
+   ],
+   "20": [
+    "Kivu",
+    "6323051130960",
+    null
    ]
   },
   "2-068": {
@@ -30150,7 +31444,7 @@
    ],
    "3": [
     "horsepower",
-    null,
+    "6424296591339",
     "205400"
    ],
    "6": [
@@ -30167,7 +31461,7 @@
   "2-073": {
    "4": [
     "hitchhike",
-    null,
+    "6376976385597",
     "1780141"
    ],
    "8": [
@@ -30374,6 +31668,11 @@
     "object",
     "205235562",
     "1227706"
+   ],
+   "1": [
+    "busman",
+    "6859245232834",
+    "6714959714036"
    ]
   },
   "2-085": {
@@ -30741,7 +32040,7 @@
    ],
    "9": [
     "blare",
-    null,
+    "6687350690933",
     "361383"
    ],
    "12": [
@@ -30847,7 +32146,7 @@
   "3-009": {
    "6": [
     "windowsill",
-    null,
+    "6061912236429",
     "453998"
    ],
    "7": [
@@ -30901,7 +32200,7 @@
    ],
    "16": [
     "unscrew",
-    null,
+    "6026891182446",
     "8897568842265"
    ]
   },
@@ -31369,12 +32668,12 @@
    ],
    "12": [
     "farmhand",
-    null,
+    "6597379712291",
     "144431360"
    ],
    "13": [
     "cowshed",
-    null,
+    "6565944725304",
     "144419130"
    ],
    "14": [
@@ -31477,7 +32776,7 @@
    ],
    "19": [
     "prise",
-    null,
+    "6602021814899",
     "1780288"
    ],
    "8": [
@@ -31509,7 +32808,7 @@
    ],
    "23": [
     "of one's own accord",
-    null,
+    "6193629032615",
     "138450145"
    ],
    "14": [
@@ -31630,7 +32929,7 @@
    ],
    "6": [
     "CD-ROM",
-    null,
+    "6058810704514",
     "138629509"
    ],
    "7": [
@@ -31680,7 +32979,7 @@
    ],
    "29": [
     "shed light on",
-    null,
+    "6020549706718",
     "8034490575186"
    ]
   },
@@ -31844,7 +33143,7 @@
    "20": [
     "stalagmite",
     "114776766",
-    null
+    "6769805144880"
    ],
    "21": [
     "stalactite",
@@ -31896,7 +33195,7 @@
    "12": [
     "hawser",
     "131499463",
-    null
+    "6695353102916"
    ],
    "14": [
     "winch",
@@ -31984,7 +33283,7 @@
    ],
    "6": [
     "quintuplet",
-    null,
+    "6132152549630",
     "141464027"
    ],
    "15": [
@@ -32026,7 +33325,7 @@
    ],
    "8": [
     "handyman",
-    null,
+    "6587857013535",
     "1785151"
    ],
    "10": [
@@ -32120,6 +33419,11 @@
     "partner",
     "9370461326981",
     "2707564"
+   ],
+   "32": [
+    "over-industrialized",
+    "6627684852817",
+    "6668093405898"
    ]
   },
   "3-048": {
@@ -32224,7 +33528,7 @@
    ],
    "12": [
     "pitfall",
-    null,
+    "6933259454590",
     "665069"
    ],
    "13": [
@@ -32579,7 +33883,7 @@
   "3-060": {
    "5": [
     "coordinate",
-    null,
+    "6766830204921",
     "50423037"
    ],
    "6": [
@@ -32655,7 +33959,7 @@
   "4-003": {
    "0": [
     "alpinist",
-    null,
+    "6292708053705",
     "133549486"
    ],
    "8": [
@@ -32689,13 +33993,18 @@
   "4-005": {
    "14": [
     "cliche",
-    null,
+    "6352969741867",
     "36696477"
    ],
    "16": [
     "cliché",
-    null,
+    "6352969741867",
     "50409395"
+   ],
+   "7": [
+    "social climber",
+    "6029145074743",
+    "6124368792413"
    ]
   },
   "4-006": {
@@ -32777,6 +34086,11 @@
     "continental",
     "109560435",
     null
+   ],
+   "18": [
+    "hammer out",
+    null,
+    "6409265532068"
    ]
   },
   "4-009": {
@@ -32871,6 +34185,11 @@
     "penalize",
     "8233391738034",
     "7202963054019"
+   ],
+   "25": [
+    "AT&T",
+    null,
+    "6375132882360"
    ]
   },
   "4-011": {
@@ -32918,7 +34237,7 @@
    ],
    "15": [
     "overdraw",
-    null,
+    "6350135727915",
     "154823595"
    ]
   },
@@ -33439,7 +34758,7 @@
    "33": [
     "steepen",
     "187107146",
-    null
+    "6410634777906"
    ],
    "38": [
     "dictate",
@@ -33503,7 +34822,7 @@
    "19": [
     "Solent",
     "88680542",
-    null
+    "6848680629151"
    ],
    "11": [
     "industrial",
@@ -33578,7 +34897,7 @@
    ],
    "9": [
     "undercurrent",
-    null,
+    "6985407919380",
     "71359876"
    ],
    "11": [
@@ -33868,7 +35187,7 @@
    ],
    "4": [
     "seismometer",
-    null,
+    "6530189552102",
     "144147877"
    ],
    "8": [
@@ -33899,7 +35218,7 @@
    "22": [
     "ninepin",
     "7473328275060",
-    null
+    "6582089395764"
    ]
   },
   "4-043": {
@@ -33927,6 +35246,11 @@
     "cm",
     "8571111571827",
     "8041997252271"
+   ],
+   "5": [
+    "megacycle",
+    "6967659431851",
+    "6855942896715"
    ]
   },
   "4-044": {
@@ -34123,14 +35447,14 @@
    ],
    "32": [
     "maître d'hôtel",
-    null,
+    "6320265588144",
     "7733349019719"
    ]
   },
   "4-048": {
    "1": [
     "tipster",
-    null,
+    "6732962868171",
     "153255415"
    ],
    "4": [
@@ -34247,7 +35571,7 @@
   "1-074": {
    "2": [
     "thirstily",
-    null,
+    "6597906307148",
     "7938724509924"
    ]
   },

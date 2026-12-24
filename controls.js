@@ -33,7 +33,7 @@ function progress(){
 }
 function settings(){
  modal('学习设置',`<div class="setting">朗读口音 ${accent()}</div><div class="setting">语速 ${speed()}</div><div class="setting">跟读间隔 ${choices('gap',gaps.map(x=>x+' 秒'),gaps.indexOf(state.gap),'跟读间隔')}</div><div class="setting">播放方式 ${mode()}</div><div class="setting">字体大小 ${choices('large',['标准','大号'],Number(state.large),'字体大小')}</div>
- <p>单词标为「本课原声」或注明课号时，播放从教材朗读中截取的词音。点单词可以查看出处、试听原句。补充录音来自维基词典、Lingua Libre 和开放语料库，标为原句切片的录音保留了语境中的发音，点词可查署名和许可。当前口音标为「待补录」时，列表播放会跳过该词。空格键可暂停或继续。音标为词典读音，部分词仅有一种音标。</p>
+ <p>单词标为「本课原声」或注明课号时，播放从教材朗读中截取的词音。点单词可以查看出处、试听原句。补充录音来自维基词典、Lingua Libre 和开放语料库，标为原句切片的录音保留了语境中的发音，点词可查署名和许可。缺少合适真人录音时，使用 OpenAI Sound 预先生成的词音，标为「AI 合成」或「教材＋合成」。空格键可暂停或继续。音标为词典读音，部分词仅有一种音标。</p>
  <div class="inline">${btn('backup','导出进度','outline')}${btn('restore','导入进度','outline')}${btn('stats','学习统计','outline')}</div>
  <p>${publicReadings?'四册课文支持英音和美音。播放中切换口音会从当前句重听，暂停时切换会保持暂停。':'可在「我的教材」中打开课文和录音。'}<a href="https://github.com/itrojan/hiyori-english#readme" target="_blank" rel="noopener">来源与使用说明 ↗</a></p><a href="https://ja.tabsix.com" target="_blank" rel="noopener">日和日语 ↗</a>`,'settings')
 }

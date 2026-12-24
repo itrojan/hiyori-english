@@ -42,12 +42,40 @@ const collections={
  lj:['LJ Speech','https://keithito.com/LJ-Speech-Dataset/','Public domain'],
  tatoeba:['Tatoeba','https://tatoeba.org/en/sentences/show/','CC BY 4.0','CC BY-SA 4.0']
 }
+const attribution='https://github.com/itrojan/hiyori-english/blob/main/audio/README.md'
+const validCut=cut=>Array.isArray(cut)&&cut.length===2&&cut.every(Number.isInteger)&&cut[0]>=0&&cut[1]-cut[0]>=150&&cut[1]-cut[0]<=2200
+function textbookPart(d,accent){
+ const m=/^audio\/(uk\/)?([1-4])-(\d{3})\.mp3$/.exec(d.original)
+ if(!m||Boolean(m[1])!==(accent==='uk')||!validCut(d.cut))return false
+ const lesson=books[m[2]-1]?.[m[3]-1]?.reading
+ const track=accent==='uk'?lesson?.uk:lesson
+ if(!track||track.audio!==d.original||d.url!=='https://en.tabsix.com/'+track.audio||d.cut[1]>track.duration*1000)return false
+ if(createHash('sha1').update(readFileSync(track.audio)).digest('hex')!==d.sha1)return false
+ if(d.sentenceIndex===undefined)return true
+ const i=d.sentenceIndex
+ const time=j=>accent==='uk'?track.times[j]:lesson.lines[j]?.[2]
+ return Number.isInteger(i)&&!!lesson.lines[i]&&d.cut[0]>=time(i)*1000-100&&d.cut[1]<=(time(i+1)??track.end)*1000+100
+}
 function validSource(d){
+ if(d.source==='sound'){
+  if(d.url!==attribution||d.terms!==attribution||d.speaker!=='OpenAI Sound'||!d.credit?.includes(d.speaker)||
+     !validCut(d.cut)||d.cut[1]>30000||!d.note||!d.file.startsWith(d.accent+'-'))return false
+  if(d.trim&&(!d.trim.every(Number.isInteger)||d.trim.length!==2||d.trim[0]<=d.cut[0]||d.trim[1]<=d.trim[0]||d.trim[1]>=d.cut[1]))return false
+  return d.prefix?d.collection==='教材＋合成'&&d.license==='教材授权＋AI 生成'&&textbookPart(d.prefix,d.accent)
+   :d.collection==='AI 合成'&&d.license==='AI 生成'
+ }
+ if(d.source==='nce')return d.collection==='教材原声'&&d.license==='教材授权'&&d.terms===attribution&&
+  d.sentenceIndex!==undefined&&d.context&&d.note&&d.speaker&&textbookPart(d,d.accent)
+ if(d.source==='lingua')return d.collection==='Lingua Libre'&&d.speaker&&d.context&&d.note&&validCut(d.cut)&&
+  d.url==='https://commons.wikimedia.org/wiki/File:'+d.file.replaceAll(' ','_')&&d.file.startsWith('LL-Q1860 (eng)-')&&
+  d.license==='CC BY-SA 4.0'&&d.terms==='https://creativecommons.org/licenses/by-sa/4.0/'
+ if(d.source==='commons'&&d.provider==='VOA')return !d.collection&&!d.cut&&d.license==='Public domain'&&d.terms===d.url&&
+  d.accent==='us'&&d.url==='https://commons.wikimedia.org/wiki/File:En-us-Peugeot_from_France_pronunciation_(Voice_of_America).ogg'&&
+  d.sha1==='78296e8efc6136190fe3649eaa525813612844d9'&&d.credit.includes('Jim Tedder')
  if(['en','fr','commons'].includes(d.source))return !d.collection&&!d.cut&&d.url.startsWith('https://commons.wikimedia.org/wiki/File:')
  const corpus=collections[d.source]
  if(!Array.isArray(corpus)||!d.url.startsWith(corpus[1])||!corpus.slice(2).includes(d.license))return false
- if(d.collection!==corpus[0]||!Array.isArray(d.cut)||d.cut.length!==2||!d.cut.every(Number.isInteger))return false
- if(d.cut[0]<0||d.cut[1]-d.cut[0]<150||d.cut[1]-d.cut[0]>2200||!d.note||!d.speaker)return false
+ if(d.collection!==corpus[0]||!validCut(d.cut)||!d.note||!d.speaker)return false
  if(d.source==='cv'){
   if(typeof d.dialect!=='string')return false
   const labels=d.dialect.split(',')
@@ -70,11 +98,16 @@ function validSource(d){
  if(d.license==='Public domain')return d.terms===d.url
  return d.terms==='https://creativecommons.org/licenses/'+(d.license.includes('SA')?'by-sa':'by')+'/4.0/'
 }
+function validTerms(d){
+ // These sources have their own terms and are checked in validSource.
+ if(['sound','nce'].includes(d.source)||d.source==='commons'&&d.provider==='VOA')return true
+ return /^(?:CC (?:BY(?:-SA)? [234]\.\d(?: us)?|0)|CC0|Public domain)$/.test(d.license)&&
+  (d.source==='lj'||/^https:\/\/(?:creativecommons\.org\/(?:licenses|publicdomain)\/|commons\.wikimedia\.org\/wiki\/Commons:Public_domain)/.test(d.terms))
+}
 for(const [key,d] of Object.entries(files)){
  if(!/^\d+$/.test(key)||!validSource(d)||!d.credit||!d.file||!d.entry||
     !d.region||
-    !/^(?:CC (?:BY(?:-SA)? [234]\.\d(?: us)?|0)|CC0|Public domain)$/.test(d.license)||
-    (d.source!=='lj'&&!/^https:\/\/(?:creativecommons\.org\/(?:licenses|publicdomain)\/|commons\.wikimedia\.org\/wiki\/Commons:Public_domain)/.test(d.terms))||
+    !validTerms(d)||
     !/^[a-f0-9]{40}$/.test(d.sha1)||statSync('audio/dict/'+key+'.mp3').size<1000)throw Error('Bad dictionary recording '+key)
 }
 if(Object.keys(lessons).length!==books.flat().length)throw Error('Word lesson count')
@@ -121,9 +154,12 @@ if(used.size!==Object.keys(files).length||readdirSync('audio/dict').some(f=>f.en
 const js=['app','study','library','media','controls'].map(f=>read(f+'.js')).join('\n;\n')
 const version=createHash('sha256').update(raw+readings+british+clippings+supplement+js+read('account.js')+read('bootstrap.js')).digest('hex').slice(0,10)
 const json=obj=>JSON.stringify(obj).replaceAll('<','\\u003c')
-writeFileSync('voices.html',read('voices.template').replace('/*VOICE_INDEX*/',()=>json({files,coverage})))
+writeFileSync('voices.html',read('voices.template').replace('/*VOICE_INDEX*/',()=>json({files,coverage,total:books.flat().reduce((n,lesson)=>n+lesson.w.length,0)})))
 const gaps=coverage.filter(row=>!row[4]).map(([book,lesson,word,a])=>[book,lesson,word,['英音','美音'][a]].join('\t'))
-writeFileSync('voice-gaps.tsv','\uFEFF册号\t课号\t单词\t待补口音\n'+gaps.join('\n')+'\n')
+writeFileSync('voice-gaps.tsv',['\uFEFF册号\t课号\t单词\t待补口音',...gaps].join('\n')+'\n')
+const generated=coverage.filter(row=>files[row[4]]?.source==='sound').map(([book,lesson,word,a,id])=>
+ [book,lesson,word,['英音','美音'][a],files[id].collection,files[id].credit,files[id].note].join('\t'))
+writeFileSync('voice-synthetic.tsv',['\uFEFF册号\t课号\t单词\t待补真人口音\t类型\t来源\t说明',...generated].join('\n')+'\n')
 function dict(tbl,rows){
  const words=new Set(rows.flatMap(c=>[...c.w.map(w=>w[0].toLowerCase()),...[...c.text,...(c.reading?.lines||[])].flatMap(([s])=>s.toLowerCase().replaceAll('’',"'").match(/[a-z]+(?:'[a-z]+)?/g)||[])]))
  return Object.fromEntries([...words].filter(w=>typeof tbl[w]==='string').map(w=>[w,tbl[w]]))

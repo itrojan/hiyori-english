@@ -140,7 +140,7 @@ function sourceCaption(ref){
 }
 const dictionaryVoice=(i,a=state.accent)=>C().voices?.[i]?.[a]
 const hasSound=(i,a=state.accent)=>!!(wordClip(i,a)||dictionaryVoice(i,a))
-const voiceName=d=>d.collection||(d.source!=='commons'?'维基词典':d.file.startsWith('LL-')?'Lingua Libre':'维基共享资源')
+const voiceName=d=>d.provider==='VOA'?'美国之音':d.collection||(d.source!=='commons'?'维基词典':d.file.startsWith('LL-')?'Lingua Libre':'维基共享资源')
 function wordCaption(i){
  const d=dictionaryVoice(i)
  if(d)return voiceName(d)
@@ -159,23 +159,28 @@ function wordButton(i,action='word:'+i){
 const sourceLink=(url,title)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a>`
 function wordNote(i){
  if(wordClip(i))return '截自教材课文，保留原句中的连读和重音。'
- if(!C().wordAudio)return '请打开随听读包解压的网页或访问 '+sourceLink('https://en.tabsix.com/?words=1','在线单词页')+' 听真人录音。'
+ if(!C().wordAudio)return '请打开随听读包解压的网页或访问 '+sourceLink('https://en.tabsix.com/?words=1','在线单词页')+' 听单词发音。'
  const d=dictionaryVoice(i)
  if(!d)return '暂未找到可公开复用的'+['英音','美音'][state.accent]+'真人录音。'+(hasSound(i,1-state.accent)?'可切换到'+['美音','英音'][state.accent]+'试听。':'')+'全部播放时会跳过这个词。'
+ if(d.source==='sound'){
+  const excerpt=d.prefix?' · '+sourceLink(d.prefix.url,'教材原声'):''
+  return `${esc(d.collection)} · ${esc(d.region)}<br>${esc(d.credit)}<br>${esc(d.note)}<br>${esc(d.file)} · ${sourceLink(d.terms,'来源说明')}${excerpt}`
+ }
  if(d.collection){
   const region=d.evidence?sourceLink(d.evidence,d.region):esc(d.region)
   const sentence=d.sentence?`<details><summary>查看录音原句与自报口音</summary><span lang="en">${esc(d.sentence)}<br>${esc(d.dialect)}</span></details>`:d.context?`<details><summary>查看原句片段</summary><span lang="en">${esc(d.context)}</span></details>`:''
-  return `真人原句切片 · ${region}<br>录音署名　${esc(d.credit)}<br>${sourceLink(d.url,d.collection)} · ${sourceLink(d.terms,d.license)}<br>${d.work?esc(d.work)+' · ':''}${esc(d.file)} · ${esc(d.note)}<br>截取并调整音量，转为 MP3，保留原许可。${sentence}`
+  return `${d.source==='lingua'?'真人词组切片':'真人原句切片'} · ${region}<br>录音署名　${esc(d.credit)}<br>${sourceLink(d.url,d.collection)} · ${sourceLink(d.terms,d.license)}<br>${d.work?esc(d.work)+' · ':''}${esc(d.file)} · ${esc(d.note)}<br>截取并调整音量，转为 MP3，保留原许可。${sentence}`
  }
  const entry=d.source==='commons'?'':sourceLink('https://'+d.source+'.wiktionary.org/wiki/'+encodeURIComponent(d.entry)+(d.source==='fr'?'#Anglais':'#English'),d.source==='fr'?'维基词典法语版':'维基词典英语版')+' · '
- return `${d.note?esc(d.note)+'。<br>':''}录音署名　${esc(d.credit)}<br>${entry}${sourceLink(d.url,'原文件')} · ${sourceLink(d.terms,d.license)}<br>维基共享资源 · 转码为 MP3，保留原许可`
+ return `${d.note?esc(d.note)+'。<br>':''}录音署名　${esc(d.credit)}<br>${entry}${sourceLink(d.url,d.provider==='VOA'?d.file:'原文件')} · ${sourceLink(d.terms,d.license)}<br>维基共享资源 · 转码为 MP3，保留原许可`
 }
 // Some homographs have different stress or vowels for each part of speech.
 const phonetic=(w,i)=>dictionaryVoice(i)?.ipa||(state.accent&&american[w[0].toLowerCase()])||w[1]
 function wordPage(){
  const list=wordList()
  const count=list.filter(o=>hasSound(o.i)).length
- const sources=C().wordAudio?`<div class="wordSounds"><div class="voiceOverview"><b>真人录音 ${count} / ${list.length}</b><a href="voices.html" target="_blank" rel="noopener">来源与缺词 ↗</a></div>${recordingSelector('单词发音口音')}</div>`:''
+ const synthetic=list.filter(o=>dictionaryVoice(o.i)?.source==='sound').length
+ const sources=C().wordAudio?`<div class="wordSounds"><div class="voiceOverview"><b>可听 ${count} / ${list.length} · 真人 ${count-synthetic}${synthetic?' · 含合成 '+synthetic:''}</b><a href="voices.html" target="_blank" rel="noopener">发音来源 ↗</a></div>${recordingSelector('单词发音口音')}</div>`:''
  return `<div class="tools"><div>${startButton()}${mode()}${speed()}${C().wordAudio?'':accent()}</div><div>${hiddenBtn('释义')}${wordFilter()}</div></div>
  <div class="sheet words">${sources}<div class="row labels"><span>单词 <small>${list.length}</small></span><span>国际音标</span><span>词性</span><span>中文释义</span><span>收藏　掌握</span></div>
  ${list.map(({w,key,i})=>`<div class="row" id="word-${i}" data-track="w${i}">
