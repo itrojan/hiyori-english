@@ -33,11 +33,29 @@ const supplement=read('dictionary.json')
 const {files,lessons:additions,format}=JSON.parse(supplement)
 const used=new Set(),coverage=[]
 if(format!==1||Object.keys(additions).some(id=>!Object.hasOwn(lessons,id)))throw Error('Bad dictionary index')
+// Excerpts use local IDs. Preserve the original recording ID and cut times separately.
+const collections={
+ slr83:['OpenSLR 83','https://www.openslr.org/83/','CC BY-SA 4.0'],
+ vctk:['VCTK','https://doi.org/10.7488/ds/2645','CC BY 4.0'],
+ librispeech:['LibriSpeech','https://www.openslr.org/12/','CC BY 4.0'],
+ lj:['LJ Speech','https://keithito.com/LJ-Speech-Dataset/','Public domain'],
+ tatoeba:['Tatoeba','https://tatoeba.org/en/sentences/show/','CC BY 4.0','CC BY-SA 4.0']
+}
+function validSource(d){
+ if(['en','fr','commons'].includes(d.source))return !d.collection&&!d.cut&&d.url.startsWith('https://commons.wikimedia.org/wiki/File:')
+ const corpus=collections[d.source]
+ if(!Array.isArray(corpus)||!d.url.startsWith(corpus[1])||!corpus.slice(2).includes(d.license))return false
+ if(d.collection!==corpus[0]||!Array.isArray(d.cut)||d.cut.length!==2||!d.cut.every(Number.isInteger))return false
+ if(d.cut[0]<0||d.cut[1]-d.cut[0]<150||d.cut[1]-d.cut[0]>2200||!d.note||!d.speaker)return false
+ if(d.evidence&&!/^https:\/\/(?:wiki\.librivox\.org|tatoeba\.org|www\.isca-archive\.org)\//.test(d.evidence))return false
+ if(d.license==='Public domain')return d.terms===d.url
+ return d.terms==='https://creativecommons.org/licenses/'+(d.license.includes('SA')?'by-sa':'by')+'/4.0/'
+}
 for(const [key,d] of Object.entries(files)){
- if(!/^\d+$/.test(key)||!['en','fr','commons'].includes(d.source)||!d.credit||!d.file||!d.entry||
-    !d.region||!d.url.startsWith('https://commons.wikimedia.org/wiki/File:')||
+ if(!/^\d+$/.test(key)||!validSource(d)||!d.credit||!d.file||!d.entry||
+    !d.region||
     !/^(?:CC (?:BY(?:-SA)? [234]\.\d(?: us)?|0)|CC0|Public domain)$/.test(d.license)||
-    !/^https:\/\/(?:creativecommons\.org\/(?:licenses|publicdomain)\/|commons\.wikimedia\.org\/wiki\/Commons:Public_domain)/.test(d.terms)||
+    (d.source!=='lj'&&!/^https:\/\/(?:creativecommons\.org\/(?:licenses|publicdomain)\/|commons\.wikimedia\.org\/wiki\/Commons:Public_domain)/.test(d.terms))||
     !/^[a-f0-9]{40}$/.test(d.sha1)||statSync('audio/dict/'+key+'.mp3').size<1000)throw Error('Bad dictionary recording '+key)
 }
 if(Object.keys(lessons).length!==books.flat().length)throw Error('Word lesson count')

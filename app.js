@@ -140,7 +140,7 @@ function sourceCaption(ref){
 }
 const dictionaryVoice=(i,a=state.accent)=>C().voices?.[i]?.[a]
 const hasSound=(i,a=state.accent)=>!!(wordClip(i,a)||dictionaryVoice(i,a))
-const voiceName=d=>d.source!=='commons'?'维基词典':d.file.startsWith('LL-')?'Lingua Libre':'维基共享资源'
+const voiceName=d=>d.collection||(d.source!=='commons'?'维基词典':d.file.startsWith('LL-')?'Lingua Libre':'维基共享资源')
 function wordCaption(i){
  const d=dictionaryVoice(i)
  if(d)return voiceName(d)
@@ -162,6 +162,10 @@ function wordNote(i){
  if(!C().wordAudio)return '请打开随听读包解压的网页或访问 '+sourceLink('https://en.tabsix.com/?words=1','在线单词页')+' 听真人录音。'
  const d=dictionaryVoice(i)
  if(!d)return '暂未找到可公开复用的'+['英音','美音'][state.accent]+'真人录音。'+(hasSound(i,1-state.accent)?'可切换到'+['美音','英音'][state.accent]+'试听。':'')+'全部播放时会跳过这个词。'
+ if(d.collection){
+  const region=d.evidence?sourceLink(d.evidence,d.region):esc(d.region)
+  return `真人原句切片 · ${region}<br>录音署名　${esc(d.credit)}<br>${sourceLink(d.url,d.collection)} · ${sourceLink(d.terms,d.license)}<br>${d.work?esc(d.work)+' · ':''}${esc(d.file)} · ${esc(d.note)}<br>截取并调整音量，转为 MP3，保留原许可。`
+ }
  const entry=d.source==='commons'?'':sourceLink('https://'+d.source+'.wiktionary.org/wiki/'+encodeURIComponent(d.entry)+(d.source==='fr'?'#Anglais':'#English'),d.source==='fr'?'维基词典法语版':'维基词典英语版')+' · '
  return `${d.note?esc(d.note)+'。<br>':''}录音署名　${esc(d.credit)}<br>${entry}${sourceLink(d.url,'原文件')} · ${sourceLink(d.terms,d.license)}<br>维基共享资源 · 转码为 MP3，保留原许可`
 }

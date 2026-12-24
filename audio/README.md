@@ -18,9 +18,23 @@
 
 ## 开放词音
 
-补充录音由[维基共享资源](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)托管，主要从维基词典英语版和法语版的英语词条选取，另含有口音依据的 Lingua Libre 等项目的录音。这些录音由社区贡献。剑桥词典仅提供外部查询链接。
+[分课录音来源页](https://en.tabsix.com/voices.html)列出每一种补充读音的署名、许可和原始文件信息。独立词音主要从维基词典英语版和法语版的英语词条选取，另含 Lingua Libre 等项目的读音，原文件由[维基共享资源](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)托管。个别词条引用同音词、不同拼写或带冠词、to 的读音，详见各词的备注。剑桥词典仅提供外部查询链接。
 
-- [分课来源与待补项](https://en.tabsix.com/voices.html)提供词条、原文件、署名和许可链接。英美口音依照词典标注、原文件和录音者的地区信息筛选。选音时区分多音词的词性和释义。个别词条引用同音词、不同拼写或带冠词、to 的读音，详见各词的备注。
-- [补充索引](../dictionary.json)中的 `files` 以共享资源文件页 ID 为键，记录作者署名、文件名、原始文件页、许可、原文件 SHA-1 及口音信息。`lessons` 中每课以从零开始的词序对应词目、英音文件 ID 和美音文件 ID。一个 ID 可供多课使用。`ipa` 用于说明特定录音对应的多音词读法。
-- `audio/dict/<ID>.mp3` 从原录音转码为单声道 MP3，并在文件标签中写入出处和许可。各文件按原标明的公有领域、CC0、CC BY 或 CC BY-SA 条件提供。转载时请按相应原文件的许可保留署名、来源、修改说明和许可链接。要求相同方式共享的文件沿用相同许可。教材的使用限制不适用于这些单独列明的开放录音。
-- [待补录清单](../voice-gaps.tsv)按册号、课号、单词和口音列出仍未覆盖的项目，含跨课重复。运行 `node build.mjs` 时会验证词序、口音、文件与许可字段，防止覆盖教材切片，并重新生成来源页和清单。
+### 开放语料库原句切片
+
+| 来源与口音依据 | 录音与整理署名 | 使用条件 |
+| --- | --- | --- |
+| [OpenSLR 83](https://www.openslr.org/83/) 的英国各地区志愿者朗读，按分区压缩包及 line_index.csv 核对 | © 2018, 2019 Google, Inc. · Işın Demirşahin、Oddur Kjartansson、Alexander Gutkin、Clara Rivera，Open-source Multi-speaker Corpora of the English Accents in the British Isles | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [爱丁堡大学 CSTR VCTK 0.92](https://doi.org/10.7488/ds/2645)，按 speaker-info.txt 核对口音 | Junichi Yamagishi、Christophe Veaux、Kirsten MacDonald 及各文件所列说话人 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [LibriSpeech](https://www.openslr.org/12/)，按 SPEAKERS.TXT 编号核对 [LibriVox 朗读者自报的口音](https://wiki.librivox.org/index.php/Accents_Table) | LibriSpeech © 2014 Vassil Panayotov 及各文件所列 LibriVox 朗读者 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [LJ Speech 1.1](https://keithito.com/LJ-Speech-Dataset/)，[美音语料说明](https://www.isca-archive.org/speechprosody_2020/suni20_speechprosody.pdf#page=2) | Linda Johnson 朗读，Keith Ito 整理 | 原项目标注公有领域 |
+| [Tatoeba](https://tatoeba.org/en/downloads)，按音频编号和朗读者公开口音说明核对 | 对应的原始贡献者，逐条署名 | 按各音频标注的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 或 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+切片从已有语句中截取，用语音识别和文本对齐核对，再按音频停顿、词性和读音筛选。处理包括修整边界、短淡入淡出、调整电平和转为单声道 MP3。保留自然发音，个别切点、重读或地区口音可能与词典示范有差异。语料原句和教材原句来自不同录音。
+
+### 索引及许可
+
+- [补充索引](../dictionary.json)中的 `files` 以共享资源页面编号或本站切片编号为键。`lessons` 按课号及从零开始的词序记录词目、英音 ID、美音 ID。一个 ID 可供多课使用。`ipa` 标注特定读音。
+- 逐项保留原始文件信息、署名、来源、原录音 SHA-1 和许可链接。新切片另含 `collection`、`speaker`、`original`、`cut` 等字段。`cut` 是原文件内的起止毫秒数，`original` 是原始文件路径或网址。根据语料库名称及文件编号可追溯原句。
+- `audio/dict/<ID>.mp3` 的标签也包含署名、来源和许可。各文件按公有领域、CC0、CC BY 或 CC BY-SA 的对应条件提供。请按原许可保留署名、来源、修改说明和许可链接。要求相同方式共享的文件沿用相同许可。教材的使用限制不适用于这些单独列明的开放录音。
+- [待补录清单](../voice-gaps.tsv)按册号、课号、单词和口音列出仍未覆盖的项目，含跨课重复。执行 `node build.mjs` 会核对词序、口音、来源、许可和切点格式，防止覆盖教材切片，并生成来源页和缺词表。
