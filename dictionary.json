@@ -25387,6 +25387,2735 @@
    "sha1": "5e1619f792aca0c730b7e8e20a4e39734985f194",
    "sentence": "Close after the Marshals in the hierarchy were the Chancellors.",
    "batch": 3
+  },
+  "7479105242690": {
+   "entry": "blackboard",
+   "accent": "uk",
+   "cut": [
+    1000,
+    1657
+   ],
+   "sha1": "e4778702d4ca716396faaefbab4906fbb0df8c60",
+   "note": "原句 1.000–1.657 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "KevS",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "4931-28257-0032.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "KevS · LibriVox #4931 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/4931/28257/4931-28257-0032.flac",
+   "work": "Off on a Comet",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "where's my blackboard joseph quite safe sir …",
+   "batch": 4
+  },
+  "7578507076009": {
+   "entry": "lettuce",
+   "accent": "uk",
+   "cut": [
+    2412,
+    2907
+   ],
+   "sha1": "0cc9b3a9d8700949e8ab098d7fc1bb4926cfb86a",
+   "note": "原句 2.412–2.907 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Daniel Watkins",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "413-12292-0004.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Daniel Watkins · LibriVox #413 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/413/12292/413-12292-0004.flac",
+   "work": "Gargantua and Pantagruel, Book I",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… totally hid under a lettuce except his bourdon or …",
+   "batch": 4
+  },
+  "7307313853177": {
+   "entry": "greengrocer",
+   "accent": "us",
+   "cut": [
+    10874,
+    11743
+   ],
+   "sha1": "e050ee4f10c46e85b013cb4345f57d42b9809556",
+   "note": "原句 10.874–11.743 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Anne",
+   "region": "美音 · 口音推定",
+   "file": "669-129061-0046.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Anne · LibriVox #669 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-100/669/129061/669-129061-0046.flac",
+   "work": "Vanity Fair",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… with shining faces the greengrocer lolling at his door",
+   "batch": 4
+  },
+  "7083682537262": {
+   "entry": "stationer",
+   "accent": "uk",
+   "cut": [
+    14575,
+    15135
+   ],
+   "sha1": "f20e1714183e11b718dd56ab89a62881a8953071",
+   "note": "截自 stationer's，只保留词条读音 · 原句 14.575–15.135 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Keneva",
+   "region": "英音（苏格兰） · 口音推定",
+   "file": "3879-174923-0019.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Keneva · LibriVox #3879 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-100/3879/174923/3879-174923-0019.flac",
+   "work": "Phineas Redux",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "Scottish",
+   "accentMethod": "inferred",
+   "context": "… scrivener at a law stationer's",
+   "originalForm": "stationer's",
+   "batch": 4
+  },
+  "7938724509924": {
+   "entry": "thirstily",
+   "accent": "us",
+   "cut": [
+    5710,
+    6295
+   ],
+   "sha1": "563d15bea0382164a47a505b4cef3e7e0c4aaa25",
+   "note": "原句 5.710–6.295 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Adina Owen",
+   "region": "美音 · 口音推定",
+   "file": "7337-89742-0018.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Adina Owen · LibriVox #7337 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/7337/89742/7337-89742-0018.flac",
+   "work": "Lone Wolf",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… washstand drank deep and thirstily from a water bottle",
+   "batch": 4
+  },
+  "7308671981248": {
+   "entry": "speak up",
+   "accent": "uk",
+   "cut": [
+    8094,
+    8714
+   ],
+   "sha1": "4e0b759e8f288e1c3816564404ad53ef76240ef3",
+   "note": "原句 8.094–8.714 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Tim Bulkeley",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "753-166209-0035.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Tim Bulkeley · LibriVox #753 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/753/166209/753-166209-0035.flac",
+   "work": "Uneasy Money",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… time has come to speak up a nervous highly strung …",
+   "batch": 4
+  },
+  "7803280128568": {
+   "entry": "exercise book",
+   "accent": "us",
+   "cut": [
+    6047,
+    7073
+   ],
+   "sha1": "65f02aa3764f1bbbbf25815efaa4d4fb1bc38be9",
+   "note": "原句 6.047–7.073 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Aaron Elliott",
+   "region": "美音 · 口音推定",
+   "file": "2110-161100-0024.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Aaron Elliott · LibriVox #2110 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-360/2110/161100/2110-161100-0024.flac",
+   "work": "Mozart: The Man and the Artist as Revealed in His Own Words",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… a rhyme from the exercise book of the cousin of …",
+   "batch": 4
+  },
+  "7083560633204": {
+   "entry": "postcard",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "北爱尔兰 · 自报口音",
+   "dialect": "Northern Irish",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_28321323.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_26.tar / en_train_26/common_voice_en_28321323.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_26.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1307,
+    1863
+   ],
+   "note": "原句 1.307–1.863 秒",
+   "sha1": "02711d1a5d3c603aa761b23f999510f0179bad64",
+   "sentence": "A copy of the postcard will be mounted next to the exhibit.",
+   "batch": 4
+  },
+  "7436328431641": {
+   "entry": "spare part",
+   "accent": "uk",
+   "cut": [
+    1049,
+    1812
+   ],
+   "sha1": "61b06e79caaaa662d422e286f7dc9e3f7d736f74",
+   "note": "截自 spare parts，只保留词条读音 · 原句 1.049–1.812 秒",
+   "source": "slr83",
+   "collection": "OpenSLR 83",
+   "speaker": "匿名志愿者",
+   "region": "英格兰南部",
+   "file": "southern_english_female.zip / sof_07508_01177693556.wav",
+   "url": "https://www.openslr.org/83/",
+   "credit": "© 2018, 2019 Google, Inc. · Demirsahin, Kjartansson, Gutkin & Rivera",
+   "original": "https://www.openslr.org/resources/83/southern_english_female.zip",
+   "license": "CC BY-SA 4.0",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "context": "spare parts were scarce",
+   "originalForm": "spare parts",
+   "batch": 4
+  },
+  "7136929609672": {
+   "entry": "sleeping bag",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_23622642.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_6.tar / en_train_6/common_voice_en_23622642.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_6.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1654,
+    2204
+   ],
+   "note": "截自 sleeping bags，只保留词条读音 · 原句 1.654–2.204 秒",
+   "sha1": "1cafc5cca6fa5c4215e837ad891ccfea37a9f6a0",
+   "sentence": "Due to this, some sleeping bags do not include insulation on the bottom.",
+   "originalForm": "sleeping bags",
+   "batch": 4
+  },
+  "7321429449695": {
+   "entry": "helper",
+   "accent": "uk",
+   "cut": [
+    13826,
+    14480
+   ],
+   "sha1": "0ecb9dc700ba33f6d2873cce59ef5d9137727581",
+   "note": "原句 13.826–14.480 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "DylanTG",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "7699-105389-0064.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "DylanTG · LibriVox #7699 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/7699/105389/7699-105389-0064.flac",
+   "work": "Scarlet Pimpernel (Version 2)",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… france but actually a helper",
+   "batch": 4
+  },
+  "7276068529056": {
+   "entry": "astonish",
+   "accent": "uk",
+   "cut": [
+    823,
+    1288
+   ],
+   "sha1": "a4e727f63605f0bba9722af268f8a3b12687cd75",
+   "note": "截自 astonished，只保留词条读音 · 原句 0.823–1.288 秒",
+   "source": "vctk",
+   "collection": "VCTK",
+   "speaker": "p250",
+   "region": "英格兰 · SE England",
+   "file": "p250_427_mic1.flac",
+   "url": "https://doi.org/10.7488/ds/2645",
+   "credit": "VCTK 0.92 · p250 · J. Yamagishi, C. Veaux & K. MacDonald",
+   "original": "VCTK-Corpus-0.92.zip / wav48_silence_trimmed/p250/p250_427_mic1.flac",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "context": "i am astonished at attack",
+   "originalForm": "astonished",
+   "batch": 4
+  },
+  "7220862814158": {
+   "entry": "nod",
+   "accent": "uk",
+   "cut": [
+    4746,
+    5265
+   ],
+   "sha1": "e30b8db1be559091013b25fd029b45fd71c799b9",
+   "note": "原句 4.746–5.265 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Anne-Marie",
+   "region": "英音（威尔士） · 口音推定",
+   "file": "1690-142293-0084.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Anne-Marie · LibriVox #1690 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/1690/142293/1690-142293-0084.flac",
+   "work": "North and South",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "Welsh",
+   "accentMethod": "inferred",
+   "context": "… gruff but not unfriendly nod mary hurried out of …",
+   "batch": 4
+  },
+  "7322380263980": {
+   "entry": "save up",
+   "accent": "us",
+   "cut": [
+    904,
+    1300
+   ],
+   "sha1": "27c0768a16543f0661b61a0b3a9198cb5db5be60",
+   "note": "原句 0.904–1.300 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "E. Moulton",
+   "region": "美音 · 口音推定",
+   "file": "1051-133883-0029.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "E. Moulton · LibriVox #1051 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/1051/133883/1051-133883-0029.flac",
+   "work": "Little Men",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "i'm going to save up till i get enough …",
+   "batch": 4
+  },
+  "7679660589048": {
+   "entry": "astronaut",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_28683714.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_8.tar / en_train_8/common_voice_en_28683714.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_8.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    4738,
+    5322
+   ],
+   "note": "截自 astronaut's，只保留词条读音 · 原句 4.738–5.322 秒",
+   "sha1": "0fc5e8895ffa877a183c4d1d6394c931dbd7849b",
+   "sentence": "Custom-made, compact, foldable toilets allow the astronaut's collected urine to be scientifically inspected.",
+   "originalForm": "astronaut's",
+   "batch": 4
+  },
+  "7869175638505": {
+   "entry": "blacken",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "威尔士 · 自报口音",
+   "dialect": "Welsh English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_19059120.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_7.tar / en_train_7/common_voice_en_19059120.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_7.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    5681,
+    6144
+   ],
+   "note": "截自 blackened，只保留词条读音 · 原句 5.681–6.144 秒",
+   "sha1": "0a6e76e56f17eed6f5391e79cead52d4fd1b49db",
+   "sentence": "The surviving parts were extensively blackened by smoke.",
+   "originalForm": "blackened",
+   "batch": 4
+  },
+  "7947552843718": {
+   "entry": "ventilate",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_23417575.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_23.tar / en_train_23/common_voice_en_23417575.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_23.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1366,
+    2092
+   ],
+   "note": "截自 ventilated，只保留词条读音 · 原句 1.366–2.092 秒",
+   "sha1": "70897370a65a6d296ec2124566476aacf3518d11",
+   "sentence": "Standard were ventilated front discs with at the rear.",
+   "originalForm": "ventilated",
+   "batch": 4
+  },
+  "7698937179922": {
+   "entry": "ventilate",
+   "accent": "us",
+   "cut": [
+    1362,
+    1943
+   ],
+   "sha1": "b3cef1f85f1814ad27f36822caacc3404d37031b",
+   "note": "截自 ventilating，只保留词条读音 · 原句 1.362–1.943 秒",
+   "source": "lj",
+   "collection": "LJ Speech",
+   "speaker": "Linda Johnson",
+   "region": "美国英语",
+   "file": "wavs/LJ007-0232.wav",
+   "url": "https://keithito.com/LJ-Speech-Dataset/",
+   "credit": "Linda Johnson · Keith Ito / LJ Speech 1.1",
+   "original": "https://huggingface.co/datasets/flexthink/ljspeech/blob/main/wavs/LJ007-0232.wav",
+   "evidence": "https://www.isca-archive.org/speechprosody_2020/suni20_speechprosody.pdf#page=2",
+   "license": "Public domain",
+   "terms": "https://keithito.com/LJ-Speech-Dataset/",
+   "context": "the plan adopted for ventilating the dining room on …",
+   "originalForm": "ventilating",
+   "batch": 4
+  },
+  "7840268561289": {
+   "entry": "rediscover",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_27063683.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_6.tar / en_train_6/common_voice_en_27063683.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_6.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    6240,
+    6980
+   ],
+   "note": "截自 rediscovered，只保留词条读音 · 原句 6.240–6.980 秒",
+   "sha1": "7ce3326fd9f0badd02c93372ed0d81d5c78c47dc",
+   "sentence": "The vocabulary was published as an appendix of Michael King's \"Moriori: A People Rediscovered\".",
+   "originalForm": "rediscovered",
+   "batch": 4
+  },
+  "7112664241899": {
+   "entry": "instruct",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_51304.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_21.tar / en_train_21/common_voice_en_51304.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_21.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1765,
+    2239
+   ],
+   "note": "截自 instructing，只保留词条读音 · 原句 1.765–2.239 秒",
+   "sha1": "631929e7f82fecfdc23975b234d2ff3eb90420b3",
+   "sentence": "A male teacher is instructing his class of young children.",
+   "originalForm": "instructing",
+   "batch": 4
+  },
+  "7112869354111": {
+   "entry": "thresh",
+   "accent": "us",
+   "cut": [
+    6186,
+    6558
+   ],
+   "sha1": "c2d706ae4af8d8835f2aec5855f587d000c1c647",
+   "note": "截自 threshing，只保留词条读音 · 原句 6.186–6.558 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Easton",
+   "region": "美音 · 口音推定",
+   "file": "6308-68358-0005.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Easton · LibriVox #6308 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-360/6308/68358/6308-68358-0005.flac",
+   "work": "Birdseye Views of Far Lands",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… oman he had a threshing floor on the top …",
+   "originalForm": "threshing",
+   "batch": 4
+  },
+  "7713380703543": {
+   "entry": "Signor",
+   "accent": "uk",
+   "cut": [
+    1810,
+    2509
+   ],
+   "sha1": "f4d4e9788ab13b44cb7ffa1122603e2fed02b41e",
+   "note": "意大利语称谓 Signor · 原句 1.810–2.509 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Kristin Gjerlw",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "6548-96095-0019.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Kristin Gjerlw · LibriVox #6548 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/6548/96095/6548-96095-0019.flac",
+   "work": "Rome Express",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… meet among them a signor quadling quadling quadling i …",
+   "batch": 4
+  },
+  "7864663060364": {
+   "entry": "water ski",
+   "accent": "us",
+   "cut": [
+    11273,
+    11903
+   ],
+   "sha1": "d82e78ec0d4ea72d35b0ff67ef92130bbb2ae8e6",
+   "note": "原句中的名词用法，与动词读音相同 · 原句 11.273–11.903 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Alfian",
+   "region": "美音 · 口音推定",
+   "file": "7837-109174-0034.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Alfian · LibriVox #7837 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-360/7837/109174/7837-109174-0034.flac",
+   "work": "Grim: The Story of a Pike",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… dart out on their water ski to tear the thing …",
+   "batch": 4
+  },
+  "7985147802734": {
+   "entry": "alibi",
+   "accent": "uk",
+   "cut": [
+    8430,
+    8876
+   ],
+   "sha1": "e8e66340a1de94e5f3dcfea383b6d486b74fa8b1",
+   "note": "原句 8.430–8.876 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Linton",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "29-130626-0045.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Linton · LibriVox #29 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/29/130626/29-130626-0045.flac",
+   "work": "Three Men in a Boat (To Say Nothing of the Dog)",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… to prove a complete alibi it would have gone …",
+   "batch": 4
+  },
+  "7164295530463": {
+   "entry": "overfish",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_19925364.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_23.tar / en_train_23/common_voice_en_19925364.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_23.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    3254,
+    3821
+   ],
+   "note": "截自 overfishing，只保留词条读音 · 原句 3.254–3.821 秒",
+   "sha1": "bb5299373d1c6e9c5decceeb4376c52b6968ad48",
+   "sentence": "One factor was decades of pronounced overfishing, including with lines, nets, explosives, and spears.",
+   "originalForm": "overfishing",
+   "batch": 4
+  },
+  "7527548792490": {
+   "entry": "terrify",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "us",
+   "region": "美国 · 自报口音",
+   "dialect": "United States English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_21505075.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_18.tar / en_train_18/common_voice_en_21505075.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_18.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1121,
+    1612
+   ],
+   "note": "截自 terrifying，只保留词条读音 · 原句 1.121–1.612 秒",
+   "sha1": "fc9219276fdfde58a120ec21015775c99f8e9c16",
+   "sentence": "Although terrifying, the \"pugot\" is relatively harmless.",
+   "originalForm": "terrifying",
+   "batch": 4
+  },
+  "7141563680620": {
+   "entry": "St. Bernard",
+   "accent": "uk",
+   "cut": [
+    10572,
+    11234
+   ],
+   "sha1": "98fd35e3f4e7597d5970c99a7e97862043643843",
+   "note": "原句指 Saint Bernard 本人 · 原句 10.572–11.234 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Cath Garde",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "5350-205002-0037.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Cath Garde · LibriVox #5350 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/5350/205002/5350-205002-0037.flac",
+   "work": "Ulysses (version 2)",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… them what the great saint bernard said in his famous …",
+   "batch": 4
+  },
+  "7830113216521": {
+   "entry": "pounce",
+   "accent": "uk",
+   "cut": [
+    12869,
+    13292
+   ],
+   "sha1": "b59a59fa063a0c0247ccdd488328803b6f879f61",
+   "note": "原句 12.869–13.292 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "miette",
+   "region": "英音（苏格兰） · 口音推定",
+   "file": "584-124227-0003.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "miette · LibriVox #584 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/584/124227/584-124227-0003.flac",
+   "work": "Psmith in the City",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "Scottish",
+   "accentMethod": "inferred",
+   "context": "… lying in wait to pounce upon him",
+   "batch": 4
+  },
+  "7520982180023": {
+   "entry": "bounce",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_34164959.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_26.tar / en_train_26/common_voice_en_34164959.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_26.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    3005,
+    3451
+   ],
+   "note": "截自 bounces，只保留词条读音 · 原句 3.005–3.451 秒",
+   "sha1": "b2e8ceb2313238cf807c2b71379a3cebc67e60b1",
+   "sentence": "It is an upbeat pop song that \"bounces with joy\".",
+   "originalForm": "bounces",
+   "batch": 4
+  },
+  "7306172384831": {
+   "entry": "accuse",
+   "accent": "uk",
+   "cut": [
+    2330,
+    2715
+   ],
+   "sha1": "0a7798dacbfa267519b71d59b8aada0451835480",
+   "note": "截自 accused，只保留词条读音 · 原句 2.330–2.715 秒",
+   "source": "slr83",
+   "collection": "OpenSLR 83",
+   "speaker": "匿名志愿者",
+   "region": "苏格兰",
+   "file": "scottish_english_male.zip / scm_08421_01321119484.wav",
+   "url": "https://www.openslr.org/83/",
+   "credit": "© 2018, 2019 Google, Inc. · Demirsahin, Kjartansson, Gutkin & Rivera",
+   "original": "https://www.openslr.org/resources/83/scottish_english_male.zip",
+   "license": "CC BY-SA 4.0",
+   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "context": "… and the other five accused admitted sabotage but denied …",
+   "originalForm": "accused",
+   "batch": 4
+  },
+  "7635367731555": {
+   "entry": "dangle",
+   "accent": "uk",
+   "cut": [
+    6702,
+    6970
+   ],
+   "sha1": "9fecadff52cdd6b1bc7ad08be28a154690354662",
+   "note": "截自 dangled，只保留词条读音 · 原句 6.702–6.970 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Megan Argo",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "4189-274546-0048.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Megan Argo · LibriVox #4189 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/4189/274546/4189-274546-0048.flac",
+   "work": "Works of Edgar Allan Poe, Raven Edition, Volume 4",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… one of whose pockets dangled a vast length of …",
+   "originalForm": "dangled",
+   "batch": 4
+  },
+  "7029295995173": {
+   "entry": "dangle",
+   "accent": "us",
+   "cut": [
+    4241,
+    4678
+   ],
+   "sha1": "543f315e99aba4c4c7aa7d0f0f070454875c1bcf",
+   "note": "原句 4.241–4.678 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "William Peck",
+   "region": "美音 · 口音推定",
+   "file": "4441-76263-0007.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "William Peck · LibriVox #4441 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-100/4441/76263/4441-76263-0007.flac",
+   "work": "Red Room",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… allow his legs to dangle over the side the …",
+   "batch": 4
+  },
+  "7153648794076": {
+   "entry": "gesticulate",
+   "accent": "uk",
+   "cut": [
+    6338,
+    7250
+   ],
+   "sha1": "ae3c81eee932ae7533e12a014b09def2ffd6f474",
+   "note": "截自 gesticulating，只保留词条读音 · 原句 6.338–7.250 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "miette",
+   "region": "英音（苏格兰） · 口音推定",
+   "file": "584-124227-0008.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "miette · LibriVox #584 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/584/124227/584-124227-0008.flac",
+   "work": "Psmith in the City",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "Scottish",
+   "accentMethod": "inferred",
+   "context": "… the outer world and gesticulating violently where are you …",
+   "originalForm": "gesticulating",
+   "batch": 4
+  },
+  "7613753546222": {
+   "entry": "pester",
+   "accent": "us",
+   "cut": [
+    701,
+    1100
+   ],
+   "sha1": "6cd4aab747814397f5da5bc4b4a25ebc7b11161a",
+   "note": "原句 0.701–1.100 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "frenchfry",
+   "region": "美音 · 口音推定",
+   "file": "829-123191-0040.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "frenchfry · LibriVox #829 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-360/829/123191/829-123191-0040.flac",
+   "work": "Anne of the Island",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "but i wouldn't pester editors with it i'd …",
+   "batch": 4
+  },
+  "7534074485022": {
+   "entry": "console",
+   "accent": "uk",
+   "cut": [
+    3707,
+    4366
+   ],
+   "sha1": "0bdc635c7903db6598c58ff7d527675ea7b68ad2",
+   "note": "原句 3.707–4.366 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "DylanTG",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "7699-105389-0103.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "DylanTG · LibriVox #7699 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/7699/105389/7699-105389-0103.flac",
+   "work": "Scarlet Pimpernel (Version 2)",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… how to help and console sir percy blakeney had …",
+   "batch": 4
+  },
+  "7239686942740": {
+   "entry": "mumble",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "北爱尔兰 · 自报口音",
+   "dialect": "Northern Irish",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_27584947.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_26.tar / en_train_26/common_voice_en_27584947.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_26.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    399,
+    925
+   ],
+   "note": "原句 0.399–0.925 秒",
+   "sha1": "7e23bf7cf4298dd992bb867cefb2057c0bd6fb7e",
+   "sentence": "I mumble, feigning sleepiness, as I try to hide my ragged breathing.",
+   "batch": 4
+  },
+  "7878690121249": {
+   "entry": "snob",
+   "accent": "us",
+   "cut": [
+    9967,
+    10605
+   ],
+   "sha1": "951f22920ea65f9e03bb7997b34d9753f12948b4",
+   "note": "原句 9.967–10.605 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "RoseA",
+   "region": "美音 · 口音推定",
+   "file": "4057-11254-0012.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "RoseA · LibriVox #4057 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-360/4057/11254/4057-11254-0012.flac",
+   "work": "Book of Snobs",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… another a scientific city snob",
+   "batch": 4
+  },
+  "7251209430217": {
+   "entry": "scour",
+   "accent": "uk",
+   "cut": [
+    9188,
+    9840
+   ],
+   "sha1": "9c97004323f93851b800a8e70c3e527d72b913a4",
+   "note": "截自 scoured，只保留词条读音 · 原句 9.188–9.840 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "EliMarieHK",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "6227-36632-0008.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "EliMarieHK · LibriVox #6227 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/6227/36632/6227-36632-0008.flac",
+   "work": "Twenty Thousand Leagues Under the Sea (Version 2)",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… makers the resulting receptacles scoured the ocean floor and …",
+   "originalForm": "scoured",
+   "batch": 4
+  },
+  "7428504981197": {
+   "entry": "mete out",
+   "accent": "uk",
+   "cut": [
+    2300,
+    2741
+   ],
+   "sha1": "be340da6fafccd08a100471e07f46a3442abda26",
+   "note": "原句 2.300–2.741 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Nick Gisburne",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "2067-143536-0057.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Nick Gisburne · LibriVox #2067 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/2067/143536/2067-143536-0057.flac",
+   "work": "She",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… or at least to mete out their fate in some …",
+   "batch": 4
+  },
+  "7808786413743": {
+   "entry": "mete out",
+   "accent": "us",
+   "cut": [
+    1319,
+    1863
+   ],
+   "sha1": "0e4ef43f2c563d1fbeeb470efd423e63d107597d",
+   "note": "原句 1.319–1.863 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Donna Stewart",
+   "region": "美音 · 口音推定",
+   "file": "2691-156750-0013.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Donna Stewart · LibriVox #2691 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-100/2691/156750/2691-156750-0013.flac",
+   "work": "Expedition of the Donner Party and its Tragic Fate",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "then she would mete out to us that hardest …",
+   "batch": 4
+  },
+  "7034296557958": {
+   "entry": "convert",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_19676351.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_6.tar / en_train_6/common_voice_en_19676351.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_6.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1279,
+    1764
+   ],
+   "note": "名词读音，意为皈依者 · 原句 1.279–1.764 秒",
+   "sha1": "3ab2de665995ae92cda73b4e5ef1a6ac729458d7",
+   "sentence": "The first male convert may thus be presumed to have a special status.",
+   "ipa": "ˈkɒnvɜːt",
+   "batch": 4
+  },
+  "7229506723620": {
+   "entry": "muffle",
+   "accent": "uk",
+   "cut": [
+    559,
+    907
+   ],
+   "sha1": "89e804e3a611ff8c393c4c25d00a94701d719c45",
+   "note": "截自 muffled，只保留词条读音 · 原句 0.559–0.907 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "bish",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "6037-59239-0011.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "bish · LibriVox #6037 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-360/6037/59239/6037-59239-0011.flac",
+   "work": "War",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "though much muffled the orchestra of the …",
+   "originalForm": "muffled",
+   "batch": 4
+  },
+  "7228807055523": {
+   "entry": "dawdle",
+   "accent": "us",
+   "cut": [
+    2786,
+    3210
+   ],
+   "sha1": "781a7490618ed5f5fecf0d21b4a1e4f72e4a46d1",
+   "note": "截自 dawdled，只保留词条读音 · 原句 2.786–3.210 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Donna Stewart",
+   "region": "美音 · 口音推定",
+   "file": "2691-156750-0016.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Donna Stewart · LibriVox #2691 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-100/2691/156750/2691-156750-0016.flac",
+   "work": "Expedition of the Donner Party and its Tragic Fate",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… the laggards that provokingly dawdled along nibbling stray bunches …",
+   "originalForm": "dawdled",
+   "batch": 4
+  },
+  "7190983340617": {
+   "entry": "chug",
+   "accent": "uk",
+   "cut": [
+    2698,
+    2921
+   ],
+   "sha1": "8ea859fa4a7e004b20c32454dd0c64d4bc65fdff",
+   "note": "原句 2.698–2.921 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Tim Bulkeley",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "753-32846-0029.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Tim Bulkeley · LibriVox #753 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/753/32846/753-32846-0029.flac",
+   "work": "Coming of Bill (or: Their Mutual Child; or: The White Hope, Version 2)",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… automobile the car the chug chug wagon the thing …",
+   "batch": 4
+  },
+  "7970317913479": {
+   "entry": "bewilder",
+   "accent": "us",
+   "cut": [
+    1520,
+    2123
+   ],
+   "sha1": "b09d206ebe0564b885c2599471a729a151e222fc",
+   "note": "截自 bewildered，只保留词条读音 · 原句 1.520–2.123 秒",
+   "source": "vctk",
+   "collection": "VCTK",
+   "speaker": "p341",
+   "region": "美国 · Ohio",
+   "file": "p341_352_mic1.flac",
+   "url": "https://doi.org/10.7488/ds/2645",
+   "credit": "VCTK 0.92 · p341 · J. Yamagishi, C. Veaux & K. MacDonald",
+   "original": "VCTK-Corpus-0.92.zip / wav48_silence_trimmed/p341/p341_352_mic1.flac",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "context": "they are just bewildered and very concerned",
+   "originalForm": "bewildered",
+   "batch": 4
+  },
+  "7651175595295": {
+   "entry": "nomad",
+   "accent": "us",
+   "cut": [
+    9075,
+    9557
+   ],
+   "sha1": "a0d0cfab0d6081fc5aa325ac8622e3c44de51a95",
+   "note": "原句 9.075–9.557 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "BenW",
+   "region": "美音 · 口音推定",
+   "file": "3547-156970-0019.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "BenW · LibriVox #3547 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/3547/156970/3547-156970-0019.flac",
+   "work": "Making of a Nation: The Beginnings of Israel's History",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… one of the many nomad tribes that somewhere about …",
+   "batch": 4
+  },
+  "7427925834076": {
+   "entry": "engrave",
+   "accent": "us",
+   "cut": [
+    5715,
+    6372
+   ],
+   "sha1": "d1c1f07327a4d2c4f59b2a17417e8b186bab2262",
+   "note": "截自 engraved，只保留词条读音 · 原句 5.715–6.372 秒",
+   "source": "lj",
+   "collection": "LJ Speech",
+   "speaker": "Linda Johnson",
+   "region": "美国英语",
+   "file": "wavs/LJ028-0073.wav",
+   "url": "https://keithito.com/LJ-Speech-Dataset/",
+   "credit": "Linda Johnson · Keith Ito / LJ Speech 1.1",
+   "original": "https://huggingface.co/datasets/flexthink/ljspeech/blob/main/wavs/LJ028-0073.wav",
+   "evidence": "https://www.isca-archive.org/speechprosody_2020/suni20_speechprosody.pdf#page=2",
+   "license": "Public domain",
+   "terms": "https://keithito.com/LJ-Speech-Dataset/",
+   "context": "… with great stone slabs engraved with reliefs and sometimes …",
+   "originalForm": "engraved",
+   "batch": 4
+  },
+  "7293724757447": {
+   "entry": "perturb",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_19819373.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_8.tar / en_train_8/common_voice_en_19819373.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_8.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1886,
+    2626
+   ],
+   "note": "截自 perturbed，只保留词条读音 · 原句 1.886–2.626 秒",
+   "sha1": "7b31a73a652e818910a3e0fafecbff917f2b1ab4",
+   "sentence": "Mab is heavily perturbed.",
+   "originalForm": "perturbed",
+   "batch": 4
+  },
+  "7029525489483": {
+   "entry": "remonstrate",
+   "accent": "uk",
+   "cut": [
+    6284,
+    6983
+   ],
+   "sha1": "606fa0dc006d0572de81786479d2d0dfe8a49dcf",
+   "note": "原句 6.284–6.983 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "B. Treadgold",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "3500-134409-0108.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "B. Treadgold · LibriVox #3500 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/3500/134409/3500-134409-0108.flac",
+   "work": "Life And Adventures Of Nicholas Nickleby",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… view she might object remonstrate shed tears talk of …",
+   "batch": 4
+  },
+  "7186770963229": {
+   "entry": "extol",
+   "accent": "us",
+   "cut": [
+    3010,
+    3578
+   ],
+   "sha1": "0400b46d7766c34124268693204cb40289b4549f",
+   "note": "原句 3.010–3.578 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Danielle",
+   "region": "美音 · 口音推定",
+   "file": "5337-37090-0093.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Danielle · LibriVox #5337 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-360/5337/37090/5337-37090-0093.flac",
+   "work": "Tolstoy on Shakespeare",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… continue to investigate and extol this puzzling production which …",
+   "batch": 4
+  },
+  "7381583368044": {
+   "entry": "glint",
+   "accent": "us",
+   "cut": [
+    4903,
+    5405
+   ],
+   "sha1": "0065a42a374d1e80304a8f67b0bc2139673d73c9",
+   "note": "原句 4.903–5.405 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "C.L.Coney",
+   "region": "美音 · 口音推定",
+   "file": "1390-130495-0010.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "C.L.Coney · LibriVox #1390 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-360/1390/130495/1390-130495-0010.flac",
+   "work": "Fifteen Thousand Useful Phrases",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… heights there was no glint of hope anywhere",
+   "batch": 4
+  },
+  "7618815704170": {
+   "entry": "lure",
+   "accent": "uk",
+   "cut": [
+    8313,
+    8750
+   ],
+   "sha1": "016328108cb8801c64f4f1da9a61cc18ecabcfb4",
+   "note": "取自 lure of，保留英音的连读 r · 原句 8.313–8.750 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Phil Benson",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "6097-293616-0021.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Phil Benson · LibriVox #6097 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/6097/293616/6097-293616-0021.flac",
+   "work": "Songs of a Sourdough",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… ready to start the lure of little voices there's …",
+   "batch": 4
+  },
+  "7771117986332": {
+   "entry": "stalactite",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "us",
+   "region": "美国 · 自报口音",
+   "dialect": "United States English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_28125792.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_16.tar / en_train_16/common_voice_en_28125792.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_16.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    697,
+    1624
+   ],
+   "note": "截自 stalactites，只保留词条读音 · 原句 0.697–1.624 秒",
+   "sha1": "93718bae18ef10396b07784786737a4b71617027",
+   "sentence": "Stalactites were retrieved from submerged caves, confirming their previous formation above sea level.",
+   "originalForm": "stalactites",
+   "batch": 4
+  },
+  "7428115421953": {
+   "entry": "overbalance",
+   "accent": "us",
+   "cut": [
+    11857,
+    12570
+   ],
+   "sha1": "ecfd63de507080e1ee87c8573f668abb01b831c3",
+   "note": "截自 overbalanced，只保留词条读音 · 原句 11.857–12.570 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Mary Reagan",
+   "region": "美音 · 口音推定",
+   "file": "250-142276-0035.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Mary Reagan · LibriVox #250 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-100/250/142276/250-142276-0035.flac",
+   "work": "North and South",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… balanced finely if not overbalanced",
+   "originalForm": "overbalanced",
+   "batch": 4
+  },
+  "7368264799442": {
+   "entry": "fumble",
+   "accent": "uk",
+   "cut": [
+    4061,
+    4424
+   ],
+   "sha1": "56dd264b0be7c1cafbb5f5748e7886c8d216b78e",
+   "note": "原句 4.061–4.424 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Linton",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "29-123032-0011.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Linton · LibriVox #29 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/29/123032/29-123032-0011.flac",
+   "work": "Black Beauty: The Autobiography of a Horse",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… horse he goes very fumble footed i am sometimes …",
+   "batch": 4
+  },
+  "7722143479931": {
+   "entry": "chunk",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_38570931.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_26.tar / en_train_26/common_voice_en_38570931.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_26.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    4042,
+    4424
+   ],
+   "note": "原句 4.042–4.424 秒",
+   "sha1": "4fb3646a3bca0f7931553be8cc6afac9bc5b3f00",
+   "sentence": "He wrote, \"Mr. Sinatra deserves a special chunk of praise...In \"Suddenly!",
+   "batch": 4
+  },
+  "7024715001285": {
+   "entry": "pollute",
+   "accent": "uk",
+   "cut": [
+    8898,
+    9242
+   ],
+   "sha1": "d1cb685059d0d51926d89ab56efcd553c987d92b",
+   "note": "截自 polluted，只保留词条读音 · 原句 8.898–9.242 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Carol Box",
+   "region": "朗读者自报英音",
+   "file": "6173-94652-0047.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Carol Box · LibriVox #6173 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/6173/94652/6173-94652-0047.flac",
+   "work": "Untroubled Mind",
+   "evidence": "https://wiki.librivox.org/index.php/Accents_Table",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "context": "… may come from the polluted … but they will …",
+   "originalForm": "polluted",
+   "batch": 4
+  },
+  "7572124587815": {
+   "entry": "fresco",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "us",
+   "region": "美国 · 自报口音",
+   "dialect": "United States English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_19868940.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_25.tar / en_train_25/common_voice_en_19868940.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_25.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1624,
+    2168
+   ],
+   "note": "原句 1.624–2.168 秒",
+   "sha1": "f6f8c369f305b23370f9603d77b40629e33ccc17",
+   "sentence": "Even as a fresco painter his manipulative power was not great.",
+   "batch": 4
+  },
+  "7146012311677": {
+   "entry": "straggle",
+   "accent": "us",
+   "cut": [
+    6489,
+    7153
+   ],
+   "sha1": "b2ad80ec7373c9c7f5c7c7c831c3af1c302ba612",
+   "note": "截自 straggled，只保留词条读音 · 原句 6.489–7.153 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Maria Celano",
+   "region": "美音 · 口音推定",
+   "file": "392-289427-0034.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Maria Celano · LibriVox #392 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/392/289427/392-289427-0034.flac",
+   "work": "King in Yellow (part 2)",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… place de la concorde straggled the fragments of the …",
+   "originalForm": "straggled",
+   "batch": 4
+  },
+  "7037878818347": {
+   "entry": "sardine",
+   "accent": "us",
+   "cut": [
+    3015,
+    3463
+   ],
+   "sha1": "d2a000f2387b0494959fae5db9583e07c2ea40c4",
+   "note": "原句 3.015–3.463 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Bob Graff",
+   "region": "美音 · 口音推定",
+   "file": "1165-135216-0039.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Bob Graff · LibriVox #1165 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-360/1165/135216/1165-135216-0039.flac",
+   "work": "Strange Manuscript Found in a Copper Cylinder",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… was used to open sardine boxes but after a …",
+   "batch": 4
+  },
+  "7740190327499": {
+   "entry": "quicken",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "us",
+   "region": "美国 · 自报口音",
+   "dialect": "United States English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_27729232.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_21.tar / en_train_21/common_voice_en_27729232.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_21.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1164,
+    1583
+   ],
+   "note": "截自 quickens，只保留词条读音 · 原句 1.164–1.583 秒",
+   "sha1": "8a249cbf265baa2c1342ff426f8ce2c7ac2ca8d9",
+   "sentence": "My pulse quickens as I recall the glorious times with our jumper.",
+   "originalForm": "quickens",
+   "batch": 4
+  },
+  "7736406771472": {
+   "entry": "unsettle",
+   "accent": "us",
+   "cut": [
+    5399,
+    5946
+   ],
+   "sha1": "277aa6c28c00dcc1478157f81b859fb6f8f67ec5",
+   "note": "原句 5.399–5.946 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "LoraBeth Davis",
+   "region": "美音 · 口音推定",
+   "file": "4262-14486-0022.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "LoraBeth Davis · LibriVox #4262 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/4262/14486/4262-14486-0022.flac",
+   "work": "Light That Failed",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… i hope it will unsettle your mind it won't …",
+   "batch": 4
+  },
+  "7383375701065": {
+   "entry": "jibe",
+   "accent": "uk",
+   "cut": [
+    2157,
+    2749
+   ],
+   "sha1": "8bbfb950359c16a8c72b3bb28952af2c5dcb074f",
+   "note": "gibe 与 jibe 同音 · 原句 2.157–2.749 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "icyjumbo (1964-2010)",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "1938-176228-0012.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "icyjumbo (1964-2010) · LibriVox #1938 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/1938/176228/1938-176228-0012.flac",
+   "work": "Beetle",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… time to digest his gibe you saw paul lessingham …",
+   "batch": 4
+  },
+  "7008332116373": {
+   "entry": "jibe",
+   "accent": "us",
+   "cut": [
+    469,
+    906
+   ],
+   "sha1": "a2dd1352d4ce55ef8a946b5c8beb9064db2f9ee0",
+   "note": "截自 gibes，只保留词条读音 · gibe 与 jibe 同音 · 原句 0.469–0.906 秒",
+   "source": "lj",
+   "collection": "LJ Speech",
+   "speaker": "Linda Johnson",
+   "region": "美国英语",
+   "file": "wavs/LJ003-0206.wav",
+   "url": "https://keithito.com/LJ-Speech-Dataset/",
+   "credit": "Linda Johnson · Keith Ito / LJ Speech 1.1",
+   "original": "https://huggingface.co/datasets/flexthink/ljspeech/blob/main/wavs/LJ003-0206.wav",
+   "evidence": "https://www.isca-archive.org/speechprosody_2020/suni20_speechprosody.pdf#page=2",
+   "license": "Public domain",
+   "terms": "https://keithito.com/LJ-Speech-Dataset/",
+   "context": "and their gibes and jollity counteracted the …",
+   "originalForm": "gibes",
+   "batch": 4
+  },
+  "7529639392603": {
+   "entry": "wane",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_21323775.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_11.tar / en_train_11/common_voice_en_21323775.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_11.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1420,
+    1771
+   ],
+   "note": "截自 wanes，只保留词条读音 · 原句 1.420–1.771 秒",
+   "sha1": "71905602ff0204e893074a0e05298b60e8661eca",
+   "sentence": "Excitement wanes, however, when Clark says they are headed to Las Vegas, Nevada.",
+   "originalForm": "wanes",
+   "batch": 4
+  },
+  "7125786097243": {
+   "entry": "freckle",
+   "accent": "us",
+   "cut": [
+    8946,
+    9357
+   ],
+   "sha1": "f02d214d9ab514e04c8f2d6e06e10366f10bc3ac",
+   "note": "原句 8.946–9.357 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Samantha J Gubitz",
+   "region": "美音 · 口音推定",
+   "file": "7802-104394-0010.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Samantha J Gubitz · LibriVox #7802 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-360/7802/104394/7802-104394-0010.flac",
+   "work": "Little House in the Fairy Wood",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… was red headed too freckle faced and snub nosed …",
+   "batch": 4
+  },
+  "7325476233266": {
+   "entry": "concoction",
+   "accent": "uk",
+   "cut": [
+    6069,
+    6933
+   ],
+   "sha1": "8f4f516936df39f989ccbc61ef28bd96725abf08",
+   "note": "原句 6.069–6.933 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Paul Curran",
+   "region": "英音（威尔士） · 口音推定",
+   "file": "2356-154907-0006.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Paul Curran · LibriVox #2356 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/2356/154907/2356-154907-0006.flac",
+   "work": "Rookwood",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "Welsh",
+   "accentMethod": "inferred",
+   "context": "… barbara's skill in its concoction stifled respiration first proclaimed …",
+   "batch": 4
+  },
+  "7379264180688": {
+   "entry": "intoxicate",
+   "accent": "us",
+   "cut": [
+    4710,
+    5499
+   ],
+   "sha1": "d7006c75cead564709a8a96726857b26b6466ba5",
+   "note": "截自 intoxicating，只保留词条读音 · 原句 4.710–5.499 秒",
+   "source": "lj",
+   "collection": "LJ Speech",
+   "speaker": "Linda Johnson",
+   "region": "美国英语",
+   "file": "wavs/LJ048-0261.wav",
+   "url": "https://keithito.com/LJ-Speech-Dataset/",
+   "credit": "Linda Johnson · Keith Ito / LJ Speech 1.1",
+   "original": "https://huggingface.co/datasets/flexthink/ljspeech/blob/main/wavs/LJ048-0261.wav",
+   "evidence": "https://www.isca-archive.org/speechprosody_2020/suni20_speechprosody.pdf#page=2",
+   "license": "Public domain",
+   "terms": "https://keithito.com/LJ-Speech-Dataset/",
+   "context": "… from the use of intoxicating liquor",
+   "originalForm": "intoxicating",
+   "batch": 4
+  },
+  "7822528624440": {
+   "entry": "clutch",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "北爱尔兰 · 自报口音",
+   "dialect": "Northern Irish",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_30434316.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_26.tar / en_train_26/common_voice_en_30434316.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_26.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    4105,
+    4706
+   ],
+   "note": "原句 4.105–4.706 秒",
+   "sha1": "f4eb6c450bada3fbccfaed22b1b2ec9683f0f1fb",
+   "sentence": "Backing off the throttle pedal disengaged the supercharger clutch.",
+   "batch": 4
+  },
+  "7490272587148": {
+   "entry": "scurry",
+   "accent": "uk",
+   "cut": [
+    3790,
+    4247
+   ],
+   "sha1": "8f7f6206d2d8c0f18a7aad9da27bb963f33c0bec",
+   "note": "截自 scurrying，只保留词条读音 · 原句 3.790–4.247 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "fieldsofgold",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "557-129796-0082.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "fieldsofgold · LibriVox #557 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/557/129796/557-129796-0082.flac",
+   "work": "Captain Blood",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… all was confused hurrying scurrying trumpeting and shouting at …",
+   "originalForm": "scurrying",
+   "batch": 4
+  },
+  "7831405167890": {
+   "entry": "blot",
+   "accent": "uk",
+   "cut": [
+    2344,
+    2800
+   ],
+   "sha1": "d59cfab00197a2875b16e15ab764082e8426601d",
+   "note": "原句 2.344–2.800 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Chris Hughes",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "1260-139272-0012.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Chris Hughes · LibriVox #1260 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/1260/139272/1260-139272-0012.flac",
+   "work": "Shakespeare's Sonnets (version 2)",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… veil doth cover every blot and all things turns …",
+   "batch": 4
+  },
+  "7276352927613": {
+   "entry": "strong-minded",
+   "accent": "uk",
+   "cut": [
+    6981,
+    7698
+   ],
+   "sha1": "5660b79c52064536120b98dc5ace01eca751f702",
+   "note": "原句 6.981–7.698 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "bozgeez",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "544-121090-0115.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "bozgeez · LibriVox #544 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/544/121090/544-121090-0115.flac",
+   "work": "Count of Monte Cristo",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… you know is a strong minded man himself appeared deeply …",
+   "batch": 4
+  },
+  "7229032501101": {
+   "entry": "puncture",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_29927240.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_16.tar / en_train_16/common_voice_en_29927240.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_16.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    5030,
+    5592
+   ],
+   "note": "截自 punctured，只保留词条读音 · 原句 5.030–5.592 秒",
+   "sha1": "ae65f04e485856886621eb0d6480b3e4e241e04e",
+   "sentence": "Pronotum moderately finely and closely punctured.",
+   "originalForm": "punctured",
+   "batch": 4
+  },
+  "7128103214271": {
+   "entry": "impoverish",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_24514936.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_4.tar / en_train_4/common_voice_en_24514936.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_4.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    2163,
+    2922
+   ],
+   "note": "截自 impoverished，只保留词条读音 · 原句 2.163–2.922 秒",
+   "sha1": "3af3f1fefda3350f85d99388a9e2639d7d688519",
+   "sentence": "The once blossoming town impoverished.",
+   "originalForm": "impoverished",
+   "batch": 4
+  },
+  "7540245648884": {
+   "entry": "parishioner",
+   "accent": "uk",
+   "cut": [
+    1460,
+    2013
+   ],
+   "sha1": "76bfe04e33673a275cc6897e1a34ee7b25d4773c",
+   "note": "截自 parishioners，只保留词条读音 · 原句 1.460–2.013 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Matthew Walton",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "517-121740-0004.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Matthew Walton · LibriVox #517 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/517/121740/517-121740-0004.flac",
+   "work": "Ranald Bannerman's Boyhood",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… saw one of his parishioners salute him in the …",
+   "originalForm": "parishioners",
+   "batch": 4
+  },
+  "7772577872627": {
+   "entry": "orgy",
+   "accent": "us",
+   "cut": [
+    14091,
+    14653
+   ],
+   "sha1": "861c23589a0ccaaea07504bdbb5421dcaf3574fd",
+   "note": "原句 14.091–14.653 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "D. A. Frank",
+   "region": "美音 · 口音推定",
+   "file": "6705-74243-0023.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "D. A. Frank · LibriVox #6705 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/6705/74243/6705-74243-0023.flac",
+   "work": "Dragon of Wantley",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… except his companions in orgy",
+   "batch": 4
+  },
+  "7202963054019": {
+   "entry": "penalize",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "us",
+   "region": "美国 · 自报口音",
+   "dialect": "United States English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_22204100.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_8.tar / en_train_8/common_voice_en_22204100.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_8.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    2940,
+    3498
+   ],
+   "note": "截自 penalized，只保留词条读音 · 原句 2.940–3.498 秒",
+   "sha1": "60b6a6d65aeb3e7b0a70d62fdc4128093d3c4572",
+   "sentence": "Certain non-permissible uses of the hands are penalized.",
+   "originalForm": "penalized",
+   "batch": 4
+  },
+  "7126116388636": {
+   "entry": "rotate",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_28150077.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_26.tar / en_train_26/common_voice_en_28150077.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_26.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    2730,
+    3182
+   ],
+   "note": "截自 rotated，只保留词条读音 · 原句 2.730–3.182 秒",
+   "sha1": "900ce9f25cbc822993d2bff926f28a6d79379276",
+   "sentence": "The color map is then repeatedly rotated.",
+   "originalForm": "rotated",
+   "batch": 4
+  },
+  "7155819838620": {
+   "entry": "fluctuation",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_34695303.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_26.tar / en_train_26/common_voice_en_34695303.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_26.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    3822,
+    4629
+   ],
+   "note": "截自 fluctuations，只保留词条读音 · 原句 3.822–4.629 秒",
+   "sha1": "5a6e019e041b73e8a233d7f6095b6a843a5b7310",
+   "sentence": "Oil prices are notorious for experiencing fluctuations within relatively short periods of time.",
+   "originalForm": "fluctuations",
+   "batch": 4
+  },
+  "7057347527240": {
+   "entry": "dust devil",
+   "accent": "uk",
+   "cut": [
+    7894,
+    8525
+   ],
+   "sha1": "e0975096aee6f9e531309e7cec0f5c026a894dcc",
+   "note": "原句 7.894–8.525 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Tim Bulkeley",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "753-150477-0008.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Tim Bulkeley · LibriVox #753 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/753/150477/753-150477-0008.flac",
+   "work": "American Notes",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… rise up like a dust devil whirl furiously and die …",
+   "batch": 4
+  },
+  "7766050768471": {
+   "entry": "throng",
+   "accent": "uk",
+   "cut": [
+    1814,
+    2222
+   ],
+   "sha1": "51d6c959405509d76bc0e31536a10086000b2da7",
+   "note": "原句 1.814–2.222 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "ravenotation",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "3465-275761-0010.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "ravenotation · LibriVox #3465 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/3465/275761/3465-275761-0010.flac",
+   "work": "Century of Roundels",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… of the seas that throng rejoicing as they to …",
+   "batch": 4
+  },
+  "7837561105132": {
+   "entry": "burrow",
+   "accent": "uk",
+   "cut": [
+    12376,
+    12784
+   ],
+   "sha1": "38f9ddd23c0a3ac13bf05996e7f0635a4e17f50e",
+   "note": "截自 burrows，只保留词条读音 · 原句 12.376–12.784 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Ruth Golding",
+   "region": "朗读者自报英音",
+   "file": "2607-177740-0032.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Ruth Golding · LibriVox #2607 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/2607/177740/2607-177740-0032.flac",
+   "work": "Birds in the Calendar",
+   "evidence": "https://wiki.librivox.org/index.php/Accents_Table",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "context": "… its eggs in rabbit burrows and the rock dove",
+   "originalForm": "burrows",
+   "batch": 4
+  },
+  "7178704143173": {
+   "entry": "domesticate",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_20230369.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_8.tar / en_train_8/common_voice_en_20230369.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_8.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1049,
+    1618
+   ],
+   "note": "截自 domesticated，只保留词条读音 · 原句 1.049–1.618 秒",
+   "sha1": "28f0e7f70a54c6360b25c87f469bd36e41e94614",
+   "sentence": "There is evidence of domesticated pigs, dogs, poultry, and small numbers of cattle.",
+   "originalForm": "domesticated",
+   "batch": 4
+  },
+  "7954280537813": {
+   "entry": "intrigue",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "us",
+   "region": "美国 · 自报口音",
+   "dialect": "United States English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_20964013.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_27.tar / en_train_27/common_voice_en_20964013.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_27.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1860,
+    2289
+   ],
+   "note": "截自 intriguing，只保留词条读音 · 动词读音，重音在第二音节 · 原句 1.860–2.289 秒",
+   "sha1": "c2bcf7702a6fb90f6fb745d91424269694dd0f4f",
+   "sentence": "This is a very interesting, intriguing, and compelling story.",
+   "originalForm": "intriguing",
+   "batch": 4
+  },
+  "7199393001536": {
+   "entry": "concoct",
+   "accent": "uk",
+   "cut": [
+    431,
+    924
+   ],
+   "sha1": "3e0b8cfe8a3a220f79e7bfe6a62e4f5c06a87236",
+   "note": "截自 concocted，只保留词条读音 · 原句 0.431–0.924 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Adam Tomkins",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "6184-57833-0020.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Adam Tomkins · LibriVox #6184 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/6184/57833/6184-57833-0020.flac",
+   "work": "Boys' Book of Famous Soldiers",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "they concocted another saying about him …",
+   "originalForm": "concocted",
+   "batch": 4
+  },
+  "7835558460998": {
+   "entry": "viper",
+   "accent": "uk",
+   "cut": [
+    6205,
+    6704
+   ],
+   "sha1": "3c65b2b65adf9f1f68614ec53b89a2a4867deee6",
+   "note": "原句 6.205–6.704 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Annika Feilbach",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "1920-1793-0067.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Annika Feilbach · LibriVox #1920 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/1920/1793/1920-1793-0067.flac",
+   "work": "Midnight Queen",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… toyed with a tame viper that had twined itself …",
+   "batch": 4
+  },
+  "7222490871268": {
+   "entry": "adder",
+   "accent": "us",
+   "cut": [
+    10383,
+    11051
+   ],
+   "sha1": "009911da6a5823e4c6be1884de210995588915e7",
+   "note": "原句 10.383–11.051 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "bobolink",
+   "region": "美音 · 口音推定",
+   "file": "6199-64259-0035.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "bobolink · LibriVox #6199 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/6199/64259/6199-64259-0035.flac",
+   "work": "Mary Marston",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… to her the thawed adder she wished the adder …",
+   "batch": 4
+  },
+  "7923364787207": {
+   "entry": "endow",
+   "accent": "us",
+   "cut": [
+    3565,
+    4137
+   ],
+   "sha1": "58f962a2067ce4719655c7e7a27a336c1381c398",
+   "note": "原句 3.565–4.137 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "poormedea",
+   "region": "美音 · 口音推定",
+   "file": "1931-156647-0030.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "poormedea · LibriVox #1931 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/1931/156647/1931-156647-0030.flac",
+   "work": "Yvain, or the Knight with the Lion",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… more assured of it endow her with it then …",
+   "batch": 4
+  },
+  "7023469137882": {
+   "entry": "discredit",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_20317059.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_22.tar / en_train_22/common_voice_en_20317059.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_22.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    3304,
+    3831
+   ],
+   "note": "截自 discredited，只保留词条读音 · 原句 3.304–3.831 秒",
+   "sha1": "6c91d242a92cf5d419ada8ec3776e67c995aca32",
+   "sentence": "However, systematic development of this idea is generally discredited as environmental determinism.",
+   "originalForm": "discredited",
+   "batch": 4
+  },
+  "7898539821471": {
+   "entry": "cherub",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "us",
+   "region": "美国 · 自报口音",
+   "dialect": "United States English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_20144657.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_14.tar / en_train_14/common_voice_en_20144657.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_14.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    946,
+    1512
+   ],
+   "note": "截自 cherubs，只保留词条读音 · 原句 0.946–1.512 秒",
+   "sha1": "2d80287aa606b1dbacb5c63563e8d28151e45e86",
+   "sentence": "The cherubs also moved like flashes of lightning.",
+   "originalForm": "cherubs",
+   "batch": 4
+  },
+  "7742702443372": {
+   "entry": "pennant",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_19150918.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_15.tar / en_train_15/common_voice_en_19150918.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_15.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    1724,
+    2199
+   ],
+   "note": "原句 1.724–2.199 秒",
+   "sha1": "eb8e470e44e2e6b618149685719d89730ce03e46",
+   "sentence": "The matter of the overall pennant was apparently never decided.",
+   "batch": 4
+  },
+  "7216927648108": {
+   "entry": "freshen",
+   "accent": "us",
+   "cut": [
+    4794,
+    5408
+   ],
+   "sha1": "bd30606c58041ef5ba52bd5e2d3ddf6a216174f7",
+   "note": "原句 4.794–5.408 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Savanna Herrold",
+   "region": "美音 · 口音推定",
+   "file": "4652-27525-0028.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Savanna Herrold · LibriVox #4652 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/4652/27525/4652-27525-0028.flac",
+   "work": "Boy's Will (version 2)",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… seems but hold and freshen in this air of …",
+   "batch": 4
+  },
+  "7875438100248": {
+   "entry": "heave",
+   "accent": "uk",
+   "cut": [
+    4878,
+    5132
+   ],
+   "sha1": "a861438c17ec8675d54d0ab370bdbd8b7c1f256a",
+   "note": "原句 4.878–5.132 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Indy Gosal",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "3894-6552-0061.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Indy Gosal · LibriVox #3894 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/3894/6552/3894-6552-0061.flac",
+   "work": "Journals of Robert Falcon Scott Vol 1",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… by giving one good heave together",
+   "batch": 4
+  },
+  "7338283584570": {
+   "entry": "hasten",
+   "accent": "uk",
+   "cut": [
+    4846,
+    5448
+   ],
+   "sha1": "df67d26fa1930a7f92133ea47d41cd2176afc396",
+   "note": "原句 4.846–5.448 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Brendon Wright",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "6652-70975-0071.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Brendon Wright · LibriVox #6652 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/6652/70975/6652-70975-0071.flac",
+   "work": "Robin Hood.",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… the back of it hasten gratefully robin did as …",
+   "batch": 4
+  },
+  "7531766565570": {
+   "entry": "potentiality",
+   "accent": "us",
+   "cut": [
+    7728,
+    8828
+   ],
+   "sha1": "fec399dd288a996dcb0a332829e2e65702749c1c",
+   "note": "原句 7.728–8.828 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Lori Arsenault",
+   "region": "美音 · 口音推定",
+   "file": "7982-245691-0068.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Lori Arsenault · LibriVox #7982 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-360/7982/245691/7982-245691-0068.flac",
+   "work": "Summa Theologica - 04 Pars Prima, On Man",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… nothing can be in potentiality and in act with …",
+   "batch": 4
+  },
+  "7979185779040": {
+   "entry": "accelerate",
+   "accent": "uk",
+   "cut": [
+    2174,
+    2924
+   ],
+   "sha1": "bbd3f8ff722067cfaf53fa65731d07ba6295b5c5",
+   "note": "原句 2.174–2.924 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Cate Mackenzie",
+   "region": "英音（威尔士） · 口音推定",
+   "file": "4463-16807-0029.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Cate Mackenzie · LibriVox #4463 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/4463/16807/4463-16807-0029.flac",
+   "work": "English Synonyms and Antonyms",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "Welsh",
+   "accentMethod": "inferred",
+   "context": "quicken synonyms accelerate",
+   "batch": 4
+  },
+  "7249311957283": {
+   "entry": "subservient",
+   "accent": "uk",
+   "cut": [
+    5428,
+    6187
+   ],
+   "sha1": "13a02b722176903f0549dff05227738a487aed4b",
+   "note": "原句 5.428–6.187 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Steve Belleguelle",
+   "region": "英音（英格兰） · 口音推定",
+   "file": "6077-56146-0006.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Steve Belleguelle · LibriVox #6077 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/6077/56146/6077-56146-0006.flac",
+   "work": "Nature's Miracles Volume 3: Electricity and Magnetism",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "English",
+   "accentMethod": "inferred",
+   "context": "… them and make them subservient to his will many …",
+   "batch": 4
+  },
+  "7986925669413": {
+   "entry": "blandishment",
+   "accent": "us",
+   "cut": [
+    1196,
+    2194
+   ],
+   "sha1": "4675d0fd90bef8bd15e4679a882a8ab09005c039",
+   "note": "截自 blandishments，只保留词条读音 · 原句 1.196–2.194 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Marsha Payne",
+   "region": "美音 · 口音推定",
+   "file": "8443-274756-0000.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Marsha Payne · LibriVox #8443 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/8443/274756/8443-274756-0000.flac",
+   "work": "Fair Mystery",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "the coquette's blandishments have you finished thinking …",
+   "originalForm": "blandishments",
+   "batch": 4
+  },
+  "7465144152129": {
+   "entry": "bluebottle",
+   "accent": "us",
+   "cut": [
+    7644,
+    8232
+   ],
+   "sha1": "ab651d54e1138667a8bc2158dd1b5e6232d93293",
+   "note": "原句 7.644–8.232 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "msjodi777",
+   "region": "美音 · 口音推定",
+   "file": "4222-187005-0025.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "msjodi777 · LibriVox #4222 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-clean-360/4222/187005/4222-187005-0025.flac",
+   "work": "Mr. Wicker's Window",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… the indian rug the bluebottle fly or the goldfish …",
+   "batch": 4
+  },
+  "7473328275060": {
+   "entry": "ninepin",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_26290751.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_23.tar / en_train_23/common_voice_en_26290751.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_23.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    2688,
+    3360
+   ],
+   "note": "截自 nine-pins，只保留词条读音 · 原句 2.688–3.360 秒",
+   "sha1": "09d10271f793dcb8acec688bf59c22b18942495f",
+   "sentence": "She had scrambled the boy's nine-pins into a bag.",
+   "originalForm": "nine pins",
+   "batch": 4
+  },
+  "7940633079168": {
+   "entry": "envision",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "us",
+   "region": "美国 · 自报口音",
+   "dialect": "United States English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_24784298.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_21.tar / en_train_21/common_voice_en_24784298.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_21.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    4483,
+    5031
+   ],
+   "note": "截自 envisioned，只保留词条读音 · 原句 4.483–5.031 秒",
+   "sha1": "da766790f1dcbf9175b0622b026ce0be3d26e33a",
+   "sentence": "The town failed to become the railroad terminus Bowman had envisioned.",
+   "originalForm": "envisioned",
+   "batch": 4
+  },
+  "7449981838795": {
+   "entry": "dispute",
+   "accent": "uk",
+   "cut": [
+    2377,
+    2836
+   ],
+   "sha1": "654becb47cf9a0b789f364302d32828b50b3c498",
+   "note": "截自 disputed，只保留词条读音 · 原句 2.377–2.836 秒",
+   "source": "vctk",
+   "collection": "VCTK",
+   "speaker": "p246",
+   "region": "苏格兰 · Selkirk",
+   "file": "p246_170_mic1.flac",
+   "url": "https://doi.org/10.7488/ds/2645",
+   "credit": "VCTK 0.92 · p246 · J. Yamagishi, C. Veaux & K. MacDonald",
+   "original": "VCTK-Corpus-0.92.zip / wav48_silence_trimmed/p246/p246_170_mic1.flac",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "context": "however the figures were disputed by the scottish prison …",
+   "originalForm": "disputed",
+   "batch": 4
+  },
+  "7579032610858": {
+   "entry": "vivify",
+   "accent": "us",
+   "cut": [
+    2052,
+    2769
+   ],
+   "sha1": "127c882b122539d0f87e07dac5f6ae30237b6854",
+   "note": "原句 2.052–2.769 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Steve Andersen",
+   "region": "美音 · 口音推定",
+   "file": "432-122761-0028.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Steve Andersen · LibriVox #432 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/432/122761/432-122761-0028.flac",
+   "work": "Connecticut Yankee in King Arthur's Court",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "realize nothing vivify nothing to you unless …",
+   "batch": 4
+  },
+  "7150487688797": {
+   "entry": "aggravate",
+   "accent": "us",
+   "cut": [
+    6943,
+    7476
+   ],
+   "sha1": "ae3c4e488ce05a73bdb4a494eb466afaa05752e6",
+   "note": "截自 aggravated，只保留词条读音 · 原句 6.943–7.476 秒",
+   "source": "lj",
+   "collection": "LJ Speech",
+   "speaker": "Linda Johnson",
+   "region": "美国英语",
+   "file": "wavs/LJ027-0122.wav",
+   "url": "https://keithito.com/LJ-Speech-Dataset/",
+   "credit": "Linda Johnson · Keith Ito / LJ Speech 1.1",
+   "original": "https://huggingface.co/datasets/flexthink/ljspeech/blob/main/wavs/LJ027-0122.wav",
+   "evidence": "https://www.isca-archive.org/speechprosody_2020/suni20_speechprosody.pdf#page=2",
+   "license": "Public domain",
+   "terms": "https://keithito.com/LJ-Speech-Dataset/",
+   "context": "… in a still more aggravated form",
+   "originalForm": "aggravated",
+   "batch": 4
+  },
+  "7410579611745": {
+   "entry": "boo",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_23385940.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_23.tar / en_train_23/common_voice_en_23385940.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_23.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    3834,
+    4150
+   ],
+   "note": "截自 boos，只保留词条读音 · 原句 3.834–4.150 秒",
+   "sha1": "bae544dda0d85b9ed0bceccd9297d366c92106c2",
+   "sentence": "He received a mixed reception of cheers and boos upon his return to Philadelphia.",
+   "originalForm": "boos",
+   "batch": 4
+  },
+  "7187620621673": {
+   "entry": "entail",
+   "source": "cv",
+   "collection": "Common Voice",
+   "accent": "uk",
+   "region": "英格兰 · 自报口音",
+   "dialect": "England English",
+   "speaker": "匿名志愿者",
+   "credit": "Mozilla Common Voice 22.0 · 英语志愿者",
+   "file": "common_voice_en_27669931.mp3",
+   "license": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "original": "audio/en/train/en_train_26.tar / en_train_26/common_voice_en_27669931.mp3",
+   "url": "https://huggingface.co/datasets/fsicoli/common_voice_22_0/blob/main/audio/en/train/en_train_26.tar",
+   "evidence": "https://huggingface.co/datasets/fsicoli/common_voice_22_0",
+   "cut": [
+    2092,
+    2601
+   ],
+   "note": "截自 entailed，只保留词条读音 · 原句 2.092–2.601 秒",
+   "sha1": "f90a622ecbeed4b16abc350e8f26f9be15c9c688",
+   "sentence": "His sudden banishment entailed great personal hardships.",
+   "originalForm": "entailed",
+   "batch": 4
+  },
+  "7733349019719": {
+   "entry": "maître d'hôtel",
+   "accent": "us",
+   "cut": [
+    5814,
+    6875
+   ],
+   "sha1": "234d3facd7e9a3f83fc4b13fe4a92ab7caf66513",
+   "note": "maître d’hôtel 的英语读法 · 原句 5.814–6.875 秒",
+   "source": "librispeech",
+   "collection": "LibriSpeech",
+   "speaker": "Nomenphile",
+   "region": "美音 · 口音推定",
+   "file": "404-132013-0004.flac",
+   "url": "https://www.openslr.org/12/",
+   "credit": "Nomenphile · LibriVox #404 · LibriSpeech © 2014 Vassil Panayotov",
+   "original": "train-other-500/404/132013/404-132013-0004.flac",
+   "work": "War and Peace, Book 01: 1805",
+   "evidence": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions",
+   "license": "CC BY 4.0",
+   "terms": "https://creativecommons.org/licenses/by/4.0/",
+   "accentTag": "American",
+   "accentMethod": "inferred",
+   "context": "… guests as a clever maitre d'hotel serves up as a …",
+   "batch": 4
   }
  },
  "lessons": {
@@ -25696,7 +28425,7 @@
    ],
    "13": [
     "blackboard",
-    null,
+    "7479105242690",
     "1344586"
    ],
    "14": [
@@ -25745,7 +28474,7 @@
    ],
    "3": [
     "lettuce",
-    null,
+    "7578507076009",
     "1780194"
    ],
    "4": [
@@ -25961,7 +28690,7 @@
    "0": [
     "greengrocer",
     "88676975",
-    null
+    "7307313853177"
    ]
   },
   "1-068": {
@@ -25974,7 +28703,7 @@
   "1-070": {
    "1": [
     "stationer",
-    null,
+    "7083682537262",
     "144143239"
    ],
    "2": [
@@ -26275,7 +29004,7 @@
    "0": [
     "exercise book",
     "179244566",
-    null
+    "7803280128568"
    ],
    "4": [
     "serve",
@@ -26439,7 +29168,7 @@
   "2-003": {
    "1": [
     "postcard",
-    null,
+    "7083560633204",
     "1780280"
    ],
    "7": [
@@ -26473,7 +29202,7 @@
   "2-005": {
    "5": [
     "spare part",
-    null,
+    "7436328431641",
     "155862271"
    ],
    "7": [
@@ -26683,7 +29412,7 @@
   "2-027": {
    "6": [
     "sleeping bag",
-    null,
+    "7136929609672",
     "143490496"
    ],
    "13": [
@@ -26754,7 +29483,7 @@
   "2-031": {
    "5": [
     "helper",
-    null,
+    "7321429449695",
     "114532570"
    ],
    "6": [
@@ -26923,7 +29652,7 @@
   "2-046": {
    "4": [
     "astonish",
-    null,
+    "7276068529056",
     "148268240"
    ],
    "10": [
@@ -26967,7 +29696,7 @@
    ],
    "4": [
     "nod",
-    null,
+    "7220862814158",
     "1212425"
    ],
    "8": [
@@ -26996,6 +29725,11 @@
     "gust",
     null,
     "8848592214315"
+   ],
+   "13": [
+    "save up",
+    null,
+    "7322380263980"
    ]
   },
   "2-050": {
@@ -27186,7 +29920,7 @@
    ],
    "6": [
     "astronaut",
-    null,
+    "7679660589048",
     "144090768"
    ],
    "9": [
@@ -27228,7 +29962,7 @@
    ],
    "12": [
     "blacken",
-    null,
+    "7869175638505",
     "1779936"
    ],
    "19": [
@@ -27259,6 +29993,11 @@
     "arrange",
     "205291008",
     "1779873"
+   ],
+   "2": [
+    "ventilate",
+    "7947552843718",
+    "7698937179922"
    ]
   },
   "2-065": {
@@ -27321,7 +30060,7 @@
    ],
    "6": [
     "rediscover",
-    null,
+    "7840268561289",
     "8300748104301"
    ]
   },
@@ -27372,7 +30111,7 @@
   "2-069": {
    "1": [
     "instruct",
-    null,
+    "7112664241899",
     "49889383"
    ],
    "5": [
@@ -27510,11 +30249,16 @@
    "9": [
     "thresh",
     "110649630",
-    null
+    "7112869354111"
    ],
    "2": [
     "announcer",
     "8754047725240",
+    null
+   ],
+   "11": [
+    "Signor",
+    "7713380703543",
     null
    ]
   },
@@ -27658,7 +30402,7 @@
    "4": [
     "water ski",
     "182095375",
-    null
+    "7864663060364"
    ],
    "5": [
     "buoy",
@@ -27674,7 +30418,7 @@
   "2-087": {
    "0": [
     "alibi",
-    null,
+    "7985147802734",
     "278880"
    ],
    "1": [
@@ -27735,13 +30479,13 @@
   "2-090": {
    "0": [
     "overfish",
-    null,
+    "7164295530463",
     "156491652"
    ],
    "2": [
     "terrify",
     "98049885",
-    null
+    "7527548792490"
    ],
    "3": [
     "diver",
@@ -27823,7 +30567,7 @@
   "2-094": {
    "0": [
     "instruct",
-    null,
+    "7112664241899",
     "49889383"
    ],
    "6": [
@@ -27980,7 +30724,7 @@
    ],
    "10": [
     "instruct",
-    null,
+    "7112664241899",
     "49889383"
    ],
    "11": [
@@ -28096,7 +30840,7 @@
    ],
    "16": [
     "St. Bernard",
-    null,
+    "7141563680620",
     "8329486422668"
    ]
   },
@@ -28142,7 +30886,7 @@
   "3-011": {
    "9": [
     "pounce",
-    null,
+    "7830113216521",
     "186945"
    ],
    "17": [
@@ -28220,7 +30964,7 @@
   "3-015": {
    "4": [
     "bounce",
-    null,
+    "7520982180023",
     "1161598"
    ],
    "11": [
@@ -28232,7 +30976,7 @@
   "3-016": {
    "3": [
     "accuse",
-    null,
+    "7306172384831",
     "1755095"
    ],
    "4": [
@@ -28333,7 +31077,7 @@
    ],
    "12": [
     "instruct",
-    null,
+    "7112664241899",
     "49889383"
    ]
   },
@@ -28445,6 +31189,11 @@
     "petrify",
     "89747852",
     "164416868"
+   ],
+   "15": [
+    "dangle",
+    "7635367731555",
+    "7029295995173"
    ]
   },
   "3-025": {
@@ -28561,7 +31310,7 @@
    ],
    "10": [
     "gesticulate",
-    null,
+    "7153648794076",
     "1524006"
    ],
    "13": [
@@ -28579,11 +31328,11 @@
    "5": [
     "pester",
     "100175624",
-    null
+    "7613753546222"
    ],
    "9": [
     "console",
-    null,
+    "7534074485022",
     "727451"
    ],
    "10": [
@@ -28593,7 +31342,7 @@
    ],
    "12": [
     "mumble",
-    null,
+    "7239686942740",
     "49895988"
    ],
    "15": [
@@ -28630,7 +31379,7 @@
    ],
    "14": [
     "astonish",
-    null,
+    "7276068529056",
     "148268240"
    ],
    "16": [
@@ -28653,7 +31402,7 @@
    "10": [
     "snob",
     "88680980",
-    null
+    "7878690121249"
    ],
    "13": [
     "dump",
@@ -28664,7 +31413,7 @@
   "3-032": {
    "5": [
     "scour",
-    null,
+    "7251209430217",
     "617694"
    ],
    "9": [
@@ -28740,7 +31489,7 @@
   "3-035": {
    "12": [
     "convert",
-    null,
+    "7034296557958",
     "1191212"
    ],
    "13": [
@@ -28750,7 +31499,7 @@
    ],
    "16": [
     "blacken",
-    null,
+    "7869175638505",
     "1779936"
    ],
    "17": [
@@ -28765,13 +31514,18 @@
    ],
    "14": [
     "muffle",
-    null,
+    "7229506723620",
     "8102239569403"
    ],
    "22": [
     "hand over",
     "8829049465951",
     "8968337055276"
+   ],
+   "8": [
+    "mete out",
+    "7428504981197",
+    "7808786413743"
    ]
   },
   "3-036": {
@@ -28840,11 +31594,11 @@
    "14": [
     "dawdle",
     "92971256",
-    null
+    "7228807055523"
    ],
    "15": [
     "chug",
-    null,
+    "7190983340617",
     "4106702"
    ],
    "23": [
@@ -28882,7 +31636,7 @@
    "7": [
     "bewilder",
     "88675066",
-    null
+    "7970317913479"
    ],
    "11": [
     "tusk",
@@ -28892,7 +31646,7 @@
    "12": [
     "nomad",
     "121081138",
-    null
+    "7651175595295"
    ],
    "13": [
     "correlate",
@@ -28912,7 +31666,7 @@
    "22": [
     "engrave",
     "98438874",
-    null
+    "7427925834076"
    ],
    "26": [
     "depict",
@@ -28943,7 +31697,7 @@
    ],
    "3": [
     "perturb",
-    null,
+    "7293724757447",
     "360992"
    ],
    "4": [
@@ -29000,7 +31754,7 @@
    ],
    "9": [
     "remonstrate",
-    null,
+    "7029525489483",
     "1637874"
    ],
    "12": [
@@ -29038,7 +31792,7 @@
    "8": [
     "glint",
     "116012765",
-    null
+    "7381583368044"
    ],
    "9": [
     "pasture",
@@ -29054,12 +31808,17 @@
     "tuck",
     "8576613904763",
     "464407"
+   ],
+   "4": [
+    "extol",
+    null,
+    "7186770963229"
    ]
   },
   "3-042": {
    "1": [
     "lure",
-    null,
+    "7618815704170",
     "1780201"
    ],
    "3": [
@@ -29090,7 +31849,7 @@
    "21": [
     "stalactite",
     "114776768",
-    null
+    "7771117986332"
    ],
    "23": [
     "glisten",
@@ -29152,7 +31911,7 @@
    "17": [
     "overbalance",
     "94709158",
-    null
+    "7428115421953"
    ],
    "18": [
     "clamp",
@@ -29188,7 +31947,7 @@
    ],
    "9": [
     "fumble",
-    null,
+    "7368264799442",
     "49895812"
    ],
    "13": [
@@ -29282,7 +32041,7 @@
    ],
    "18": [
     "chunk",
-    null,
+    "7722143479931",
     "461552"
    ],
    "19": [
@@ -29319,7 +32078,7 @@
    ],
    "4": [
     "pollute",
-    null,
+    "7024715001285",
     "50241403"
    ],
    "5": [
@@ -29367,17 +32126,17 @@
    "5": [
     "fresco",
     "80949197",
-    null
+    "7572124587815"
    ],
    "9": [
     "straggle",
     "89748862",
-    null
+    "7146012311677"
    ],
    "11": [
     "sardine",
     "89259906",
-    null
+    "7037878818347"
    ],
    "12": [
     "rag",
@@ -29397,7 +32156,7 @@
    "17": [
     "quicken",
     "94709417",
-    null
+    "7740190327499"
    ],
    "19": [
     "perch",
@@ -29486,7 +32245,7 @@
    "19": [
     "unsettle",
     "128663096",
-    null
+    "7736406771472"
    ],
    "20": [
     "taunt",
@@ -29495,7 +32254,7 @@
    ],
    "23": [
     "wane",
-    null,
+    "7529639392603",
     "424797"
    ],
    "24": [
@@ -29507,6 +32266,11 @@
     "hypnotize",
     "139400077",
     "128010373"
+   ],
+   "21": [
+    "jibe",
+    "7383375701065",
+    "7008332116373"
    ]
   },
   "3-051": {
@@ -29555,21 +32319,21 @@
    "16": [
     "freckle",
     "89012595",
-    null
+    "7125786097243"
    ],
    "19": [
     "concoction",
-    null,
+    "7325476233266",
     "144114943"
    ],
    "20": [
     "intoxicate",
     "89013259",
-    null
+    "7379264180688"
    ],
    "23": [
     "clutch",
-    null,
+    "7822528624440",
     "280478"
    ],
    "24": [
@@ -29633,7 +32397,7 @@
    ],
    "20": [
     "scurry",
-    null,
+    "7490272587148",
     "89616120"
    ],
    "21": [
@@ -29655,7 +32419,7 @@
    ],
    "11": [
     "blot",
-    null,
+    "7831405167890",
     "1784039"
    ],
    "18": [
@@ -29808,7 +32572,7 @@
    ],
    "19": [
     "strong-minded",
-    null,
+    "7276352927613",
     "8370567574175"
    ]
   },
@@ -29825,7 +32589,7 @@
    ],
    "7": [
     "puncture",
-    null,
+    "7229032501101",
     "1785238"
    ],
    "20": [
@@ -29896,12 +32660,12 @@
    ],
    "8": [
     "impoverish",
-    null,
+    "7128103214271",
     "116770828"
    ],
    "13": [
     "parishioner",
-    null,
+    "7540245648884",
     "144179360"
    ],
    "14": [
@@ -29943,7 +32707,7 @@
    "4": [
     "orgy",
     "106549479",
-    null
+    "7772577872627"
    ],
    "5": [
     "deduce",
@@ -30106,7 +32870,7 @@
    "7": [
     "penalize",
     "8233391738034",
-    null
+    "7202963054019"
    ]
   },
   "4-011": {
@@ -30166,7 +32930,7 @@
    ],
    "4": [
     "rotate",
-    null,
+    "7126116388636",
     "179864"
    ]
   },
@@ -30188,7 +32952,7 @@
    ],
    "14": [
     "fluctuation",
-    null,
+    "7155819838620",
     "114532550"
    ],
    "15": [
@@ -30203,7 +32967,7 @@
    ],
    "18": [
     "dust devil",
-    null,
+    "7057347527240",
     "138629594"
    ],
    "5": [
@@ -30272,7 +33036,7 @@
    ],
    "17": [
     "throng",
-    null,
+    "7766050768471",
     "2454344"
    ]
   },
@@ -30289,7 +33053,7 @@
    ],
    "7": [
     "burrow",
-    null,
+    "7837561105132",
     "278962"
    ],
    "11": [
@@ -30319,7 +33083,7 @@
    ],
    "20": [
     "domesticate",
-    null,
+    "7178704143173",
     "782483"
    ]
   },
@@ -30352,7 +33116,7 @@
    "11": [
     "intrigue",
     "88943345",
-    null
+    "7954280537813"
    ],
    "12": [
     "indignity",
@@ -30445,7 +33209,7 @@
    ],
    "10": [
     "concoct",
-    null,
+    "7199393001536",
     "114532897"
    ],
    "14": [
@@ -30460,7 +33224,7 @@
    ],
    "18": [
     "viper",
-    null,
+    "7835558460998",
     "50014410"
    ],
    "20": [
@@ -30471,14 +33235,14 @@
    "19": [
     "adder",
     "8372646916095",
-    null
+    "7222490871268"
    ]
   },
   "4-021": {
    "11": [
     "bewilder",
     "88675066",
-    null
+    "7970317913479"
    ],
    "13": [
     "taboo",
@@ -30522,7 +33286,7 @@
    "5": [
     "endow",
     "84371837",
-    null
+    "7923364787207"
    ],
    "8": [
     "partridge",
@@ -30565,7 +33329,7 @@
    ],
    "4": [
     "discredit",
-    null,
+    "7023469137882",
     "694074"
    ],
    "7": [
@@ -30640,7 +33404,7 @@
    "16": [
     "cherub",
     "81464676",
-    null
+    "7898539821471"
    ],
    "19": [
     "portray",
@@ -30654,7 +33418,7 @@
    ],
    "21": [
     "pennant",
-    null,
+    "7742702443372",
     "19196399"
    ],
    "24": [
@@ -30665,11 +33429,11 @@
    "25": [
     "freshen",
     "113611535",
-    null
+    "7216927648108"
    ],
    "30": [
     "heave",
-    null,
+    "7875438100248",
     "454029"
    ],
    "33": [
@@ -30706,7 +33470,7 @@
    ],
    "16": [
     "hasten",
-    null,
+    "7338283584570",
     "2651015"
    ],
    "13": [
@@ -30820,7 +33584,7 @@
    "11": [
     "potentiality",
     "157454434",
-    null
+    "7531766565570"
    ],
    "16": [
     "nebula",
@@ -30905,7 +33669,7 @@
   "4-035": {
    "4": [
     "accelerate",
-    null,
+    "7979185779040",
     "1755062"
    ],
    "11": [
@@ -31073,7 +33837,7 @@
    "22": [
     "blandishment",
     "80174995",
-    null
+    "7986925669413"
    ],
    "23": [
     "lash",
@@ -31089,6 +33853,11 @@
     "deprive",
     "110494365",
     "9324614621791"
+   ],
+   "9": [
+    "subservient",
+    "7249311957283",
+    null
    ]
   },
   "4-042": {
@@ -31119,8 +33888,18 @@
    ],
    "17": [
     "rotate",
-    null,
+    "7126116388636",
     "179864"
+   ],
+   "9": [
+    "bluebottle",
+    null,
+    "7465144152129"
+   ],
+   "22": [
+    "ninepin",
+    "7473328275060",
+    null
    ]
   },
   "4-043": {
@@ -31194,7 +33973,7 @@
    "25": [
     "envision",
     "97502472",
-    null
+    "7940633079168"
    ],
    "29": [
     "intelligible",
@@ -31230,7 +34009,7 @@
    ],
    "12": [
     "dispute",
-    null,
+    "7449981838795",
     "2100952"
    ],
    "13": [
@@ -31241,7 +34020,7 @@
    "15": [
     "envision",
     "97502472",
-    null
+    "7940633079168"
    ],
    "16": [
     "inhabitant",
@@ -31258,12 +34037,12 @@
    "10": [
     "vivify",
     "99410664",
-    null
+    "7579032610858"
    ],
    "11": [
     "aggravate",
     "81996965",
-    null
+    "7150487688797"
    ],
    "17": [
     "avenge",
@@ -31304,7 +34083,7 @@
    ],
    "12": [
     "entail",
-    null,
+    "7187620621673",
     "379069"
    ],
    "13": [
@@ -31336,6 +34115,16 @@
     "heath",
     "80065919",
     null
+   ],
+   "9": [
+    "boo",
+    "7410579611745",
+    null
+   ],
+   "32": [
+    "maître d'hôtel",
+    null,
+    "7733349019719"
    ]
   },
   "4-048": {
@@ -31453,6 +34242,20 @@
     "cut open",
     "8679159586645",
     "8736350049775"
+   ]
+  },
+  "1-074": {
+   "2": [
+    "thirstily",
+    null,
+    "7938724509924"
+   ]
+  },
+  "1-102": {
+   "7": [
+    "speak up",
+    "7308671981248",
+    null
    ]
   }
  }

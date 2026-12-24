@@ -164,7 +164,7 @@ function wordNote(i){
  if(!d)return '暂未找到可公开复用的'+['英音','美音'][state.accent]+'真人录音。'+(hasSound(i,1-state.accent)?'可切换到'+['美音','英音'][state.accent]+'试听。':'')+'全部播放时会跳过这个词。'
  if(d.collection){
   const region=d.evidence?sourceLink(d.evidence,d.region):esc(d.region)
-  const sentence=d.sentence?`<details><summary>查看录音原句与自报口音</summary><span lang="en">${esc(d.sentence)}<br>${esc(d.dialect)}</span></details>`:''
+  const sentence=d.sentence?`<details><summary>查看录音原句与自报口音</summary><span lang="en">${esc(d.sentence)}<br>${esc(d.dialect)}</span></details>`:d.context?`<details><summary>查看原句片段</summary><span lang="en">${esc(d.context)}</span></details>`:''
   return `真人原句切片 · ${region}<br>录音署名　${esc(d.credit)}<br>${sourceLink(d.url,d.collection)} · ${sourceLink(d.terms,d.license)}<br>${d.work?esc(d.work)+' · ':''}${esc(d.file)} · ${esc(d.note)}<br>截取并调整音量，转为 MP3，保留原许可。${sentence}`
  }
  const entry=d.source==='commons'?'':sourceLink('https://'+d.source+'.wiktionary.org/wiki/'+encodeURIComponent(d.entry)+(d.source==='fr'?'#Anglais':'#English'),d.source==='fr'?'维基词典法语版':'维基词典英语版')+' · '

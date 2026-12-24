@@ -54,10 +54,19 @@ function validSource(d){
   const us=labels[0]==='United States English'&&labels.slice(1).every(label=>['Midwestern','Low','Demure','Minnesotan','Southern','New York'].includes(label))
   const uk=labels.every(label=>['England English','Welsh English','Scottish English','British English','Northern Irish','Northern Irish English'].includes(label))
   if(!(d.accent==='uk'?uk:us)||!/^common_voice_en_\d+\.mp3$/.test(d.file))return false
-  if(!/^https:\/\/huggingface\.co\/datasets\/(?:fixie-ai|fsicoli)\/common_voice_17_0\//.test(d.url))return false
-  return d.terms==='https://creativecommons.org/publicdomain/zero/1.0/'&&d.evidence==='https://huggingface.co/datasets/fsicoli/common_voice_17_0'&&d.sentence&&d.original
+  if(!/^https:\/\/huggingface\.co\/datasets\/(?:fixie-ai\/common_voice_17_0|fsicoli\/common_voice_(?:17|22)_0)\//.test(d.url))return false
+  const version=d.url.includes('/common_voice_22_0/')?'22':'17'
+  if(version==='22'){
+   const part=d.url.match(/\/blob\/main\/audio\/en\/train\/(en_train_\d+)\.tar$/)?.[1]
+   if(!part||d.original!=='audio/en/train/'+part+'.tar / '+part+'/'+d.file)return false
+  }
+  return d.terms==='https://creativecommons.org/publicdomain/zero/1.0/'&&d.evidence==='https://huggingface.co/datasets/fsicoli/common_voice_'+version+'_0'&&d.sentence&&d.original
  }
- if(d.evidence&&!/^https:\/\/(?:wiki\.librivox\.org|tatoeba\.org|www\.isca-archive\.org)\//.test(d.evidence))return false
+ if(d.accentMethod==='inferred'){
+  if(d.source!=='librispeech'||d.evidence!=='https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions')return false
+  const labels=d.accent==='uk'?['English','Welsh','Scottish']:['American']
+  if(!labels.includes(d.accentTag)||!d.region?.includes('口音推定'))return false
+ }else if(d.evidence&&!/^https:\/\/(?:wiki\.librivox\.org|tatoeba\.org|www\.isca-archive\.org)\//.test(d.evidence))return false
  if(d.license==='Public domain')return d.terms===d.url
  return d.terms==='https://creativecommons.org/licenses/'+(d.license.includes('SA')?'by-sa':'by')+'/4.0/'
 }

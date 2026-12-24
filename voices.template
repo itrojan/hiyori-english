@@ -59,7 +59,7 @@ footer{margin-top:18px}
 <nav><a id="home" href="./?words=1">← 日和英语 · 单词</a><a download href="voice-gaps.tsv">下载缺词清单 ↓</a></nav>
 <h1>单词录音来源与缺词</h1>
 <p>教材原声优先。下表只列教材缺少词音的项目，每课的英音、美音分开统计。独立词音来自维基词典、Lingua Libre 和维基共享资源。原句切片来自开放语料库，保留自然语速和连读。本站截取原句中的词音并调整音量，统一转码为 MP3，逐条保留原许可。</p>
-<p>Common Voice 的英音和美音按志愿者自报口音归类，展开可查看英文原句与口音标签。找不到匹配录音时显示「待补录」，连续播放时自动跳过。</p>
+<p>Common Voice 按志愿者自报口音归类。部分 LibriSpeech 录音标有「口音推定」，依据语料库的自动标签和录音特征判断，可能有误。取自复数或动词变化形式的片段会注明原词形。找不到匹配录音时显示「待补录」，连续播放时自动跳过。</p>
 <div class="stats" id="stats"></div>
 <p id="update"></p>
 <div class="toolbar">
@@ -81,7 +81,7 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const link=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`
 const accents=['英音','美音'],books=['第一册','第二册','第三册','第四册']
 const wordKey=([v,l,w])=>JSON.stringify([v,l,w])
-const recent=id=>files[id]?.batch===3
+const recent=id=>files[id]?.batch===4
 function bothMissing(previous){
  const masks=new Map()
  for(const row of coverage){
@@ -127,7 +127,7 @@ function render(n){
   const [v,l,w,i,id]=row,d=files[id]
   if((b&&+b!==v)||(a&&+a!==i))return false
   if(s==='silent'&&!silent.has(wordKey(row))||s==='new'&&!recent(id)||s==='clips'&&!d?.collection||s==='added'&&!id||s==='missing'&&id)return false
-  return !q||[w,d?.credit,d?.collection,d?.file].some(x=>x?.toLowerCase().includes(q))
+  return !q||[w,d?.credit,d?.collection,d?.file,d?.region,d?.note].some(x=>x?.toLowerCase().includes(q))
  })
  if(s==='new')rows.sort((a,b)=>Number(prior.has(wordKey(b)))-Number(prior.has(wordKey(a))))
  const size=40,max=Math.max(1,Math.ceil(rows.length/size))
@@ -142,7 +142,7 @@ function render(n){
   if(!d)return `<article>${left}<span class="gap">待补录</span><div>${link('https://dictionary.cambridge.org/search/english-chinese-simplified/direct/?q='+encodeURIComponent(w),'查阅剑桥词典')}</div></article>`
   if(d.collection){
    const area=d.evidence?link(d.evidence,d.region):esc(d.region)
-   const sentence=d.sentence?`<details><summary>原句与口音</summary><p lang="en">${esc(d.sentence)}</p><small>${esc(d.dialect)}</small></details>`:''
+   const sentence=d.sentence?`<details><summary>原句与口音</summary><p lang="en">${esc(d.sentence)}</p><small>${esc(d.dialect)}</small></details>`:d.context?`<details><summary>原句片段</summary><p lang="en">${esc(d.context)}</p></details>`:''
    return `<article>${left}<button data-file="${id}" aria-label="试听 ${esc(w)} ${accents[i]}" aria-pressed="false">▶ 试听</button><div>${link(d.url,d.collection)} · ${area}<br><small>${esc(d.credit)} · ${link(d.terms,d.license)}<br>${d.work?esc(d.work)+' · ':''}${esc(d.file)} · ${esc(d.note)}</small>${sentence}</div></article>`
   }
   const source=d.source==='commons'?(d.file.startsWith('LL-')?'Lingua Libre':'维基共享资源'):link('https://'+d.source+'.wiktionary.org/wiki/'+encodeURIComponent(d.entry)+(d.source==='en'?'#English':'#Anglais'),d.source==='en'?'维基词典英语版':'维基词典法语版')
