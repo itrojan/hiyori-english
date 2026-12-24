@@ -74,7 +74,7 @@ function endDeck(d){
 function cardPage(){
  if(!card)card={list:shuffle(wordList()),num:0,ok:0}
  const o=card.list[card.num]
- return deckTop(card)+(!o?endDeck(card):`<div class="sheet stage"><button class="flip" data-do="flip"><span class="hint">${card.back?'词义与用法':'回想词义，点击翻面'}</span><strong>${esc(card.back?o.w[3]:o.w[0])}</strong><span class="ipa">${esc(card.back?o.w[4]||o.w[0]:'/'+phonetic(o.w)+'/')}</span></button>${speak('sample',o.w[0])}<div class="actions">${btn('mark:0','还不熟','outline')}${btn('mark:1','记住了','primary')}</div></div>`)
+ return deckTop(card)+(!o?endDeck(card):`<div class="sheet stage"><button class="flip" data-do="flip"><span class="hint">${card.back?'词义与用法':'回想词义，点击翻面'}</span><strong>${esc(card.back?o.w[3]:o.w[0])}</strong><span class="ipa">${esc(card.back?o.w[4]||o.w[0]:'/'+phonetic(o.w)+'/')}</span></button><div class="actions">${speak('sample',o.w[0])}${recordingSelector('单词发音口音')}</div><div class="actions">${btn('mark:0','还不熟','outline')}${btn('mark:1','记住了','primary')}</div></div>`)
 }
 function quizPage(){
  if(!quiz)quiz={list:shuffle(wordList()),num:0,ok:0}
@@ -82,7 +82,7 @@ function quizPage(){
  if(!o)return deckTop(quiz)+endDeck(quiz)
  if(!quiz.options)quiz.options=shuffle([...new Set([o.w[3],...shuffle(C().w).map(w=>w[3])])].slice(0,4))
  const answered=quiz.choice!=null
- return deckTop(quiz)+`<div class="sheet stage"><div class="hint">选择正确的中文释义</div><h2>${esc(o.w[0])} ${speak('sample',o.w[0])}</h2><div class="options">${quiz.options.map((s,i)=>btn('quiz:'+i,esc(s),'outline '+(answered?s===o.w[3]?'correct':i===quiz.choice?'incorrect':'':''))).join('')}</div>${answered?`<p>${quiz.options[quiz.choice]===o.w[3]?'回答正确，已记录掌握':'已加入错题，绿色为正确答案'}</p>${btn('nextQuiz',quiz.num+1===quiz.list.length?'查看结果':'下一题','primary')}`:''}</div>`
+ return deckTop(quiz)+`<div class="sheet stage"><div class="hint">选择正确的中文释义</div><h2>${esc(o.w[0])} ${speak('sample',o.w[0])}</h2><div class="actions">${recordingSelector('单词发音口音')}</div><div class="options">${quiz.options.map((s,i)=>btn('quiz:'+i,esc(s),'outline '+(answered?s===o.w[3]?'correct':i===quiz.choice?'incorrect':'':''))).join('')}</div>${answered?`<p>${quiz.options[quiz.choice]===o.w[3]?'回答正确，已记录掌握':'已加入错题，绿色为正确答案'}</p>${btn('nextQuiz',quiz.num+1===quiz.list.length?'查看结果':'下一题','primary')}`:''}</div>`
 }
 function studyAction(a,i){
  switch(a){

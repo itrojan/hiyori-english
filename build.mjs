@@ -28,8 +28,34 @@ for(const [v,book] of books.entries()){
  }
 }
 if(idx!==tracks.length)throw Error('Unexpected track count')
+const clippings=read('wordclips.json'),lessons=JSON.parse(clippings)
+if(Object.keys(lessons).length!==books.flat().length)throw Error('Word lesson count')
+for(const [v,book] of books.entries())for(const [l,lesson] of book.entries()){
+ const id=(v+1)+'-'+String(l+1).padStart(3,'0'),rows=lessons[id]
+ if(!Array.isArray(rows)||rows.length!==lesson.w.length)throw Error('Word count '+id)
+ const last=[0,0]
+ lesson.wordAudio=rows.map(([word,uk,us,reference],i)=>{
+  if(word!==lesson.w[i][0])throw Error('Word order '+id+' '+i)
+  for(const [accent,clip] of [uk,us].entries()){
+   if(!clip)continue
+   const [start,stop,volume,num,sentence,from,to]=clip
+   const source=books[volume-1]?.[num-1]?.reading
+   const raw=accent===0?source?.uk:source
+   if(!raw||sentence!==-1&&!source.lines[sentence]||clip.length!==7||clip.some((t,j)=>!Number.isInteger(t)||t<(j===4?-1:0))||
+      stop<=start||start<last[accent]||from>=to||to>Math.ceil(raw.duration*1000)||
+      from<1000*(sentence<0?0:accent===0?raw.times[sentence]:source.lines[sentence][2])-100||
+      to>1000*((accent===0?raw.times[sentence+1]:source.lines[sentence+1]?.[2])??raw.end)+100)throw Error('Bad clip '+id+' '+word)
+   last[accent]=stop
+  }
+  if(reference&&!books[reference[0]-1]?.[reference[1]-1]?.reading?.lines[reference[2]])throw Error('Bad word source '+id)
+  return [uk,us,reference||null]
+ })
+ for(const [a,centis] of last.entries()){
+  if(centis&&statSync('audio/words/'+['uk','us'][a]+'-'+id+'.mp3').size<centis*80)throw Error('Short word track '+id)
+ }
+}
 const js=['app','study','library','media','controls'].map(f=>read(f+'.js')).join('\n;\n')
-const version=createHash('sha256').update(raw+readings+british+js+read('account.js')+read('bootstrap.js')).digest('hex').slice(0,10)
+const version=createHash('sha256').update(raw+readings+british+clippings+js+read('account.js')+read('bootstrap.js')).digest('hex').slice(0,10)
 const json=obj=>JSON.stringify(obj).replaceAll('<','\\u003c')
 function dict(tbl,rows){
  const words=new Set(rows.flatMap(c=>[...c.w.map(w=>w[0].toLowerCase()),...[...c.text,...(c.reading?.lines||[])].flatMap(([s])=>s.toLowerCase().replaceAll('’',"'").match(/[a-z]+(?:'[a-z]+)?/g)||[])]))
@@ -50,7 +76,8 @@ const prelude='const release='+json(version)+',books='+json(boot)+',ipa='+json(d
 writeFileSync('index.html',html(read('style.css'),script(prelude)+script(js)+script(read('cloud.js'))+script(read('bootstrap.js'))))
 if(process.argv.includes('--offline')){
  const uri=f=>'data:image/svg+xml;base64,'+Buffer.from(read(f)).toString('base64')
- const page=html(read('style.css').replace('url(london.svg)','url('+uri('london.svg')+')')+'\n.accountBtn{display:none!important}',script(raw)+script(js))
+ const attachWords='if(window.HIYORI_LOCAL_BOOKS){const audioMap='+json(books.map(b=>b.map(l=>l.wordAudio)))+';books.forEach((b,v)=>b.forEach((l,i)=>l.wordAudio=audioMap[v][i]))}'
+ const page=html(read('style.css').replace('url(london.svg)','url('+uri('london.svg')+')')+'\n.accountBtn{display:none!important}',script(raw+';'+attachWords)+script(js))
  writeFileSync('../日和英语-四册离线版.html',page.replace('href="icon.svg"','href="'+uri('icon.svg')+'"'))
 }
 console.log(version)

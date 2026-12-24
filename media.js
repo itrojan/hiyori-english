@@ -75,10 +75,36 @@ function start(items,i=0,options){
  $$('audio').forEach(el=>el.pause())
  queue=items;at=i;playItem(options)
 }
+function wordReading([v,l]){
+ return books[v-1][l-1]?.reading||library.get(packKey(v-1,l-1))
+}
+function wordEntry(i){
+ const item={s:C().w[i][0],tag:'w'+i,word:i,dual:true}
+ const clip=wordClip(i)
+ if(!clip)return item
+ const code=volume+1+'-'+String(state.id+1).padStart(3,'0')
+ const src='audio/words/'+(state.accent?'us-':'uk-')+code+'.mp3'
+ return {...item,src,t:clip[0]/100,end:clip[1]/100,caption:sourceCaption(sourceOf(clip))}
+}
+function sentenceForWord(ref,i){
+ const track=wordReading(ref),n=ref[2],audio=state.accent?track:track?.uk
+ if(!audio?.audio||n>=0&&!track.lines[n])return null
+ const stamp=j=>state.accent?track.lines[j]?.[2]:track.uk.times[j]
+ const intro=n===-1
+ return {s:intro?books[ref[0]-1][ref[1]-1].en:track.lines[n][0],tag:'w'+i,ref,lexeme:i,
+  src:audio.audio,t:intro?0:stamp(n),end:stamp(n+1)??audio.end,dual:true,caption:intro?'教材开场':'教材原句'}
+}
+function playContext(i){
+ const ref=sourceOf(wordClip(i))||C().wordAudio?.[i]?.[2]||sourceOf(wordClip(i,1-state.accent))
+ const entry=ref&&sentenceForWord(ref,i)
+ if(!entry)return toast('原句尚未载入，请稍后重试')
+ closePanel()
+ start([entry])
+}
 function playAll(tag,index,options){
  if(state.tab===0||tag==='word'){
-  const items=wordList().map(({w,i})=>({s:w[0],tag:'w'+i}))
-  start(items,Math.max(0,items.findIndex(o=>o.tag==='w'+index)));return
+  const items=tag==='word'?[wordEntry(index)]:wordList().map(({i})=>wordEntry(i))
+  return start(items,0,options)
  }
  const m=local()
  if(m?.on&&m.audio&&!usingLocal()&&!tag)return start([{s:'本机录音',src:m.audio,t:0}])
@@ -89,13 +115,18 @@ function fullTrack(options){
  const m=local()
  start([{s:'完整录音',src:m.audio,dual:m.dual,t:0,follow:usingLocal()&&m.lines.every(a=>a[2]!=null)?m.lines:null}],0,options)
 }
-function recordingSelector(){
- return `<div role="group" aria-label="课文录音口音" class="voiceToggle">${['英音','美音'].map((s,i)=>`<button type="button" data-do="voice:${i}" aria-pressed="${state.accent===i}">${s}</button>`).join('')}</div>`
+function recordingSelector(label='课文录音口音'){
+ return `<div role="group" aria-label="${label}" class="voiceToggle">${['英音','美音'].map((s,i)=>`<button type="button" data-do="voice:${i}" aria-pressed="${state.accent===i}">${s}</button>`).join('')}</div>`
 }
 function resumeRecording(){
  const item=queue[at]
  if(!item?.dual)return
  const options={hold:paused}
+ if(item.word!=null)return start(queue.map(o=>wordEntry(o.word)),at,options)
+ if(item.ref){
+  const entry=sentenceForWord(item.ref,item.lexeme)
+  return entry?start([entry],0,options):stop()
+ }
  if(item.follow){
   const index=item.index??-1
   options.seek=index<0?0:local().lines[index][2]
@@ -112,6 +143,7 @@ function setAccent(i){
  // Keep the catalog scroll position when comparing the same sentence.
  paintContent()
  if(panel.open&&panel.className==='settings')settings()
+ if(panel.open&&panel.className==='wordDetail')detail(Number(panel.querySelector('[data-lexeme]').dataset.lexeme))
 }
 function followLine(entry,time){
  if(!entry.follow)return
@@ -125,13 +157,14 @@ function followLine(entry,time){
 }
 function playerCaption(){
  const item=queue[at]
+ if(item.word!=null||item.ref)return (queue.length>1?(at+1)+' / '+queue.length+' · ':'')+(item.caption||'设备朗读')
  return item.follow?'完整录音':(at+1)+' / '+queue.length+' · '+(item.src?'配套录音':accents[state.accent]+'合成朗读')
 }
 function playerBar(){
  if(!queue.length)return
  player.hidden=false
  const slider=player.querySelector('input[type=range]')
- player.innerHTML=`<div class="playingTitle"><div class="playerInfo"><small>${playerCaption()}</small>${queue[at].dual?recordingSelector():''}</div><b>${esc(blind||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
+ player.innerHTML=`<div class="playingTitle"><div class="playerInfo"><small>${playerCaption()}</small>${queue[at].dual?recordingSelector(queue[at].word!=null?'单词发音口音':'课文录音口音'):''}</div><b>${esc(blind||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
  <div class="transport">${ib('prev','prev','上一条')+ib('pause',paused?'play':'pause',paused?'继续':'暂停','playPause',17)+ib('next','next','下一条')}</div>
  <div class="playTools">${mode()}${speed()}${ib('stop','close','停止播放')}</div>`
  if(slider&&clipAudio)$('.playingTitle').append(slider)
@@ -139,13 +172,25 @@ function playerBar(){
 function playItem({hold=false,seek:jumpTo}={}){
  const entry=queue[at];if(!entry)return stop()
  const token=++run;paused=hold;clearTimeout(nextTimer)
- if(speech)window.speechSynthesis.cancel()
+ if(speech){window.speechSynthesis.cancel();speech=null}
  const source=seekableFiles.get(entry.src)||entry.src
  const reuse=clipAudio&&source&&clipAudio.getAttribute('src')===source?clipAudio:null
  if(clipAudio){clearInterval(clipAudio.poll);clipAudio.pause();clipAudio=null}
  playerBar();highlight(true)
  let ended=false
- const fail=()=>{if(token!==run)return;stop();toast(entry.src?(entry.src.startsWith('audio/')&&publicReadings?'录音暂时无法加载，请检查网络后重试':'无法播放，请检查本机录音或重新导入教材包'):'未能朗读，请检查设备的英语语音或切换口音重试')}
+ const fail=()=>{
+  if(token!==run||ended)return
+  if(entry.word!=null&&entry.src){
+   if(clipAudio){clearInterval(clipAudio.poll);clipAudio.pause();clipAudio=null}
+   queue[at]={s:entry.s,word:entry.word,tag:entry.tag,dual:true}
+   toast('原声加载失败，改用设备朗读')
+   return playItem({hold:paused})
+  }
+  if(entry.word!=null&&state.mode===0&&at<queue.length-1){
+   toast('设备无法朗读此词，已跳过')
+   return complete()
+  }
+  stop();toast(entry.src?(entry.src.startsWith('audio/')&&publicReadings?'录音暂时无法加载，请检查网络后重试':'无法播放，请检查本机录音或重新导入教材包'):'未能朗读，请检查设备的英语语音或切换口音重试')}
  const complete=()=>{
   if(token!==run||ended||paused)return
   ended=true
@@ -194,15 +239,18 @@ function playItem({hold=false,seek:jumpTo}={}){
   }
   entry.index=null;audio.jump(jumpTo??entry.t)
   seek.oninput=()=>{if(audio.duration)audio.jump(entry.t+seek.value/1000*((entry.end||audio.duration)-entry.t))}
-  audio.poll=setInterval(()=>{if(token!==run||paused||pending!=null)return
+  const tick=()=>{if(token!==run||paused||ended||pending!=null)return
    followLine(entry,audio.currentTime)
    if(audio.currentTime>=entry.end){audio.pause();clearInterval(audio.poll);complete()}
    progress(audio.currentTime)
-  },40)
+  }
+  audio.ontimeupdate=tick
+  audio.poll=setInterval(tick,entry.word==null?40:15)
   if(hold)audio.preload='auto'
   else if(!fetching)play()
   return
  }
+ if(hold)return
  if(!window.speechSynthesis)return fail()
  const synth=window.speechSynthesis,lang=state.accent?'en-US':'en-GB'
  const str=entry.s.replace(/…/g,'').replace(/\bsth\b/gi,'something').replace(/\bsb\b/gi,'somebody')

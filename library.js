@@ -191,5 +191,6 @@ async function initLibrary(){
   finally{libraryBusy=false}
   if($('#packStatus')&&panel.open)materials()
  }
- if(shortcut){if(library.size||publicReadings)useLibrary();else materials()}
+ if(/(?:[?&])words=1(?:&|$)/.test(window.location?.search))go(volume,state.id,0)
+ else if(shortcut){if(library.size||publicReadings)useLibrary();else materials()}
 }
