@@ -39,7 +39,8 @@ const keys=books.map((_,v)=>'english.v1.'+v)
 const prefKeys=['speed','gap','mode','hide','large','showIPA','accent']
 const indexBook=(b,v)=>b.flatMap((c,l)=>c.w.map((w,i)=>({v,l,w,i,key:l+'-'+i})))
 const bookWords=books.map(indexBook)
-function newState(){return {id:0,tab:0,favs:[],known:[],wrong:[],done:[],work:{},speed:1,gap:.65,mode:0,hide:false,large:false,showIPA:false,accent:0}}
+const publicReadings=!!books[0][0].reading,initialTab=publicReadings?1:0
+function newState(){return {id:0,tab:initialTab,favs:[],known:[],wrong:[],done:[],work:{},speed:1,gap:.65,mode:0,hide:false,large:false,showIPA:false,accent:0}}
 function loadJSON(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 function cleanWork(obj){return Object.fromEntries(Object.entries(obj||{}).filter(([k,v])=>/^\d{1,3}-(?:[a-z]+)-\d{1,3}$/.test(k)&&typeof v==='string'&&v.length<600))}
 function validVolume(v){return Number.isInteger(v)&&books[v]?v:0}
@@ -94,7 +95,7 @@ function catalog(){
 }
 function courseHead(){
  const c=C()
- $('#banner').innerHTML=`<div class="title"><div class="tag"><b>第 ${pad(state.id+1)} 课</b> <span>${titles[volume]} · ${names[volume]}</span></div><h1 lang="en" class="${c.en.length>22?'long':''}">${esc(c.en)}</h1><div class="translation">${esc(c.zh)}${speak('title',c.en)}</div></div>`+btn('materials',icon('book',16)+(library.size?'四册教材':'我的教材'),'material')
+ $('#banner').innerHTML=`<div class="title"><div class="tag"><b>第 ${pad(state.id+1)} 课</b> <span>${titles[volume]} · ${names[volume]}</span></div><h1 lang="en" class="${c.en.length>22?'long':''}">${esc(c.en)}</h1><div class="translation">${esc(c.zh)}${speak('title',c.en)}</div></div>`+btn('materials',icon('book',16)+(library.size?'四册教材':publicReadings?'教材设置':'我的教材'),'material')
  $('#tabs').innerHTML=tabs.map((t,i)=>btn('tab:'+i,icon(symbols[i],18)+t+(i<3?'<small>'+[c.w,lines(),c.g][i].length+'</small>':''),'tab '+(state.tab===i?'active':''))).join('')+btn('done',icon('done',17)+(has('done',state.id)?'已学完':'标记学完'),'finish '+(has('done',state.id)?'green':''))
 }
 function render(){
@@ -111,7 +112,7 @@ function render(){
 function paintContent(){$('#content').innerHTML=[wordPage,textPage,grammarPage,exercisePage,cardPage,quizPage][state.tab]();highlight()}
 function showCurrent(){const el=$('#catalog .selected');if(el)$('#catalog').scrollTop=Math.max(0,el.offsetTop-115)}
 function switchBook(v){
- const keepReading=library.size&&state.tab===1
+ const keepReading=(publicReadings||library.size)&&state.tab===1
  go(v,states[v].id,keepReading?1:states[v].tab)
 }
 function go(v,l,t,target){

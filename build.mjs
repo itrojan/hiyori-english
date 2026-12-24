@@ -1,5 +1,5 @@
 
-import {readFileSync,writeFileSync} from 'node:fs'
+import {readFileSync,writeFileSync,statSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {runInNewContext} from 'node:vm'
 import {chdir} from 'node:process'
@@ -8,11 +8,23 @@ chdir(fileURLToPath(new URL('.',import.meta.url)))
 const read=f=>readFileSync(f,'utf8')
 const raw=read('course.js')
 const {books,ipa,american}=runInNewContext(raw+';({books,ipa,american})')
+const readings=read('reading.json')
+const tracks=JSON.parse(readings).tracks
+let idx=0
+for(const [v,book] of books.entries()){
+ for(let l=0;l<book.length;l+=v===0?2:1){
+  const track=tracks[idx++]
+  const audio='audio/'+(v+1)+'-'+String(l+1).padStart(3,'0')+'.mp3'
+  if(track?.v!==v||track?.l!==l||!track.lines.length||statSync(audio).size<1024)throw Error('Missing track '+audio)
+  book[l].reading={audio,lines:track.lines,duration:track.duration,end:track.end,packed:true,online:true}
+ }
+}
+if(idx!==tracks.length)throw Error('Unexpected track count')
 const js=['app','study','library','media','controls'].map(f=>read(f+'.js')).join('\n;\n')
-const version=createHash('sha256').update(raw+js+read('account.js')+read('bootstrap.js')).digest('hex').slice(0,10)
+const version=createHash('sha256').update(raw+readings+js+read('account.js')+read('bootstrap.js')).digest('hex').slice(0,10)
 const json=obj=>JSON.stringify(obj).replaceAll('<','\\u003c')
 function dict(tbl,rows){
- const words=new Set(rows.flatMap(c=>[...c.w.map(w=>w[0].toLowerCase()),...c.text.flatMap(([s])=>s.toLowerCase().replaceAll('’',"'").match(/[a-z]+(?:'[a-z]+)?/g)||[])]))
+ const words=new Set(rows.flatMap(c=>[...c.w.map(w=>w[0].toLowerCase()),...[...c.text,...(c.reading?.lines||[])].flatMap(([s])=>s.toLowerCase().replaceAll('’',"'").match(/[a-z]+(?:'[a-z]+)?/g)||[])]))
  return Object.fromEntries([...words].filter(w=>typeof tbl[w]==='string').map(w=>[w,tbl[w]]))
 }
 const first=books.map(b=>b[0])

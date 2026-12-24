@@ -10,7 +10,7 @@ function search(){
   books.forEach((book,v)=>book.forEach((c,l)=>{
    if(!q&&v!==volume)return
    const match=(...parts)=>parts.join(' ').toLowerCase().includes(q)
-   if(!q||match(c.zh,c.en)||Number(q)===l+1)add(v,l,0,'lesson',0,c.en,c.zh)
+   if(!q||match(c.zh,c.en)||Number(q)===l+1)add(v,l,(publicReadings||library.size)?1:0,'lesson',0,c.en,c.zh)
    if(!q)return
    c.w.forEach(([w,,,m],i)=>{if(match(w,m))add(v,l,0,'word',i,w,m)})
    if(v!==0||l%2===0)packed(v,l)?.lines.forEach(([s,z],i)=>{if(match(s,z))add(v,l,1,'book',i,s,z)})
@@ -35,7 +35,7 @@ function settings(){
  modal('学习设置',`<div class="setting">朗读口音 ${accent()}</div><div class="setting">语速 ${speed()}</div><div class="setting">跟读间隔 ${choices('gap',gaps.map(x=>x+' 秒'),gaps.indexOf(state.gap),'跟读间隔')}</div><div class="setting">播放方式 ${mode()}</div><div class="setting">字体大小 ${choices('large',['标准','大号'],Number(state.large),'字体大小')}</div>
  <p>点读有时间戳的教材时播放配套录音。其他朗读使用设备提供的合成语音，实际口音取决于已安装的声音。空格键可暂停或继续。音标为词典读音，部分词仅有一种音标。</p>
  <div class="inline">${btn('backup','导出进度','outline')}${btn('restore','导入进度','outline')}${btn('stats','学习统计','outline')}</div>
- <p>配套学习站按四册编排，收录分课词汇、学习笔记及双语仿写。请用「我的教材」打开个人课文与录音。<a href="https://github.com/itrojan/hiyori-english#readme" target="_blank" rel="noopener">来源与使用说明 ↗</a></p><a href="https://ja.tabsix.com" target="_blank" rel="noopener">日和日语 ↗</a>`,'settings')
+ <p>${publicReadings?'四册提供双语课文及美音录音。录音口音固定，口音设置适用于合成朗读。':'可在「我的教材」中打开课文和录音。'}<a href="https://github.com/itrojan/hiyori-english#readme" target="_blank" rel="noopener">来源与使用说明 ↗</a></p><a href="https://ja.tabsix.com" target="_blank" rel="noopener">日和日语 ↗</a>`,'settings')
 }
 function backup(){
  const link=document.createElement('a')
@@ -97,7 +97,8 @@ document.addEventListener('click',e=>{
  case 'hide':state.hide=!state.hide;save();return paintContent()
  case 'reveal':el.classList.toggle('masked');return
  case 'search':return search()
- case 'hit':scope=filter=0;if(type==='book')return useLibrary(i,Number(y),'sent-'+idx)
+ case 'hit':scope=filter=0;if(type==='lesson'&&z==='1')return useLibrary(i,Number(y))
+  if(type==='book')return useLibrary(i,Number(y),'sent-'+idx)
   if(type==='sent'){packOn=false;const m=resources.get(i+'-'+y);if(m)m.on=false}
   return go(i,Number(y),Number(z),type==='phrases'?type:type+'-'+idx)
  case 'favorites':return collection()

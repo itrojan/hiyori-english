@@ -5,7 +5,7 @@ const library=new Map()
 let libraryMode='',libraryBusy=false,packOn=true
 const packKey=(v,l)=>v+'-'+(v===0?l-l%2:l)
 const packPath=(v,l)=>'audio/'+(v+1)+'-'+String(l+1).padStart(3,'0')+'.mp3'
-const packed=(v=volume,l=state.id)=>library.get(packKey(v,l))
+const packed=(v=volume,l=state.id)=>library.get(packKey(v,l))||books[v][v===0?l-l%2:l]?.reading
 const packFormat='hiyori.nce.1'
 function verifyPack(data){
  if(data?.format!==packFormat||!Array.isArray(data.tracks)||data.tracks.length!==276)throw Error('format')
@@ -101,6 +101,11 @@ function useLibrary(v=volume,l=state.id,target){
 function libraryPanel(){
  if(libraryBusy)return '<p id="packStatus" role="status">正在检查教材…</p>'
  const folder=libraryMode==='folder',ready=library.size>0
+ if(publicReadings&&!ready)return `<div class="packBox"><b>新概念英语 · 全四册</b>
+ <p>已配好 276 段美音录音，第一册相邻两课共用一段。点「完整录音」从课号开始听，点句旁喇叭从这一句起播。</p>
+ <div class="inline">${btn('readPack',icon('play',14)+'听读本课','primary')}${btn('pickPack','导入本机 ZIP','outline')}</div>
+ <input type="file" id="packFile" hidden accept=".zip,application/zip">
+ <p class="fine">在线听读无需导入。可选用日和英语四册 ZIP 替代在线录音，材料仅保存在当前浏览器中。</p></div>`
  const note=folder?'已从本机文件夹载入，请将网页和 audio 文件夹保存在一起。':
   libraryMode==='session'?'浏览器无法保存材料。本次可用，关闭后需重新导入。':
   '保存在当前浏览器，不上传，也不随账号同步。同一浏览器中的其他账号也能使用。清除网站数据或更换设备后需重新导入。'
@@ -169,5 +174,5 @@ async function initLibrary(){
   finally{libraryBusy=false}
   if($('#packStatus')&&panel.open)materials()
  }
- if(shortcut){if(library.size)useLibrary();else materials()}
+ if(shortcut){if(library.size||publicReadings)useLibrary();else materials()}
 }

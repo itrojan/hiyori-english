@@ -64,11 +64,15 @@ function followLine(entry,time){
  if(title)title.textContent=blind?'盲听中':entry.s
  highlight(true)
 }
+function playerCaption(){
+ const item=queue[at]
+ return item.follow?'完整录音':(at+1)+' / '+queue.length+' · '+(item.src?'配套录音':accents[state.accent]+'合成朗读')
+}
 function playerBar(){
  if(!queue.length)return
  player.hidden=false
  const slider=player.querySelector('input[type=range]')
- player.innerHTML=`<div class="playingTitle"><small>${queue[at].follow?'完整录音':(at+1)+' / '+queue.length+' · '+(queue[at].src?'配套录音':accents[state.accent]+'合成朗读')}</small><b>${esc(blind||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
+ player.innerHTML=`<div class="playingTitle"><small>${playerCaption()}</small><b>${esc(blind||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
  <div class="transport">${ib('prev','prev','上一条')+ib('pause',paused?'play':'pause',paused?'继续':'暂停','playPause',17)+ib('next','next','下一条')}</div>
  <div class="playTools">${mode()}${speed()}${ib('stop','close','停止播放')}</div>`
  if(slider&&clipAudio)$('.playingTitle').append(slider)
@@ -77,10 +81,11 @@ function playItem(){
  const entry=queue[at];if(!entry)return stop()
  const token=++run;paused=false;clearTimeout(nextTimer)
  if(speech)window.speechSynthesis.cancel()
+ const reuse=clipAudio&&entry.src&&clipAudio.getAttribute('src')===entry.src?clipAudio:null
  if(clipAudio){clearInterval(clipAudio.poll);clipAudio.pause();clipAudio=null}
  playerBar();highlight(true)
  let ended=false
- const fail=()=>{if(token!==run)return;stop();toast(entry.src?'无法播放，请检查本机录音或重新导入教材包':'未能朗读，请检查设备的英语语音或切换口音重试')}
+ const fail=()=>{if(token!==run)return;stop();toast(entry.src?(entry.src.startsWith('audio/')&&publicReadings?'录音暂时无法加载，请检查网络后重试':'无法播放，请检查本机录音或重新导入教材包'):'未能朗读，请检查设备的英语语音或切换口音重试')}
  const complete=()=>{
   if(token!==run||ended||paused)return
   ended=true
@@ -89,7 +94,14 @@ function playItem(){
   nextTimer=setTimeout(()=>{if(token!==run||paused)return;advance(1,true)},state.gap*1000)
  }
  if(entry.src){
-  const audio=clipAudio=new Audio(entry.src)
+  const audio=clipAudio=reuse||new Audio(entry.src)
+  audio.inGap=false
+  const buffering=loading=>{
+   if(token===run&&!ended&&!paused)$('.playingTitle small').textContent=loading?'录音加载中…':playerCaption()
+  }
+  audio.onwaiting=()=>buffering(true)
+  audio.onplaying=()=>buffering(false)
+  if(audio.readyState<3)buffering(true)
   audio.playbackRate=state.speed
   audio.currentTime=entry.t
   entry.index=null;followLine(entry,entry.t)
@@ -184,7 +196,7 @@ function parseText(raw){
 }
 function materials(){
  const m=individual(),links=[514394,514397,514400,514403]
- modal('我的教材',`${libraryPanel()}<details class="personal"><summary>单课材料 · ${titles[volume]}第 ${state.id+1} 课</summary>
+ modal(publicReadings?'教材设置':'我的教材',`${libraryPanel()}<details class="personal"><summary>单课材料 · ${titles[volume]}第 ${state.id+1} 课</summary>
  <p>添加本课的双语文本或带时间戳的 LRC 字幕，可搭配 MP3、M4A 录音逐句播放。也可以选择 PDF 对照阅读。</p>
  <input type="file" id="materialFile" multiple accept=".lrc,.txt,.pdf,.mp3,.m4a,.wav,.ogg">
  <textarea id="pasted" placeholder="也可在此粘贴文本，每行一句。中英文用 | 分隔。" aria-label="双语文本"></textarea>

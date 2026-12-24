@@ -170,7 +170,7 @@ function loginForm(create=false){
 }
 function myPage(){
  const g=guest(), stats=totals(g.books)
- const hasGuest=stats.some(Boolean)||g.v||g.books.some(b=>b.id||b.tab||hasKeys(b.work))
+ const hasGuest=stats.some(Boolean)||g.v||g.books.some(b=>b.id||b.tab!==initialTab||hasKeys(b.work))
  modal('我的账号',`<div class="who"><span>${icon('person',24)}</span><div><b id="whoName"></b><div role="status" id="syncStatus"></div></div>
  <button class="outline" data-account="sync" id="syncNow">立即同步</button></div>
  <div id="myTotals"></div><p>四册进度、练习作答、当前课次和学习设置自动同步。共用设备请在学完后退出账号。</p>
@@ -248,7 +248,7 @@ document.addEventListener('click',async e=>{
  case 'back':myPage();break
  case 'mergeYes':{
   const g=guest()
-  const blank=totals(states).every(n=>!n)&&!volume&&states.every(b=>!b.id&&!b.tab&&!hasKeys(b.work))
+  const blank=totals(states).every(n=>!n)&&!volume&&states.every(b=>!b.id&&b.tab===initialTab&&!hasKeys(b.work))
   if(blank){const prev=shadow;display(g,true);shadow=prev}
   else for(const [i,s] of states.entries()){
    for(const k of types)s[k]=[...new Set([...s[k],...g.books[i][k]])]
