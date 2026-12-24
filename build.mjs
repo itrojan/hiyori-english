@@ -1,5 +1,5 @@
 
-import {readFileSync,writeFileSync,statSync} from 'node:fs'
+import {readFileSync,writeFileSync,statSync,readdirSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {runInNewContext} from 'node:vm'
 import {chdir} from 'node:process'
@@ -29,10 +29,36 @@ for(const [v,book] of books.entries()){
 }
 if(idx!==tracks.length)throw Error('Unexpected track count')
 const clippings=read('wordclips.json'),lessons=JSON.parse(clippings)
+const supplement=read('dictionary.json')
+const {files,lessons:additions,format}=JSON.parse(supplement)
+const used=new Set(),coverage=[]
+if(format!==1||Object.keys(additions).some(id=>!Object.hasOwn(lessons,id)))throw Error('Bad dictionary index')
+for(const [key,d] of Object.entries(files)){
+ if(!/^\d+$/.test(key)||!['en','fr','commons'].includes(d.source)||!d.credit||!d.file||!d.entry||
+    !d.region||!d.url.startsWith('https://commons.wikimedia.org/wiki/File:')||
+    !/^(?:CC (?:BY(?:-SA)? [234]\.\d(?: us)?|0)|CC0|Public domain)$/.test(d.license)||
+    !/^https:\/\/(?:creativecommons\.org\/(?:licenses|publicdomain)\/|commons\.wikimedia\.org\/wiki\/Commons:Public_domain)/.test(d.terms)||
+    !/^[a-f0-9]{40}$/.test(d.sha1)||statSync('audio/dict/'+key+'.mp3').size<1000)throw Error('Bad dictionary recording '+key)
+}
 if(Object.keys(lessons).length!==books.flat().length)throw Error('Word lesson count')
 for(const [v,book] of books.entries())for(const [l,lesson] of book.entries()){
  const id=(v+1)+'-'+String(l+1).padStart(3,'0'),rows=lessons[id]
  if(!Array.isArray(rows)||rows.length!==lesson.w.length)throw Error('Word count '+id)
+ const added=additions[id]||{}
+ if(Object.keys(added).some(i=>!rows[i]||rows[i][0]!==added[i][0]||added[i].length!==3||!added[i].slice(1).some(Boolean)))throw Error('Dictionary word order '+id)
+ lesson.voices={}
+ for(const [i,[word,uk,us]] of rows.entries()){
+  const pair=[uk,us].map((clip,a)=>{
+   const file=added[i]?.[a+1]??null
+   if(!clip)coverage.push([v+1,l+1,word,a,file])
+   if(file===null)return null
+   if(clip||files[file]?.accent!==['uk','us'][a])throw Error('Dictionary conflict '+id+' '+word)
+   used.add(file)
+   const {sha1,...details}=files[file]
+   return {id:file,...details}
+  })
+  if(pair.some(Boolean))lesson.voices[i]=pair
+ }
  const last=[0,0]
  lesson.wordAudio=rows.map(([word,uk,us,reference],i)=>{
   if(word!==lesson.w[i][0])throw Error('Word order '+id+' '+i)
@@ -54,9 +80,13 @@ for(const [v,book] of books.entries())for(const [l,lesson] of book.entries()){
   if(centis&&statSync('audio/words/'+['uk','us'][a]+'-'+id+'.mp3').size<centis*80)throw Error('Short word track '+id)
  }
 }
+if(used.size!==Object.keys(files).length||readdirSync('audio/dict').some(f=>f.endsWith('.mp3')&&!used.has(f.slice(0,-4))))throw Error('Unreferenced dictionary recording')
 const js=['app','study','library','media','controls'].map(f=>read(f+'.js')).join('\n;\n')
-const version=createHash('sha256').update(raw+readings+british+clippings+js+read('account.js')+read('bootstrap.js')).digest('hex').slice(0,10)
+const version=createHash('sha256').update(raw+readings+british+clippings+supplement+js+read('account.js')+read('bootstrap.js')).digest('hex').slice(0,10)
 const json=obj=>JSON.stringify(obj).replaceAll('<','\\u003c')
+writeFileSync('voices.html',read('voices.template').replace('/*VOICE_INDEX*/',()=>json({files,coverage})))
+const gaps=coverage.filter(row=>!row[4]).map(([book,lesson,word,a])=>[book,lesson,word,['英音','美音'][a]].join('\t'))
+writeFileSync('voice-gaps.tsv','\uFEFF册号\t课号\t单词\t待补口音\n'+gaps.join('\n')+'\n')
 function dict(tbl,rows){
  const words=new Set(rows.flatMap(c=>[...c.w.map(w=>w[0].toLowerCase()),...[...c.text,...(c.reading?.lines||[])].flatMap(([s])=>s.toLowerCase().replaceAll('’',"'").match(/[a-z]+(?:'[a-z]+)?/g)||[])]))
  return Object.fromEntries([...words].filter(w=>typeof tbl[w]==='string').map(w=>[w,tbl[w]]))
@@ -76,7 +106,7 @@ const prelude='const release='+json(version)+',books='+json(boot)+',ipa='+json(d
 writeFileSync('index.html',html(read('style.css'),script(prelude)+script(js)+script(read('cloud.js'))+script(read('bootstrap.js'))))
 if(process.argv.includes('--offline')){
  const uri=f=>'data:image/svg+xml;base64,'+Buffer.from(read(f)).toString('base64')
- const attachWords='if(window.HIYORI_LOCAL_BOOKS){const audioMap='+json(books.map(b=>b.map(l=>l.wordAudio)))+';books.forEach((b,v)=>b.forEach((l,i)=>l.wordAudio=audioMap[v][i]))}'
+ const attachWords='if(window.HIYORI_LOCAL_BOOKS){const audioMap='+json(books.map(b=>b.map(({wordAudio,voices})=>({wordAudio,voices}))))+';books.forEach((b,v)=>b.forEach((l,i)=>Object.assign(l,audioMap[v][i])))}'
  const page=html(read('style.css').replace('url(london.svg)','url('+uri('london.svg')+')')+'\n.accountBtn{display:none!important}',script(raw+';'+attachWords)+script(js))
  writeFileSync('../日和英语-四册离线版.html',page.replace('href="icon.svg"','href="'+uri('icon.svg')+'"'))
 }

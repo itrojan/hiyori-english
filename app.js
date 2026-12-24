@@ -16,6 +16,7 @@ const paths={
  next:'M5 5v14l10-7ZM18 5v14',prev:'M19 5v14L9 12ZM6 5v14',
  down:'M6 9l6 6 6-6',up:'M6 15l6-6 6 6',right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',
  check:'M4 12l5 5L20 6',done:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M7.5 12l3 3 6-6',
+ mute:'M11 4L6 9H2v6h4l5 5ZM16 9l6 6m0-6-6 6',
  audio:'M11 4L6 9H2v6h4l5 5ZM15 8q4 4 0 8M18 4.5q7 7.5 0 15',
  eye:'M1.5 12Q12-4 22.5 12Q12 28 1.5 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
  blind:'M2 2l20 20M3 9L1 12q7 10 15 6M8 5q8-3 15 7l-3 4',
@@ -132,25 +133,49 @@ function wordFilter(){return choices('filter',filters,filter,'筛选单词','fil
 const wordClip=(i,a=state.accent)=>C().wordAudio?.[i]?.[a]
 const sourceOf=clip=>clip?.slice(2,5)
 function sourceCaption(ref){
- if(!ref)return '设备朗读'
+ if(!ref)return '待补录'
  const [v,l]=ref
  if(v===volume+1&&(l===state.id+1||v===1&&l===state.id))return '本课原声'
  return titles[v-1]+' · 第 '+l+' 课'
 }
-function wordLabel(i){
- const ref=sourceOf(wordClip(i))
- return `<button class="wordByline ${ref?'':'synthetic'}" data-do="detail:${i}" title="查看发音来源">${sourceCaption(ref)}</button>`
+const dictionaryVoice=(i,a=state.accent)=>C().voices?.[i]?.[a]
+const hasSound=(i,a=state.accent)=>!!(wordClip(i,a)||dictionaryVoice(i,a))
+const voiceName=d=>d.source!=='commons'?'维基词典':d.file.startsWith('LL-')?'Lingua Libre':'维基共享资源'
+function wordCaption(i){
+ const d=dictionaryVoice(i)
+ if(d)return voiceName(d)
+ return C().wordAudio?sourceCaption(sourceOf(wordClip(i))):'需听读包'
 }
-const phonetic=w=>state.accent&&american[w[0].toLowerCase()]||w[1]
+function wordLabel(i){
+ const kind=wordClip(i)?'':dictionaryVoice(i)?'dictionary':'missing'
+ return btn('detail:'+i,wordCaption(i),'wordByline '+kind,'查看发音来源')
+}
+function wordButton(i,action='word:'+i){
+ const w=C().w[i][0]
+ if(hasSound(i))return speak(action,w)
+ const label=esc(w+' · '+['英音','美音'][state.accent]+' · '+wordCaption(i))
+ return `<button type="button" class="ib speak missing" disabled title="${label}" aria-label="${label}">${icon('mute',17)}</button>`
+}
+const sourceLink=(url,title)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a>`
+function wordNote(i){
+ if(wordClip(i))return '截自教材课文，保留原句中的连读和重音。'
+ if(!C().wordAudio)return '请打开随听读包解压的网页或访问 '+sourceLink('https://en.tabsix.com/?words=1','在线单词页')+' 听真人录音。'
+ const d=dictionaryVoice(i)
+ if(!d)return '暂未找到可公开复用的'+['英音','美音'][state.accent]+'真人录音。'+(hasSound(i,1-state.accent)?'可切换到'+['美音','英音'][state.accent]+'试听。':'')+'全部播放时会跳过这个词。'
+ const entry=d.source==='commons'?'':sourceLink('https://'+d.source+'.wiktionary.org/wiki/'+encodeURIComponent(d.entry)+(d.source==='fr'?'#Anglais':'#English'),d.source==='fr'?'维基词典法语版':'维基词典英语版')+' · '
+ return `${d.note?esc(d.note)+'。<br>':''}录音署名　${esc(d.credit)}<br>${entry}${sourceLink(d.url,'原文件')} · ${sourceLink(d.terms,d.license)}<br>维基共享资源 · 转码为 MP3，保留原许可`
+}
+// Some homographs have different stress or vowels for each part of speech.
+const phonetic=(w,i)=>dictionaryVoice(i)?.ipa||(state.accent&&american[w[0].toLowerCase()])||w[1]
 function wordPage(){
  const list=wordList()
- const count=list.filter(o=>wordClip(o.i)).length
- const sources=C().wordAudio?`<div class="wordSounds"><div><b>课文原声</b><span>${count} / ${list.length} 词</span></div>${recordingSelector('单词发音口音')}</div>`:''
+ const count=list.filter(o=>hasSound(o.i)).length
+ const sources=C().wordAudio?`<div class="wordSounds"><div class="voiceOverview"><b>真人录音 ${count} / ${list.length}</b><a href="voices.html" target="_blank" rel="noopener">来源与缺词 ↗</a></div>${recordingSelector('单词发音口音')}</div>`:''
  return `<div class="tools"><div>${startButton()}${mode()}${speed()}${C().wordAudio?'':accent()}</div><div>${hiddenBtn('释义')}${wordFilter()}</div></div>
  <div class="sheet words">${sources}<div class="row labels"><span>单词 <small>${list.length}</small></span><span>国际音标</span><span>词性</span><span>中文释义</span><span>收藏　掌握</span></div>
  ${list.map(({w,key,i})=>`<div class="row" id="word-${i}" data-track="w${i}">
- <div class="vocab">${speak('word:'+i,w[0])}<div class="wordName">${btn('detail:'+i,esc(w[0]),'english',esc('查看 '+w[0]+' 的用法'))}${C().wordAudio?wordLabel(i):''}</div></div>
- <div class="ipa">/${esc(phonetic(w))}/</div><div><span class="pill ${/动词/.test(w[2])?'verb':/形容|副词/.test(w[2])?'adj':/名词/.test(w[2])?'noun':''}">${esc(w[2])}</span></div>
+ <div class="vocab">${wordButton(i)}<div class="wordName">${btn('detail:'+i,esc(w[0]),'english',esc('查看 '+w[0]+' 的用法'))}${C().wordAudio?wordLabel(i):''}</div></div>
+ <div class="ipa">/${esc(phonetic(w,i))}/</div><div><span class="pill ${/动词/.test(w[2])?'verb':/形容|副词/.test(w[2])?'adj':/名词/.test(w[2])?'noun':''}">${esc(w[2])}</span></div>
  <div class="meaning">${reveal(w[3],state.hide)}</div><div class="marks">${btn('fav:'+i,icon('star',19,has('favs',key)),'ib '+(has('favs',key)?'gold':''),has('favs',key)?'取消收藏':'收藏')}${ib('known:'+i,'done',has('known',key)?'取消掌握':'标记掌握',has('known',key)?'green':'',20)}</div></div>`).join('')||empty()}</div>`
 }
 function empty(){return '<div class="empty">当前范围没有单词。'+btn('resetFilter','查看全部单词','green')+'</div>'}
@@ -158,9 +183,9 @@ function detail(i){
  const w=C().w[i],clip=wordClip(i),ref=sourceOf(clip)||C().wordAudio?.[i]?.[2]||sourceOf(wordClip(i,1-state.accent))
  const [v,num,index]=ref||[]
  const example=index===-1?[books[v-1][num-1].en,books[v-1][num-1].zh]:ref?wordReading(ref)?.lines[index]:lines().find(s=>(' '+s[0].toLowerCase().replace(/[.,?!]/g,' ')+' ').includes(' '+w[0].toLowerCase()+' '))
- const controls=C().wordAudio?`<div class="wordSounds"><b>${clip?'课文原声':'设备朗读'}</b>${recordingSelector('单词发音口音')}</div>`:''
- const note=clip?'截自教材课文，保留原句中的连读和重音。':'当前口音没有可用的原声切片，使用设备朗读。'
+ const controls=C().wordAudio?`<div class="wordSounds"><b>${clip?'课文原声':wordCaption(i)}</b>${recordingSelector('单词发音口音')}</div>`:''
+ const note=wordNote(i)
  const source=ref?`<div class="sourceLine"><b>${titles[v-1]} · 第 ${num} 课 · ${index===-1?'课文标题':index?'正文第 '+index+' 句':'听前问题'}</b>${example?btn('context:'+i,icon('play',14)+(index===-1?'听开场':'听原句'),'outline'):''}</div>`:''
- modal('单词详解',`<h2 data-lexeme="${i}">${esc(w[0])} ${speak('word:'+i,w[0])}</h2><div class="ipa">/${esc(phonetic(w))}/</div><p><span class="pill">${esc(w[2])}</span>　${esc(w[3])}</p><p>${esc(w[4])}</p>${controls}${C().wordAudio?'<p class="fine">'+note+'</p>':''}${source}${example?'<p lang="en">'+esc(example[0])+'</p><p>'+esc(example[1])+'</p>':''}<a target="_blank" rel="noopener noreferrer" href="https://dictionary.cambridge.org/dictionary/english-chinese-simplified/${encodeURIComponent(w[0].toLowerCase().replaceAll(' ','-'))}">查阅剑桥词典 ↗</a>`,'wordDetail')
+ modal('单词详解',`<h2 data-lexeme="${i}">${esc(w[0])} ${wordButton(i)}</h2><div class="ipa">/${esc(phonetic(w,i))}/</div><p><span class="pill">${esc(w[2])}</span>　${esc(w[3])}</p><p>${esc(w[4])}</p>${controls}<p class="fine soundCredit">${note}</p>${source}${example?'<p lang="en">'+esc(example[0])+'</p><p>'+esc(example[1])+'</p>':''}<a target="_blank" rel="noopener noreferrer" href="https://dictionary.cambridge.org/search/english-chinese-simplified/direct/?q=${encodeURIComponent(w[0])}">查阅剑桥词典 ↗</a>`,'wordDetail')
 }
 

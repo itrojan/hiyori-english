@@ -81,7 +81,10 @@ function wordReading([v,l]){
 function wordEntry(i){
  const item={s:C().w[i][0],tag:'w'+i,word:i,dual:true}
  const clip=wordClip(i)
- if(!clip)return item
+ if(!clip){
+  const d=dictionaryVoice(i)
+  return d?{...item,src:'audio/dict/'+d.id+'.mp3',t:0,caption:voiceName(d)}:item
+ }
  const code=volume+1+'-'+String(state.id+1).padStart(3,'0')
  const src='audio/words/'+(state.accent?'us-':'uk-')+code+'.mp3'
  return {...item,src,t:clip[0]/100,end:clip[1]/100,caption:sourceCaption(sourceOf(clip))}
@@ -101,11 +104,21 @@ function playContext(i){
  closePanel()
  start([entry])
 }
-function playAll(tag,index,options){
- if(state.tab===0||tag==='word'){
-  const items=tag==='word'?[wordEntry(index)]:wordList().map(({i})=>wordEntry(i))
-  return start(items,0,options)
+function playWords(indices,current,options){
+ // Retain the full list so switching accents can restore words previously skipped.
+ const items=indices.map(i=>({...wordEntry(i),indices})).filter(o=>o.src)
+ const pos=current==null?0:items.findIndex(o=>o.word===current)
+ if(!items.length||pos<0){
+  stop()
+  if(!C().wordAudio)return toast('请打开听读包内的网页或在线单词页')
+  return toast((current==null?'当前列表的':C().w[current][0]+' · ')+['英音','美音'][state.accent]+'待补录')
  }
+ if(current==null&&items.length<indices.length)toast('已跳过 '+(indices.length-items.length)+' 个待补录的词')
+ return start(items,pos,options)
+}
+function playAll(tag,index,options){
+ if(tag==='word')return playWords([index],index,options)
+ if(state.tab===0)return playWords(wordList().map(o=>o.i),null,options)
  const m=local()
  if(m?.on&&m.audio&&!usingLocal()&&!tag)return start([{s:'本机录音',src:m.audio,t:0}])
  const list=lines().map(([s,zh,t],i)=>({s,tag:'s'+i,...(m?.on&&m.audio&&t!=null?{src:m.audio,t,end:m.lines[i+1]?.[2]??m.end,dual:m.dual}:{})}))
@@ -122,7 +135,7 @@ function resumeRecording(){
  const item=queue[at]
  if(!item?.dual)return
  const options={hold:paused}
- if(item.word!=null)return start(queue.map(o=>wordEntry(o.word)),at,options)
+ if(item.word!=null)return playWords(item.indices||[item.word],item.word,options)
  if(item.ref){
   const entry=sentenceForWord(item.ref,item.lexeme)
   return entry?start([entry],0,options):stop()
@@ -157,7 +170,7 @@ function followLine(entry,time){
 }
 function playerCaption(){
  const item=queue[at]
- if(item.word!=null||item.ref)return (queue.length>1?(at+1)+' / '+queue.length+' · ':'')+(item.caption||'设备朗读')
+ if(item.word!=null||item.ref)return (queue.length>1?(at+1)+' / '+queue.length+' · ':'')+item.caption
  return item.follow?'完整录音':(at+1)+' / '+queue.length+' · '+(item.src?'配套录音':accents[state.accent]+'合成朗读')
 }
 function playerBar(){
@@ -180,15 +193,13 @@ function playItem({hold=false,seek:jumpTo}={}){
  let ended=false
  const fail=()=>{
   if(token!==run||ended)return
-  if(entry.word!=null&&entry.src){
-   if(clipAudio){clearInterval(clipAudio.poll);clipAudio.pause();clipAudio=null}
-   queue[at]={s:entry.s,word:entry.word,tag:entry.tag,dual:true}
-   toast('原声加载失败，改用设备朗读')
-   return playItem({hold:paused})
-  }
-  if(entry.word!=null&&state.mode===0&&at<queue.length-1){
-   toast('设备无法朗读此词，已跳过')
-   return complete()
+  if(entry.word!=null){
+   if(!paused&&state.mode===0&&at<queue.length-1){
+    toast('录音加载失败，已跳过 '+entry.s)
+    return complete()
+   }
+   stop()
+   return toast('录音加载失败，请稍后重试')
   }
   stop();toast(entry.src?(entry.src.startsWith('audio/')&&publicReadings?'录音暂时无法加载，请检查网络后重试':'无法播放，请检查本机录音或重新导入教材包'):'未能朗读，请检查设备的英语语音或切换口音重试')}
  const complete=()=>{
@@ -251,6 +262,7 @@ function playItem({hold=false,seek:jumpTo}={}){
   else if(!fetching)play()
   return
  }
+ if(entry.word!=null)return fail()
  if(hold)return
  if(!window.speechSynthesis)return fail()
  const synth=window.speechSynthesis,lang=state.accent?'en-US':'en-GB'

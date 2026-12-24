@@ -315,7 +315,15 @@ ruby{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
 .words .labels{border-top:1px solid var(--border)}
 .wordName{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:2px}
 .wordByline{color:var(--green);font-size:11.5px;min-height:18px;text-align:left}
-.wordByline.synthetic{color:#68736f}
+.wordByline.missing{color:#68736f}
+.wordByline.dictionary{color:#35669b}
+.speak.missing,.speak.missing:hover{background:#f0f2f1;color:#89948e;cursor:default}
+.wordSounds .voiceOverview{flex-wrap:wrap}
+.voiceOverview b{font-size:14px;white-space:nowrap}
+.voiceOverview a,.soundCredit a{font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.soundCredit{overflow-wrap:anywhere;line-height:1.85}
+.deckSource{font-size:13px;color:#526a60}
+@media(max-width:500px){.wordSounds>.voiceOverview:first-child{align-items:flex-start;flex-direction:column;gap:2px}}
 .wordByline:hover{text-decoration:underline}
 .sourceLine,.wordDetail .wordSounds{padding:10px 13px;border-radius:10px;font-size:13px;flex-wrap:wrap}
 .wordDetail .sourceLine{padding:12px 0 0;background:none;border-top:1px solid var(--border);border-radius:0}

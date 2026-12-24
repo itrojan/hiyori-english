@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单词录音来源与缺词 · 日和英语</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f5;color:#233831;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1000px;margin:auto;padding:34px 26px 70px}
+a{color:#206956;text-underline-offset:3px}
+nav,.toolbar,footer,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,footer{justify-content:space-between}
+nav a{font-weight:600;text-decoration:none}
+h1{font-size:clamp(24px,4vw,34px);letter-spacing:.01em;margin:32px 0 10px;line-height:1.3}
+p{margin:9px 0;color:#53695f}
+.stats{margin:24px 0;gap:12px}
+.stats div{border:1px solid #d6e6dc;background:#edf6ef;border-radius:13px;flex:1;padding:16px 20px;color:#52695e}
+.stats strong{display:block;color:#185744;font-size:20px}
+.toolbar input{flex:1;min-width:160px}
+input,select,button{background:white;color:#233831;font:inherit;padding:8px 12px;border-radius:9px;border:1px solid #d9e3dc;min-height:42px}
+select,button{cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button:hover:not(:disabled){border-color:#206956}
+:focus-visible{outline:3px solid #83c3ac;outline-offset:1px}
+#count,footer,small{font-size:13px;color:#53695f}
+#count{margin:16px 0 9px}
+section{border-radius:14px;border:1px solid #dfe7e1;background:white;overflow:hidden}
+article{display:grid;grid-template-columns:minmax(100px,1fr) 44px 80px minmax(150px,2.7fr);align-items:center;gap:17px;padding:16px 20px;border-bottom:1px solid #e6ece7}
+article:last-child{border:0}
+article strong{font:600 19px/1.4 Georgia,serif;display:block}
+article>div{overflow-wrap:anywhere}
+article button{font-size:13px;border:none;background:#e7f3ec;color:#185744;font-weight:600;min-height:36px}
+article button[aria-pressed=true]{background:#206956;color:white}
+.empty{padding:22px;text-align:center}
+.gap{color:#79612f;font-size:13px;text-align:center;background:#fbf5e5;padding:6px;border-radius:9px}
+footer{margin-top:18px}
+#alert{color:#933f34}
+@media(max-width:620px){
+ main{padding:21px 15px 48px}
+ nav{font-size:13px}
+ h1{margin-top:22px}
+ body,select,input{font-size:14px}
+ .toolbar input{flex-basis:100%;font-size:16px}
+ select{flex:1;padding:7px 3px;min-width:0}
+ .stats{gap:7px;margin:18px 0}
+ .stats div{font-size:12px;padding:10px}
+ .stats strong{font-size:16px}
+ article{grid-template-columns:minmax(0,1fr) 36px 74px;gap:8px;padding:14px}
+ article>div:last-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a id="home" href="./?words=1">← 日和英语 · 单词</a><a download href="voice-gaps.tsv">下载缺词清单 ↓</a></nav>
+<h1>单词录音来源与缺词</h1>
+<p>教材原声优先。下表只列教材缺少词音的项目，每课的英音、美音分开统计。已补充的真人录音来自维基词典、Lingua Libre 等社区项目，由维基共享资源收录。本站将原文件转码为 MP3，逐条保留原许可。</p>
+<p>「待补录」表示暂未找到可公开复用、口音和读音匹配的录音。单词播放会跳过这些项目。</p>
+<div class="stats" id="stats"></div>
+<div class="toolbar">
+<input id="q" type="search" aria-label="搜索单词或录音署名" placeholder="搜索单词或录音署名">
+<select id="book" aria-label="教材"><option value="">全部四册</option><option value="1">第一册</option><option value="2">第二册</option><option value="3">第三册</option><option value="4">第四册</option></select>
+<select id="accent" aria-label="口音"><option value="">全部口音</option><option value="0">英音</option><option value="1">美音</option></select>
+<select id="status" aria-label="录音状态"><option value="">全部状态</option><option value="added">已补充</option><option value="missing">待补录</option></select>
+</div>
+<div role="status" id="count"></div>
+<div role="alert" id="alert"></div>
+<section id="list" aria-label="分课录音"></section>
+<footer><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></footer>
+</main>
+<script>
+'use strict'
+const {files,coverage}=/*VOICE_INDEX*/
+const el=id=>document.getElementById(id)
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+const link=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} ↗</a>`
+const accents=['英音','美音'],books=['第一册','第二册','第三册','第四册']
+el('stats').innerHTML=accents.map((name,i)=>{
+ const rows=coverage.filter(r=>r[3]===i),ready=rows.filter(r=>r[4]).length
+ return `<div><strong>${name} · 补充 ${ready} 条</strong>原缺 ${rows.length} 条　待补 ${rows.length-ready} 条</div>`
+}).join('')
+if(location.protocol==='file:')el('home').href='打开日和英语.html'
+let active,page=0
+function stop(){
+ if(!active)return
+ active.audio.pause()
+ active.button.setAttribute('aria-pressed','false')
+ active.button.textContent='▶ 试听'
+ active=null
+}
+el('list').onclick=e=>{
+ const b=e.target.closest('button[data-file]')
+ if(!b)return
+ const same=b===active?.button
+ stop()
+ if(same)return
+ el('alert').textContent=''
+ const audio=new Audio('audio/dict/'+b.dataset.file+'.mp3')
+ active={button:b,audio}
+ b.setAttribute('aria-pressed','true')
+ b.textContent='停止'
+ audio.onended=()=>{if(active?.audio===audio)stop()}
+ audio.play().catch(()=>{if(active?.audio===audio){stop();el('alert').textContent='录音加载失败，请稍后重试。'}})
+}
+function render(n){
+ stop()
+ el('alert').textContent=''
+ const q=el('q').value.trim().toLowerCase(),b=el('book').value,a=el('accent').value,s=el('status').value
+ const rows=coverage.filter(([v,l,w,i,id])=>(!b||+b===v)&&(!a||+a===i)&&(!s||(s==='added')===!!id)&&(!q||w.toLowerCase().includes(q)||files[id]?.credit.toLowerCase().includes(q)))
+ const size=40,max=Math.max(1,Math.ceil(rows.length/size))
+ page=Math.max(0,Math.min(n,max-1))
+ el('prev').disabled=page===0
+ el('next').disabled=page>=max-1
+ el('count').textContent=`共 ${rows.length} 条分课记录`
+ el('page').textContent=`第 ${page+1} / ${max} 页`
+ el('list').innerHTML=rows.slice(page*size,(page+1)*size).map(([v,l,w,i,id])=>{
+  const d=files[id]
+  const left=`<div><strong lang="en">${esc(w)}</strong><small>${books[v-1]} · 第 ${l} 课</small></div><b>${accents[i]}</b>`
+  if(!d)return `<article>${left}<span class="gap">待补录</span><div>${link('https://dictionary.cambridge.org/search/english-chinese-simplified/direct/?q='+encodeURIComponent(w),'查阅剑桥词典')}</div></article>`
+  const source=d.source==='commons'?(d.file.startsWith('LL-')?'Lingua Libre':'维基共享资源'):link('https://'+d.source+'.wiktionary.org/wiki/'+encodeURIComponent(d.entry)+(d.source==='en'?'#English':'#Anglais'),d.source==='en'?'维基词典英语版':'维基词典法语版')
+  return `<article>${left}<button data-file="${id}" aria-label="试听 ${esc(w)} ${accents[i]}" aria-pressed="false">▶ 试听</button><div>${source} · ${esc(d.credit)}<br><small>${link(d.url,d.file)} · ${link(d.terms,d.license)}${d.note?'<br>'+esc(d.note):''}</small></div></article>`
+ }).join('')||'<p class="empty">没有匹配的记录，请调整筛选条件。</p>'
+}
+for(const id of ['q','book','accent','status'])el(id).oninput=()=>render(0)
+for(const [id,diff] of [['prev',-1],['next',1]])el(id).onclick=()=>{render(page+diff);el('q').scrollIntoView({block:'start'})}
+function fromHash(){el('status').value=location.hash==='#missing'?'missing':location.hash==='#added'?'added':'';render(0)}
+window.addEventListener('hashchange',fromHash)
+window.addEventListener('pagehide',stop)
+fromHash()
+</script>
+</body>
+</html>
