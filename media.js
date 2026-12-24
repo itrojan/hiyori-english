@@ -223,7 +223,8 @@ function playItem({hold=false,seek:jumpTo}={}){
    audio.currentTime=pending
    progress(pending)
    if(Math.abs(audio.currentTime-pending)<.1){pending=null;return}
-   if(!publicReadings||!entry.src.startsWith('audio/')||audio.src.startsWith('blob:'))return fail()
+   const canFetch=publicReadings||libraryMode==='folder'&&/^https?:$/.test(window.location.protocol)
+   if(!canFetch||!entry.src.startsWith('audio/')||audio.src.startsWith('blob:'))return fail()
    fetching=true;audio.pause();buffering(true)
    cacheSpeech(entry.src).then(url=>{
     if(token!==run)return
