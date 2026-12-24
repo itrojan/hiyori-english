@@ -5,16 +5,23 @@ const library=new Map()
 let libraryMode='',libraryBusy=false,packOn=true
 const packKey=(v,l)=>v+'-'+(v===0?l-l%2:l)
 const packPath=(v,l)=>'audio/'+(v+1)+'-'+String(l+1).padStart(3,'0')+'.mp3'
+const ukPackPath=(v,l)=>packPath(v,l).replace('audio/','audio/uk/')
 const packed=(v=volume,l=state.id)=>library.get(packKey(v,l))||books[v][v===0?l-l%2:l]?.reading
-const packFormat='hiyori.nce.1'
+const packFormat='hiyori.nce.2',legacyFormat='hiyori.nce.1'
 function verifyPack(data){
- if(data?.format!==packFormat||!Array.isArray(data.tracks)||data.tracks.length!==276)throw Error('format')
+ if(![packFormat,legacyFormat].includes(data?.format)||!Array.isArray(data.tracks)||data.tracks.length!==276)throw Error('format')
  let i=0
  books.forEach((book,v)=>{
   for(let l=0;l<book.length;l+=v===0?2:1){
    const track=data.tracks[i++]
    if(track.v!==v||track.l!==l||!Number.isFinite(track.duration)||track.duration<=0||track.duration>3600||
      !Number.isFinite(track.end)||track.end>track.duration||!Array.isArray(track.lines)||!track.lines.length||track.lines.length>500)throw Error('track')
+   if(data.format===packFormat){
+    const uk=track.uk
+    if(!Number.isFinite(uk?.duration)||uk.duration>3600||!Number.isFinite(uk.end)||uk.end>uk.duration||
+       !Array.isArray(uk.times)||uk.times.length!==track.lines.length||
+       uk.times.some((t,i)=>!Number.isFinite(t)||t<0||t>=uk.end||(i&&t<=uk.times[i-1])))throw Error('uk track')
+   }
    let last=-1
    for(const row of track.lines){
     if(!Array.isArray(row)||row.length!==3||row.slice(0,2).some(s=>typeof s!=='string'||s.length>2000)||
@@ -45,7 +52,7 @@ async function readPack(file,progress){
   if(u32(0)!==0x04034b50||u16(6)&9||u16(8)!==0||size!==u32(22)||!size||size>limit||
     u16(26)!==name.length||decode.decode(new Uint8Array(header.buffer,30))!==name)throw Error('entry')
   offset+=30+name.length+u16(28)
-  if(offset+size>file.size||offset+size>600*1024*1024)throw Error('size')
+  if(offset+size>file.size||offset+size>900*1024*1024)throw Error('size')
   const bytes=new Uint8Array(await file.slice(offset,offset+size).arrayBuffer())
   if(crc32(bytes)!==u32(14))throw Error('checksum')
   offset+=size
@@ -54,12 +61,15 @@ async function readPack(file,progress){
  const data=JSON.parse(decode.decode(await read('manifest.json',6*1024*1024)))
  verifyPack(data)
  let n=0
- for(const row of data.tracks){
-  const bytes=await read(packPath(row.v,row.l),16*1024*1024)
+ const dual=data.format===packFormat
+ async function audioBlob(path){
+  const bytes=await read(path,16*1024*1024)
   if(!(bytes[0]===73&&bytes[1]===68&&bytes[2]===51)&&!(bytes[0]===255&&(bytes[1]&224)===224))throw Error('audio')
-  row.blob=new Blob([bytes],{type:'audio/mpeg'})
-  progress(++n)
+  progress(++n,dual?552:276)
+  return new Blob([bytes],{type:'audio/mpeg'})
  }
+ for(const row of data.tracks)row.blob=await audioBlob(packPath(row.v,row.l))
+ if(dual)for(const row of data.tracks)row.uk.blob=await audioBlob(ukPackPath(row.v,row.l))
  return data
 }
 function storeLibrary(action,data){
@@ -82,12 +92,19 @@ function mountLibrary(data,mode){
  const next=new Map()
  if(data){
   verifyPack(data)
-  for(const {v,l,lines,blob,end,duration} of data.tracks){
+  for(const {v,l,lines,blob,end,duration,uk} of data.tracks){
    if(mode!=='folder'&&!(blob instanceof Blob))throw Error('missing audio')
-   next.set(packKey(v,l),{packed:true,lines,end,duration,blob,audio:mode==='folder'?packPath(v,l):null})
+   const record={packed:true,lines,end,duration,blob,audio:mode==='folder'?packPath(v,l):null}
+   if(data.format===packFormat){
+    if(mode!=='folder'&&!(uk.blob instanceof Blob))throw Error('missing British audio')
+    record.uk={times:uk.times,duration:uk.duration,end:uk.end,blob:uk.blob,audio:mode==='folder'?ukPackPath(v,l):null}
+   }
+   next.set(packKey(v,l),record)
   }
  }
- for(const row of library.values())if(row.audio?.startsWith('blob:'))URL.revokeObjectURL(row.audio)
+ for(const row of library.values()){
+  for(const url of [row.audio,row.uk?.audio])if(url?.startsWith('blob:'))URL.revokeObjectURL(url)
+ }
  library.clear()
  for(const [k,row] of next)library.set(k,row)
  libraryMode=mode;packOn=true
@@ -102,7 +119,7 @@ function libraryPanel(){
  if(libraryBusy)return '<p id="packStatus" role="status">正在检查教材…</p>'
  const folder=libraryMode==='folder',ready=library.size>0
  if(publicReadings&&!ready)return `<div class="packBox"><b>新概念英语 · 全四册</b>
- <p>已配好 276 段美音录音，第一册相邻两课共用一段。点「完整录音」从课号开始听，点句旁喇叭从这一句起播。</p>
+ <p>英音、美音各 276 段。第一册相邻两课共用一段。播放中切换口音会从当前句开始，便于对比跟读。</p>
  <div class="inline">${btn('readPack',icon('play',14)+'听读本课','primary')}${btn('pickPack','导入本机 ZIP','outline')}</div>
  <input type="file" id="packFile" hidden accept=".zip,application/zip">
  <p class="fine">在线听读无需导入。可选用日和英语四册 ZIP 替代在线录音，材料仅保存在当前浏览器中。</p></div>`
@@ -110,7 +127,7 @@ function libraryPanel(){
   libraryMode==='session'?'浏览器无法保存材料。本次可用，关闭后需重新导入。':
   '保存在当前浏览器，不上传，也不随账号同步。同一浏览器中的其他账号也能使用。清除网站数据或更换设备后需重新导入。'
  return `<div class="packBox">
- <b>${ready?'四册已就绪 · 276 段录音':'四册课文与录音'}</b>
+ <b>${ready?(library.get('0-0').uk?'四册已就绪 · 英美双音':'四册已就绪 · 本机美音'):'四册课文与录音'}</b>
  <p>${ready?'348 课可听读，第一册相邻两课共用一段录音。':'选择日和英语四册 ZIP，无需解压。导入后按课显示双语课文，可逐句点读、跟读和搜索。'}</p>
  <div class="inline">${ready?btn('readPack',icon('play',14)+'听读本课','primary'):''}
  ${folder?'':btn('pickPack',ready?'重新导入':'导入四册 ZIP',ready?'outline':'primary')+ (ready?btn('removePack','移除四册','outline'):'')}</div>
@@ -123,7 +140,7 @@ async function importPack(file){
  let info
  try{
   const status=$('#packStatus')
-  const data=await readPack(file,n=>{if(n%5===0||n===276)status.textContent='正在核对课文与录音 · '+n+' / 276'})
+  const data=await readPack(file,(n,total)=>{if(n%5===0||n===total)status.textContent='正在核对课文与录音 · '+n+' / '+total})
   status.textContent='正在将四册保存到当前浏览器…'
   let mode='device'
   try{await storeLibrary('put',data)}catch{
@@ -135,7 +152,7 @@ async function importPack(file){
   }
   mountLibrary(data,mode)
   useLibrary()
-  info=mode==='session'?'存储空间不足或不可用，四册仅本次有效':'四册已保存 · 276 段录音可点读'
+  info=mode==='session'?'存储空间不足或不可用，四册仅本次有效':'四册已保存 · '+(data.format===packFormat?552:276)+' 段录音可点读'
  }catch{info='无法读取四册包，请选择完整、未经重新压缩的日和英语 ZIP'}
  finally{libraryBusy=false}
  if(panel.open&&$('#packStatus'))materials()

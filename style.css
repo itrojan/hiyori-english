@@ -282,3 +282,28 @@ ruby{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
 @media(max-width:385px){
  .packHead .outline svg{display:none}.packHead .seg button{font-size:12px;padding:5px}
 }
+
+.recordingHead{justify-content:flex-start;gap:14px;padding-block:7px;flex-wrap:wrap}
+.recordingHead b{white-space:nowrap}
+.voiceToggle{margin-left:auto;display:inline-flex;align-items:center;padding:3px;gap:2px;border:1px solid #d4e3d9;border-radius:11px;background:#fff;flex:none}
+.voiceToggle button{min-height:30px;padding:3px 15px;border-radius:8px;line-height:1.4;font-weight:600;font-size:13px;color:#51685d;white-space:nowrap}
+.voiceToggle button[aria-pressed=true]{color:white;background:var(--green)}
+.voiceToggle button[aria-pressed=false]:hover{background:var(--mint);color:var(--strong)}
+.playerInfo{display:flex;align-items:center;gap:12px;justify-content:flex-start}
+.playerInfo .voiceToggle{margin:0;padding:2px;border-radius:9px}
+.playerInfo .voiceToggle button{min-height:24px;padding:2px 9px;font-size:12px;border-radius:6px}
+@media(max-width:900px){
+ .playerInfo{justify-content:space-between;gap:5px}
+ .playerInfo small{margin-left:0}
+}
+@media(max-width:620px){
+ .recordingHead{gap:8px;padding:7px 10px}
+ .recordingHead span{font-size:11px}
+ .voiceToggle button{min-height:28px;padding:3px 10px;font-size:12px}
+ .playerInfo .voiceToggle button{min-height:27px;padding-inline:12px}
+ .playerInfo .voiceToggle{margin-left:auto}
+}
+@media(max-width:360px){
+ .recordingHead{gap:5px;padding:6px 8px}
+ .recordingHead .voiceToggle button{padding-inline:7px}
+}

@@ -10,18 +10,26 @@ const raw=read('course.js')
 const {books,ipa,american}=runInNewContext(raw+';({books,ipa,american})')
 const readings=read('reading.json')
 const tracks=JSON.parse(readings).tracks
+const british=read('british.json')
+const ukTracks=JSON.parse(british)
+if(Object.keys(ukTracks).length!==tracks.length)throw Error('British track count')
 let idx=0
 for(const [v,book] of books.entries()){
  for(let l=0;l<book.length;l+=v===0?2:1){
   const track=tracks[idx++]
   const audio='audio/'+(v+1)+'-'+String(l+1).padStart(3,'0')+'.mp3'
   if(track?.v!==v||track?.l!==l||!track.lines.length||statSync(audio).size<1024)throw Error('Missing track '+audio)
-  book[l].reading={audio,lines:track.lines,duration:track.duration,end:track.end,packed:true,online:true}
+  const uk=ukTracks[audio.slice(6,-4)]
+  const ukAudio=audio.replace('audio/','audio/uk/')
+  if(!uk||statSync(ukAudio).size<1024||uk.times.length!==track.lines.length||
+    !Number.isFinite(uk.duration)||!Number.isFinite(uk.end)||uk.end>uk.duration||
+    uk.times.some((t,i)=>!Number.isFinite(t)||t<0||t>=uk.end||(i&&t<=uk.times[i-1])))throw Error('Invalid British audio or timestamps '+ukAudio)
+  book[l].reading={audio,uk:{...uk,audio:ukAudio},lines:track.lines,duration:track.duration,end:track.end,packed:true,online:true}
  }
 }
 if(idx!==tracks.length)throw Error('Unexpected track count')
 const js=['app','study','library','media','controls'].map(f=>read(f+'.js')).join('\n;\n')
-const version=createHash('sha256').update(raw+readings+js+read('account.js')+read('bootstrap.js')).digest('hex').slice(0,10)
+const version=createHash('sha256').update(raw+readings+british+js+read('account.js')+read('bootstrap.js')).digest('hex').slice(0,10)
 const json=obj=>JSON.stringify(obj).replaceAll('<','\\u003c')
 function dict(tbl,rows){
  const words=new Set(rows.flatMap(c=>[...c.w.map(w=>w[0].toLowerCase()),...[...c.text,...(c.reading?.lines||[])].flatMap(([s])=>s.toLowerCase().replaceAll('’',"'").match(/[a-z]+(?:'[a-z]+)?/g)||[])]))

@@ -3,20 +3,55 @@
 const resources=new Map()
 const lessonKey=()=>volume+'-'+state.id
 const individual=()=>resources.get(lessonKey())
+// Both recordings share the displayed text. Only their actual cue times differ.
+const britishLines=new WeakMap()
+function britishFor(row){
+ if(row.uk)return row.uk
+ // A previously imported US-only pack can still use the online UK track
+ // if its text is identical. Never attach unrelated audio to a custom text.
+ const original=books[volume][volume===0?state.id-state.id%2:state.id]?.reading
+ if(original?.uk&&original.lines.length===row.lines.length&&row.lines.every((line,i)=>line[0]===original.lines[i][0]))return original.uk
+}
+function recordingFor(row){
+ const uk=britishFor(row)
+ if(uk&&state.accent===0){
+  if(!uk.audio)uk.audio=URL.createObjectURL(uk.blob)
+  if(!britishLines.has(row))britishLines.set(row,row.lines.map(([en,zh],i)=>[en,zh,uk.times[i]]))
+  return {packed:true,on:true,dual:true,edition:0,audio:uk.audio,lines:britishLines.get(row),duration:uk.duration,end:uk.end,online:!uk.blob&&publicReadings}
+ }
+ if(!row.audio)row.audio=URL.createObjectURL(row.blob)
+ return {...row,on:true,dual:!!uk,edition:1}
+}
 function local(){
  const m=individual()
  if(m?.on)return m
  const row=packOn&&packed()
  if(!row)return m
- if(!row.audio)row.audio=URL.createObjectURL(row.blob)
- row.on=true
- return row
+ return recordingFor(row)
 }
 const usingLocal=()=>!!(local()?.on&&local().lines?.length)
 const lines=()=>usingLocal()?local().lines:C().text
 const localAudioTag=()=>local()?.packed?'':local()?.on&&local().audio?'<div class="sectionHead">'+btn('localTrack',icon('play',14)+'播放本机录音','outline')+'<small>'+(usingLocal()&&lines().some(a=>a[2]!=null)?'字幕已关联原声':'无时间戳，单句使用合成发音')+'</small></div>':''
 let queue=[],at=0,paused=false,run=0,nextTimer,clipAudio,rec,stream,voiceURL,recToken=0,speech
 const player=$('#player')
+// A server without byte ranges cannot seek some MP3 streams. Keep at
+// most the two editions of a lesson as local playback URLs in that case.
+const seekableFiles=new Map()
+async function cacheSpeech(src){
+ if(seekableFiles.has(src))return seekableFiles.get(src)
+ const res=await fetch(src,{cache:'force-cache'})
+ if(!res.ok||res.status===206)throw Error('Incomplete audio')
+ const file=await res.blob()
+ if(!seekableFiles.has(src)){
+  if(seekableFiles.size>=2){
+   const first=seekableFiles.keys().next().value
+   URL.revokeObjectURL(seekableFiles.get(first))
+   seekableFiles.delete(first)
+  }
+  seekableFiles.set(src,URL.createObjectURL(file))
+ }
+ return seekableFiles.get(src)
+}
 function stop(){
  run++;clearTimeout(nextTimer);clearInterval(clipAudio?.poll)
  if(clipAudio){clipAudio.pause();clipAudio=null}
@@ -33,30 +68,54 @@ function highlight(scroll=false){
   if(scroll&&(r.top<80||r.bottom>innerHeight-100))el.scrollIntoView({block:'center',behavior:'smooth'})
  }
 }
-function start(items,i=0){
+function start(items,i=0,options){
  stop()
  if(!items.length)return toast('当前没有可以播放的内容')
  if(recording)cancelMic()
  $$('audio').forEach(el=>el.pause())
- queue=items;at=i;playItem()
+ queue=items;at=i;playItem(options)
 }
-function playAll(tag,index){
+function playAll(tag,index,options){
  if(state.tab===0||tag==='word'){
   const items=wordList().map(({w,i})=>({s:w[0],tag:'w'+i}))
   start(items,Math.max(0,items.findIndex(o=>o.tag==='w'+index)));return
  }
  const m=local()
  if(m?.on&&m.audio&&!usingLocal()&&!tag)return start([{s:'本机录音',src:m.audio,t:0}])
- const list=lines().map(([s,zh,t],i)=>({s,tag:'s'+i,...(usingLocal()&&m.audio&&t!=null?{src:m.audio,t,end:m.lines[i+1]?.[2]??m.end}:{})}))
- start(list,index||0)
+ const list=lines().map(([s,zh,t],i)=>({s,tag:'s'+i,...(m?.on&&m.audio&&t!=null?{src:m.audio,t,end:m.lines[i+1]?.[2]??m.end,dual:m.dual}:{})}))
+ start(list,index||0,options)
 }
-function fullTrack(){
+function fullTrack(options){
  const m=local()
- start([{s:'完整录音',src:m.audio,t:0,follow:usingLocal()&&m.lines.every(a=>a[2]!=null)?m.lines:null}])
+ start([{s:'完整录音',src:m.audio,dual:m.dual,t:0,follow:usingLocal()&&m.lines.every(a=>a[2]!=null)?m.lines:null}],0,options)
+}
+function recordingSelector(){
+ return `<div role="group" aria-label="课文录音口音" class="voiceToggle">${['英音','美音'].map((s,i)=>`<button type="button" data-do="voice:${i}" aria-pressed="${state.accent===i}">${s}</button>`).join('')}</div>`
+}
+function resumeRecording(){
+ const item=queue[at]
+ if(!item?.dual)return
+ const options={hold:paused}
+ if(item.follow){
+  const index=item.index??-1
+  options.seek=index<0?0:local().lines[index][2]
+  fullTrack(options)
+ }else playAll('sent',at,options)
+}
+function setAccent(i){
+ if(i===state.accent)return
+ if(recording)return toast('请先结束本次跟读录音')
+ state.accent=i;save()
+ const switching=queue[at]?.dual
+ if(switching)resumeRecording()
+ else if(queue.length&&!clipAudio&&!paused)playItem()
+ // Keep the catalog scroll position when comparing the same sentence.
+ paintContent()
+ if(panel.open&&panel.className==='settings')settings()
 }
 function followLine(entry,time){
  if(!entry.follow)return
- const i=entry.follow.findLastIndex(row=>row[2]<=time)
+ const i=entry.follow.findLastIndex(row=>row[2]<=time+.005)
  if(i===entry.index)return
  entry.index=i;entry.tag=i<0?null:'s'+i
  entry.s=i<0?'完整录音 · 开场':entry.follow[i][0]
@@ -72,16 +131,17 @@ function playerBar(){
  if(!queue.length)return
  player.hidden=false
  const slider=player.querySelector('input[type=range]')
- player.innerHTML=`<div class="playingTitle"><small>${playerCaption()}</small><b>${esc(blind||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
+ player.innerHTML=`<div class="playingTitle"><div class="playerInfo"><small>${playerCaption()}</small>${queue[at].dual?recordingSelector():''}</div><b>${esc(blind||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
  <div class="transport">${ib('prev','prev','上一条')+ib('pause',paused?'play':'pause',paused?'继续':'暂停','playPause',17)+ib('next','next','下一条')}</div>
  <div class="playTools">${mode()}${speed()}${ib('stop','close','停止播放')}</div>`
  if(slider&&clipAudio)$('.playingTitle').append(slider)
 }
-function playItem(){
+function playItem({hold=false,seek:jumpTo}={}){
  const entry=queue[at];if(!entry)return stop()
- const token=++run;paused=false;clearTimeout(nextTimer)
+ const token=++run;paused=hold;clearTimeout(nextTimer)
  if(speech)window.speechSynthesis.cancel()
- const reuse=clipAudio&&entry.src&&clipAudio.getAttribute('src')===entry.src?clipAudio:null
+ const source=seekableFiles.get(entry.src)||entry.src
+ const reuse=clipAudio&&source&&clipAudio.getAttribute('src')===source?clipAudio:null
  if(clipAudio){clearInterval(clipAudio.poll);clipAudio.pause();clipAudio=null}
  playerBar();highlight(true)
  let ended=false
@@ -94,7 +154,7 @@ function playItem(){
   nextTimer=setTimeout(()=>{if(token!==run||paused)return;advance(1,true)},state.gap*1000)
  }
  if(entry.src){
-  const audio=clipAudio=reuse||new Audio(entry.src)
+  const audio=clipAudio=reuse||new Audio(source)
   audio.inGap=false
   const buffering=loading=>{
    if(token===run&&!ended&&!paused)$('.playingTitle small').textContent=loading?'录音加载中…':playerCaption()
@@ -103,18 +163,45 @@ function playItem(){
   audio.onplaying=()=>buffering(false)
   if(audio.readyState<3)buffering(true)
   audio.playbackRate=state.speed
-  audio.currentTime=entry.t
-  entry.index=null;followLine(entry,entry.t)
   audio.onended=complete;audio.onerror=fail
   const seek=document.createElement('input');seek.type='range';seek.min=0;seek.max=1000;seek.value=0;seek.setAttribute('aria-label','录音进度')
   $('.playingTitle').append(seek)
-  seek.oninput=()=>{if(!audio.duration)return;audio.currentTime=entry.t+seek.value/1000*((entry.end||audio.duration)-entry.t);followLine(entry,audio.currentTime)}
-  audio.poll=setInterval(()=>{if(token!==run||paused)return
+  // A second tap can come in before the new recording's metadata. Apply
+  // the latest requested cue as soon as this audio element is seekable.
+  let pending,fetching=false
+  const play=()=>audio.play().catch(e=>{if(!paused&&!fetching&&e.name!=='AbortError')fail()})
+  const progress=time=>{
+   if(audio.duration)seek.value=(time-entry.t)*1000/((entry.end||audio.duration)-entry.t)
+  }
+  const applySeek=()=>{
+   if(token!==run||pending==null||!audio.readyState||fetching)return
+   audio.currentTime=pending
+   progress(pending)
+   if(Math.abs(audio.currentTime-pending)<.1){pending=null;return}
+   if(!publicReadings||!entry.src.startsWith('audio/')||audio.src.startsWith('blob:'))return fail()
+   fetching=true;audio.pause();buffering(true)
+   cacheSpeech(entry.src).then(url=>{
+    if(token!==run)return
+    fetching=false;audio.src=url;audio.preload='auto'
+    if(!paused)play()
+   }).catch(fail)
+  }
+  audio.onloadedmetadata=applySeek
+  audio.jump=time=>{
+   pending=time
+   followLine(entry,time)
+   applySeek()
+  }
+  entry.index=null;audio.jump(jumpTo??entry.t)
+  seek.oninput=()=>{if(audio.duration)audio.jump(entry.t+seek.value/1000*((entry.end||audio.duration)-entry.t))}
+  audio.poll=setInterval(()=>{if(token!==run||paused||pending!=null)return
    followLine(entry,audio.currentTime)
    if(audio.currentTime>=entry.end){audio.pause();clearInterval(audio.poll);complete()}
-   if(audio.duration)seek.value=(audio.currentTime-entry.t)*1000/((entry.end||audio.duration)-entry.t)
+   progress(audio.currentTime)
   },40)
-  audio.play().catch(fail);return
+  if(hold)audio.preload='auto'
+  else if(!fetching)play()
+  return
  }
  if(!window.speechSynthesis)return fail()
  const synth=window.speechSynthesis,lang=state.accent?'en-US':'en-GB'
@@ -130,8 +217,7 @@ function advance(n,auto=false){
  if(!queue.length)return
  if(!auto&&queue[at].follow&&clipAudio){
   const entry=queue[at],i=Math.min(entry.follow.length-1,Math.max(-1,entry.index+n))
-  clipAudio.currentTime=i<0?0:entry.follow[i][2]
-  followLine(entry,clipAudio.currentTime);return
+  clipAudio.jump(i<0?0:entry.follow[i][2]);return
  }
  if(auto&&state.mode===3)at=(at+1+Math.floor(Math.random()*(queue.length-1)))%queue.length
  else if(!auto||state.mode!==2)at=(at+n+queue.length)%queue.length
@@ -141,7 +227,7 @@ function pause(){
  if(!queue.length)return
  paused=!paused
  if(clipAudio?.inGap){clearTimeout(nextTimer);if(!paused)return advance(1,true)}
- else if(clipAudio&&!clipAudio.ended){if(paused)clipAudio.pause();else clipAudio.play().catch(stop)}
+ else if(clipAudio&&!clipAudio.ended){if(paused)clipAudio.pause();else clipAudio.play().catch(()=>{if(!paused)stop()})}
  else if(window.speechSynthesis?.speaking){if(paused)window.speechSynthesis.pause();else window.speechSynthesis.resume()}
  else if(!paused)return playItem()
  const b=$('[data-do=pause]');b.innerHTML=icon(paused?'play':'pause',17);b.title=paused?'继续':'暂停';b.setAttribute('aria-label',b.title)

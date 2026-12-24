@@ -47,11 +47,13 @@ function display(data,reset=false){
  const {books:bs,v}=data
  const before=pack(), next=pack(bs,v)
  if(!reset&&!hasKeys(delta(before,next)))return
+ const changedAccent=state.accent!==bs[v].accent
  const jump=reset||volume!==v||states[v].id!==bs[v].id||states[v].tab!==bs[v].tab
  if(jump){stop();cancelMic();filter=0;scope=0;blind=false;document.body.classList.remove('navopen')}
  states.splice(0,states.length,...bs)
  volume=v;course=books[v];all=bookWords[v];state=states[v]
  shadow=next
+ if(!jump&&changedAccent)resumeRecording()
  if(jump){
   expanded.add(uid());resetPractice();window.scrollTo(0,0)
  }

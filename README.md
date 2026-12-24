@@ -7,6 +7,7 @@
 - 在「单词」点喇叭听读，点英文看用法。用星号收藏，用对勾标记掌握。按 ⌘K 或 Ctrl+K 搜索四册。
 - 打开「课文」即可听教材录音、看中英对照，也可切换到配套仿写。可开启音标、隐藏译文或盲听。设备合成语音和词典音标可能存在口音及多音词差异。点麦克风录下跟读，录音只在本页回放。
 - [在线听读](https://en.tabsix.com/?materials=1) 无需登录或导入材料。可在「教材设置」中选用本机四册 ZIP 替换在线内容。浏览器会检查课号、时间轴和文件校验码，再将课文和录音保存到当前设备的浏览器中。可在「四册教材」中移除。教材文件不会随账号进度同步或备份，请保留原 ZIP。使用共享电脑时请留意，同一浏览器用户下的访客和登录账号都可以使用已导入的材料。
+- 在课文的「听前问题」一栏或底部播放器点「英音」或「美音」。播放中切换会从当前句开头重听，暂停时切换会保持暂停。初次使用默认英音，已选过口音的用户沿用原设置。四册共用同一个口音偏好。
 - 点「完整录音」从开场播放并跟随字幕，点「逐句播放」按设定间隔跟读。点击句旁喇叭从该句开始播放，配合「单句循环」可反复听。搜索结果中的「教材」可定位到原句。第一册相邻单双课共用听读材料。
 - 「单课材料」支持粘贴或导入分行双语 TXT、带时间戳的 LRC、录音和 PDF。单课材料只在当前页面临时使用，刷新后重新选择。
 - 练习包括选词填空、听写、排序和翻译。闪卡和测验会记录掌握情况及错题，并按熟悉程度安排复习。
@@ -16,12 +17,12 @@
 
 ## 致谢
 
-课程目录、美音朗读和双语字幕依据 [NCE Study](https://github.com/mars-base/nce-study/tree/1da48bb60e01238fe35e949c5be5a8ae6b4536c9/books) 整理，详见[资料说明](audio/README.md)。字幕保留听前问题和正文，已调整部分断句和时间轴，转写与译文请以正版教材为准。词目参考 [vocab-dicts](https://github.com/wenchenxi/vocab-dicts)。配套词条、语法笔记和仿写参考及改编自 [LiDuoMiao/new-concept-english](https://github.com/LiDuoMiao/new-concept-english/tree/master/notes)，见 [MIT 许可](notes.LICENSE.txt)。词义及读音补充自 [ECDICT](https://github.com/skywind3000/ECDICT) 和 [IPA Dictionary](https://github.com/open-dict-data/ipa-dict) 美式词典，见 [ECDICT 许可](ECDICT.LICENSE.txt) 和 [音标数据许可](IPA.LICENSE.txt)。登录组件使用 [Supabase Auth JS](auth-sdk.LICENSE.txt)。
+课程目录、美音朗读和双语字幕依据 [NCE Study](https://github.com/mars-base/nce-study/tree/1da48bb60e01238fe35e949c5be5a8ae6b4536c9/books) 整理。英音录音和时间轴参考 [New Concept English 四册英音资料](https://github.com/17-year-old/New-Concept-English/tree/92e56086cdac6cf7af846e7103fcb580f52314bd)，详见[资料说明](audio/README.md)。字幕保留听前问题和正文，已调整部分断句和时间轴，转写与译文请以正版教材为准。词目参考 [vocab-dicts](https://github.com/wenchenxi/vocab-dicts)。配套词条、语法笔记和仿写参考及改编自 [LiDuoMiao/new-concept-english](https://github.com/LiDuoMiao/new-concept-english/tree/master/notes)，见 [MIT 许可](notes.LICENSE.txt)。词义及读音补充自 [ECDICT](https://github.com/skywind3000/ECDICT) 和 [IPA Dictionary](https://github.com/open-dict-data/ipa-dict) 美式词典，见 [ECDICT 许可](ECDICT.LICENSE.txt) 和 [音标数据许可](IPA.LICENSE.txt)。登录组件使用 [Supabase Auth JS](auth-sdk.LICENSE.txt)。
 
 静态站点可通过 HTTP 服务直接运行。线上版本由 GitHub Pages 从 main 分支根目录发布。前端仅使用 Supabase 可发布密钥，账号同步依赖独立的数据库权限策略及注册服务。
 
 ## 内容和构建
 
-当前共 348 课，含 5,404 条分课词汇记录（含跨课重复）、276 段课文录音、5,610 条听前问题和正文字幕，另有 2,790 组配套双语例句。练习根据句子自动生成，选择题只按目标句判分。词义与注音为辅助学习资料，使用时建议结合语境查词典复核。
+当前共 348 课，含 5,404 条分课词汇记录（含跨课重复）、英音和美音各 276 段录音（共 552 段）、5,610 条听前问题和正文字幕，另有 2,790 组配套双语例句。练习根据句子自动生成，选择题只按目标句判分。词义与注音为辅助学习资料，使用时建议结合语境查词典复核。
 
-编辑课程数据 `course.js`、分课听读 `reading.json`、界面脚本、样式或 `page.template` 后，用 Node.js 执行 `node build.mjs` 生成首页及四册数据文件。每册首课内嵌在首页中。执行 `node build.mjs --offline` 会在仓库的上级目录额外生成独立 HTML 文件，离线版仅提供游客模式，语音依赖设备已安装的英语声音。
+编辑课程数据 `course.js`、分课听读 `reading.json`、英音时间轴 `british.json`、界面脚本、样式或 `page.template` 后，用 Node.js 执行 `node build.mjs` 生成首页及四册数据文件。每册首课内嵌在首页中。执行 `node build.mjs --offline` 会在仓库的上级目录额外生成独立 HTML 文件，该独立文件仅提供游客模式。导入双口音听读包即可离线听两套录音，单词和仿写朗读依赖设备已安装的英语声音。

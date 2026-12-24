@@ -12,11 +12,12 @@ function annotated(s){
 function textPage(){
  const local=usingLocal(),track=packed(),original=track&&local&&!individual()?.on
  const n=state.id-state.id%2+1
- const time=track?Math.round(track.duration):0
+ const active=original?recordingFor(track):null
+ const time=active?Math.round(active.duration):0
  const segment=track?`<div class="seg">${btn('readPack','教材课文',original?'on':'')}${btn('imitate','配套仿写',!local?'on':'')}</div>`:''
  return `<div class="tools"><div>${original?btn('play',icon('play',14)+'逐句播放','primary'):startButton()}${mode()}${speed()}${original?'':accent()}</div><div>${btn('blind',icon(blind?'eye':'blind',16)+(blind?'显示原句':'盲听'),'outline')}${btn('ipa','音标注音','outline '+(state.showIPA?'green':''))}${hiddenBtn('译文')}</div></div>
  <div class="sheet">${track?`<div class="sectionHead packHead">${segment}${original?btn('localTrack',icon('play',14)+'完整录音  '+Math.floor(time/60)+':'+pad(time%60),'outline'):btn('materials',local?'单课材料':'我的教材','green')}</div>`:`<div class="sectionHead"><b>${local?'本机课文':C().r?'配套听读 · 原创情景与仿写':'配套听读 · 句型仿写'}</b>${btn('materials',icon('folder',16)+(local?'切换材料':'导入课文或录音'),'green')}</div>`}
- ${original?`<div class="readingNote"><b>听前问题</b><span>${volume===0?'第 '+n+'、'+(n+1)+' 课共用录音':'第 '+(state.id+1)+' 课'} · ${track.online?'美音录音':'本机音频'}</span></div>`:localAudioTag()}
+ ${original?`<div class="readingNote recordingHead"><b>听前问题</b><span>${volume===0?'第 '+n+'、'+(n+1)+' 课共用录音':'第 '+(state.id+1)+' 课'}${active.dual?'':' · 本机音频'}</span>${active.dual?recordingSelector():''}</div>`:localAudioTag()}
  ${lines().map(([en,zh],i)=>`${original&&i===1?'<div class="readingNote"><b>课文</b></div>':''}${!local&&i===C().r&&i>0?'<div class="sectionHead"><b>句型仿写</b></div>':''}<div class="sentence" id="sent-${i}" data-track="s${i}"><small>${pad(i+1)}</small>
  ${speak('sent:'+i,en)}<div><div class="line" lang="en">${blind?reveal(en,true):annotated(en)}</div><div class="sub">${reveal(zh,state.hide||blind)}</div><div class="clip"></div></div>
  ${ib('record:'+i,'mic','录音跟读，仅在本机回放','record')}</div>`).join('')}</div>
