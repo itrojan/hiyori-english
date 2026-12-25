@@ -15,6 +15,34 @@ function pcmWave(parts,samples){
  return new Blob([header,...parts],{type:'audio/wav'})
 }
 
+// Large lesson MP3s may take a while on mobile data. Only time out a
+// stalled transfer, and never keep fetching after the listener moves on.
+async function listeningBytes(src,signal,retry=true){
+ if(signal.aborted)throw Error('cancelled')
+ const request=new AbortController(),cancel=()=>request.abort()
+ let timer
+ const progress=()=>{clearTimeout(timer);timer=setTimeout(cancel,30000)}
+ signal.addEventListener('abort',cancel)
+ progress()
+ try{
+  const res=await fetch(src,{cache:retry?'force-cache':'reload',signal:request.signal})
+  if(!res.ok||res.status===206)throw Error('incomplete track')
+  if(!res.body?.getReader){clearTimeout(timer);return await res.arrayBuffer()}
+  const reader=res.body.getReader(),chunks=[]
+  for(;;){
+   const {value,done}=await reader.read()
+   if(done)break
+   chunks.push(value);progress()
+  }
+  return await new Blob(chunks).arrayBuffer()
+ }catch(error){
+  if(signal.aborted||!retry)throw error
+  return listeningBytes(src,signal,false)
+ }finally{
+  clearTimeout(timer);signal.removeEventListener('abort',cancel)
+ }
+}
+
 async function decodeLesson(entries,signal,fade){
  const Decoder=window.OfflineAudioContext||window.webkitOfflineAudioContext
  const context=new Decoder(1,1,listenRate)
@@ -23,17 +51,7 @@ async function decodeLesson(entries,signal,fade){
   while(files.length){
    if(signal.aborted)throw Error('cancelled')
    const src=files.shift()
-   const request=new AbortController(),cancel=()=>request.abort()
-   const timeout=setTimeout(cancel,25000)
-   signal.addEventListener('abort',cancel)
-   let bytes
-   try{
-    const res=await fetch(src,{cache:'force-cache',signal:request.signal})
-    if(!res.ok||res.status===206)throw Error('incomplete track')
-    bytes=await res.arrayBuffer()
-   }finally{
-    clearTimeout(timeout);signal.removeEventListener('abort',cancel)
-   }
+   const bytes=await listeningBytes(src,signal)
    if(signal.aborted)throw Error('cancelled')
    const buffer=await context.decodeAudioData(bytes)
    const data=buffer.getChannelData(0)
@@ -315,6 +333,9 @@ function beginListening({kind,seek=0,hold:initialPause=false}){
   cue=batch=upcoming=null
   audio.onpause=audio.onplay=audio.onplaying=audio.onended=audio.onerror=audio.onloadedmetadata=null
   audio.pause()
+  if(audio.getAttribute('src')?.startsWith('audio/')){
+   audio.removeAttribute('src');audio.load()
+  }
   if(!group.items[index])return stop()
   select(group,index)
   try{
@@ -376,6 +397,6 @@ function beginListening({kind,seek=0,hold:initialPause=false}){
  }
  // Ask for media loading on the original tap. Reuse this element for every
  // batch and expose a visible play button if the device requires a second tap.
- audio.preload='none';audio.src=queue[at].src;audio.load()
+ audio.preload='none';audio.load()
  load(current(),at,seek)
 }
