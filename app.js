@@ -37,11 +37,12 @@ const titles=['第一册','第二册','第三册','第四册'], names=['英语�
 const tabs=['单词','课文','语法','练习','闪卡','测验'],symbols=['words','book','grammar','list','cards','quiz']
 const modes=['顺序播放','列表循环','单句循环','随机播放'],rates=[.6,.75,.85,1,1.15,1.25,1.5],gaps=[0,.65,1.5,3,5], accents=['英式','美式']
 const keys=books.map((_,v)=>'english.v1.'+v)
-const prefKeys=['speed','gap','mode','hide','large','showIPA','accent']
+const prefKeys=['speed','gap','mode','hide','large','showIPA','accent','continuous']
 const indexBook=(b,v)=>b.flatMap((c,l)=>c.w.map((w,i)=>({v,l,w,i,key:l+'-'+i})))
 const bookWords=books.map(indexBook)
+const loadingBooks=[]
 const publicReadings=!!books[0][0].reading,initialTab=publicReadings?1:0
-function newState(){return {id:0,tab:initialTab,favs:[],known:[],wrong:[],done:[],work:{},speed:1,gap:.65,mode:0,hide:false,large:false,showIPA:false,accent:0}}
+function newState(){return {id:0,tab:initialTab,favs:[],known:[],wrong:[],done:[],work:{},speed:1,gap:.65,mode:0,continuous:false,hide:false,large:false,showIPA:false,accent:0}}
 function loadJSON(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 function cleanWork(obj){return Object.fromEntries(Object.entries(obj||{}).filter(([k,v])=>/^\d{1,3}-(?:[a-z]+)-\d{1,3}$/.test(k)&&typeof v==='string'&&v.length<600))}
 function validVolume(v){return Number.isInteger(v)&&books[v]?v:0}
@@ -72,6 +73,8 @@ const speed=()=>choices('speed',rates.map(r=>r===1?'1.0×':r+'×'),rates.indexOf
 const mode=()=>choices('mode',modes,state.mode,'播放方式',['order','loop','repeat','shuffle'][state.mode])
 const accent=()=>choices('accent',accents,state.accent,'发音口音')
 const speak=(a,txt)=>ib(a,'audio',esc('朗读 '+txt),'speak',17)
+const canStreamLessons=()=>window.location?.protocol!=='file:'&&!!(window.OfflineAudioContext||window.webkitOfflineAudioContext)
+const continuousToggle=()=>!canStreamLessons()?'':`<button class="continuous" data-do="continuous" role="switch" aria-checked="${!!state.continuous}" title="从本课连播到本册末课">跨课连播<span></span></button>`
 const startButton=()=>btn('play',icon('play',14)+'全部播放','primary')
 const hiddenBtn=txt=>btn('hide',icon(state.hide?'blind':'eye',17)+(state.hide?'显示':'隐藏')+txt,'outline')
 const reveal=(str,hidden)=>hidden?btn('reveal',esc(str),'masked','点按查看'):esc(str)
@@ -126,16 +129,16 @@ function go(v,l,t,target){
  if(target){const el=document.getElementById(target);el?.scrollIntoView({block:'center'});el?.classList.add('found')}
 }
 const filters=['全部单词','未掌握','已掌握','已收藏','错题','待复习']
-const currentWords=()=>all.filter(o=>o.l===state.id)
-function wordList(f=filter){return currentWords().filter(o=>[true,!has('known',o.key),has('known',o.key),has('favs',o.key),has('wrong',o.key),due(o)][f]&&(!scope||(scope===1)===(o.i<C().core)))}
+const currentWords=(l=state.id)=>all.filter(o=>o.l===l)
+function wordList(f=filter,l=state.id){return currentWords(l).filter(o=>[true,!has('known',o.key),has('known',o.key),has('favs',o.key),has('wrong',o.key),due(o)][f]&&(!scope||(scope===1)===(o.i<course[l].core)))}
 function due(o){const val=states[o.v].work[o.l+'-review-'+o.i];return val&&Number(val.split('/')[1])<=Date.now()}
 function wordFilter(){return choices('filter',filters,filter,'筛选单词','filter')+(C().core<C().w.length?choices('scope',['全部范围','重点单词','扩展单词'],scope,'词汇范围'):'')}
 const wordClip=(i,a=state.accent)=>C().wordAudio?.[i]?.[a]
 const sourceOf=clip=>clip?.slice(2,5)
-function sourceCaption(ref){
+function sourceCaption(ref,lid=state.id){
  if(!ref)return '待补录'
  const [v,l]=ref
- if(v===volume+1&&(l===state.id+1||v===1&&l===state.id))return '本课原声'
+ if(v===volume+1&&(l===lid+1||v===1&&l===lid))return '本课原声'
  return titles[v-1]+' · 第 '+l+' 课'
 }
 const dictionaryVoice=(i,a=state.accent)=>C().voices?.[i]?.[a]
@@ -181,7 +184,7 @@ function wordPage(){
  const count=list.filter(o=>hasSound(o.i)).length
  const synthetic=list.filter(o=>dictionaryVoice(o.i)?.source==='sound').length
  const sources=C().wordAudio?`<div class="wordSounds"><div class="voiceOverview"><b>可听 ${count} / ${list.length} · 真人 ${count-synthetic}${synthetic?' · 含合成 '+synthetic:''}</b><a href="voices.html" target="_blank" rel="noopener">发音来源 ↗</a></div>${recordingSelector('单词发音口音')}</div>`:''
- return `<div class="tools"><div>${startButton()}${mode()}${speed()}${C().wordAudio?'':accent()}</div><div>${hiddenBtn('释义')}${wordFilter()}</div></div>
+ return `<div class="tools"><div>${startButton()}${mode()}${speed()}${C().wordAudio?continuousToggle():accent()}</div><div>${hiddenBtn('释义')}${wordFilter()}</div></div>
  <div class="sheet words">${sources}<div class="row labels"><span>单词 <small>${list.length}</small></span><span>国际音标</span><span>词性</span><span>中文释义</span><span>收藏　掌握</span></div>
  ${list.map(({w,key,i})=>`<div class="row" id="word-${i}" data-track="w${i}">
  <div class="vocab">${wordButton(i)}<div class="wordName">${btn('detail:'+i,esc(w[0]),'english',esc('查看 '+w[0]+' 的用法'))}${C().wordAudio?wordLabel(i):''}</div></div>

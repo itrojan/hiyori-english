@@ -25,7 +25,9 @@
 <script src="course.js?v=en1"></script>
 <script src="app.js?v=en1"></script>
 <script src="study.js?v=en1"></script>
+<script src="library.js?v=en1"></script>
 <script src="media.js?v=en1"></script>
+<script src="listening.js?v=en1"></script>
 <script src="controls.js?v=en1"></script>
 <script src="auth-sdk.js"></script>
 <script src="cloud.js"></script>

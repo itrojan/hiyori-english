@@ -46,7 +46,7 @@ async function loadCourse(){
  loader.textContent=''
  if(C().loading)loader.textContent='正在加载教材，首课可直接学习。'
  const sdk=window.HiyoriAuth||script('auth-sdk')
- await Promise.all([...pending].map(loadVolume))
+ await Promise.all([...pending].map(v=>loadingBooks[v]=loadVolume(v)))
  if(pending.size)loader.innerHTML='部分课程暂未加载，已打开的课程可继续学习。<button id="retryCourse">重新加载</button>'
  else {
   loader.textContent=''

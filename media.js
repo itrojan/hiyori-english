@@ -5,15 +5,15 @@ const lessonKey=()=>volume+'-'+state.id
 const individual=()=>resources.get(lessonKey())
 // Both recordings share the displayed text. Only their actual cue times differ.
 const britishLines=new WeakMap()
-function britishFor(row){
+function britishFor(row,l=state.id){
  if(row.uk)return row.uk
  // A previously imported US-only pack can still use the online UK track
  // if its text is identical. Never attach unrelated audio to a custom text.
- const original=books[volume][volume===0?state.id-state.id%2:state.id]?.reading
+ const original=books[volume][volume===0?l-l%2:l]?.reading
  if(original?.uk&&original.lines.length===row.lines.length&&row.lines.every((line,i)=>line[0]===original.lines[i][0]))return original.uk
 }
-function recordingFor(row){
- const uk=britishFor(row)
+function recordingFor(row,l=state.id){
+ const uk=britishFor(row,l)
  if(uk&&state.accent===0){
   if(!uk.audio)uk.audio=URL.createObjectURL(uk.blob)
   if(!britishLines.has(row))britishLines.set(row,row.lines.map(([en,zh],i)=>[en,zh,uk.times[i]]))
@@ -32,6 +32,7 @@ function local(){
 const usingLocal=()=>!!(local()?.on&&local().lines?.length)
 const lines=()=>usingLocal()?local().lines:C().text
 const localAudioTag=()=>local()?.packed?'':local()?.on&&local().audio?'<div class="sectionHead">'+btn('localTrack',icon('play',14)+'播放本机录音','outline')+'<small>'+(usingLocal()&&lines().some(a=>a[2]!=null)?'字幕已关联原声':'无时间戳，单句使用合成发音')+'</small></div>':''
+let listening=null
 let queue=[],at=0,paused=false,run=0,nextTimer,clipAudio,rec,stream,voiceURL,recToken=0,speech
 const player=$('#player')
 // A server without byte ranges cannot seek some MP3 streams. Keep at
@@ -54,9 +55,10 @@ async function cacheSpeech(src){
 }
 function stop(){
  run++;clearTimeout(nextTimer);clearInterval(clipAudio?.poll)
+ if(listening){listening.dispose();listening=null}
  if(clipAudio){clipAudio.pause();clipAudio=null}
  if(speech){window.speechSynthesis?.cancel();speech=null}
- paused=false;queue=[];player.hidden=true;highlight()
+ paused=false;queue=[];player.hidden=true;player.innerHTML='';highlight()
 }
 function highlight(scroll=false){
  $$('.playing').forEach(x=>x.classList.remove('playing'))
@@ -73,21 +75,24 @@ function start(items,i=0,options){
  if(!items.length)return toast('当前没有可以播放的内容')
  if(recording)cancelMic()
  $$('audio').forEach(el=>el.pause())
- queue=items;at=i;playItem(options)
+ queue=items;at=i
+ if(options?.kind&&canListen(items))return beginListening(options)
+ playItem(options)
 }
 function wordReading([v,l]){
  return books[v-1][l-1]?.reading||library.get(packKey(v-1,l-1))
 }
-function wordEntry(i){
- const item={s:C().w[i][0],tag:'w'+i,word:i,dual:true}
- const clip=wordClip(i)
+function wordEntry(i,l=state.id){
+ const lesson=course[l]
+ const item={s:lesson.w[i][0],tag:'w'+i,word:i,dual:true}
+ const clip=lesson.wordAudio?.[i]?.[state.accent]
  if(!clip){
-  const d=dictionaryVoice(i)
+  const d=lesson.voices?.[i]?.[state.accent]
   return d?{...item,src:'audio/dict/'+d.id+'.mp3',t:0,caption:voiceName(d)}:item
  }
- const code=volume+1+'-'+String(state.id+1).padStart(3,'0')
+ const code=volume+1+'-'+String(l+1).padStart(3,'0')
  const src='audio/words/'+(state.accent?'us-':'uk-')+code+'.mp3'
- return {...item,src,t:clip[0]/100,end:clip[1]/100,caption:sourceCaption(sourceOf(clip))}
+ return {...item,src,t:clip[0]/100,end:clip[1]/100,caption:sourceCaption(sourceOf(clip),l)}
 }
 function sentenceForWord(ref,i){
  const track=wordReading(ref),n=ref[2],audio=state.accent?track:track?.uk
@@ -114,24 +119,31 @@ function playWords(indices,current,options){
   return toast((current==null?'当前列表的':C().w[current][0]+' · ')+['英音','美音'][state.accent]+'待补录')
  }
  if(current==null&&items.length<indices.length)toast('已跳过 '+(indices.length-items.length)+' 个待补录的词')
- return start(items,pos,options)
+ return start(items,pos,{...options,kind:current==null||options?.kind==='words'?'words':state.mode===2?'word':null})
 }
 function playAll(tag,index,options){
- if(tag==='word')return playWords([index],index,options)
+ if(tag==='word'){
+  if(state.tab===0&&state.mode===2&&!panel.open){
+   const indices=wordList().map(o=>o.i)
+   if(indices.includes(index))return playWords(indices,index,{...options,kind:'words'})
+  }
+  return playWords([index],index,options)
+ }
  if(state.tab===0)return playWords(wordList().map(o=>o.i),null,options)
  const m=local()
  if(m?.on&&m.audio&&!usingLocal()&&!tag)return start([{s:'本机录音',src:m.audio,t:0}])
  const list=lines().map(([s,zh,t],i)=>({s,tag:'s'+i,...(m?.on&&m.audio&&t!=null?{src:m.audio,t,end:m.lines[i+1]?.[2]??m.end,dual:m.dual}:{})}))
- start(list,index||0,options)
+ start(list,index||0,{...options,kind:m?.packed?'lines':null})
 }
 function fullTrack(options){
  const m=local()
- start([{s:'完整录音',src:m.audio,dual:m.dual,t:0,follow:usingLocal()&&m.lines.every(a=>a[2]!=null)?m.lines:null}],0,options)
+ start([{s:'完整录音',src:m.audio,dual:m.dual,t:0,follow:usingLocal()&&m.lines.every(a=>a[2]!=null)?m.lines:null}],0,{...options,kind:m?.packed?'full':null})
 }
 function recordingSelector(label='课文录音口音'){
  return `<div role="group" aria-label="${label}" class="voiceToggle">${['英音','美音'].map((s,i)=>`<button type="button" data-do="voice:${i}" aria-pressed="${state.accent===i}">${s}</button>`).join('')}</div>`
 }
 function resumeRecording(){
+ if(listening)return listening.rebuild('accent')
  const item=queue[at]
  if(!item?.dual)return
  const options={hold:paused}
@@ -166,9 +178,11 @@ function followLine(entry,time){
  entry.s=i<0?'完整录音 · 开场':entry.follow[i][0]
  const title=$('.playingTitle b')
  if(title)title.textContent=blind?'盲听中':entry.s
- highlight(true)
+ highlight(!document.hidden)
 }
 function playerCaption(){
+ if(listening?.blocked)return '音频已就绪，点继续播放'
+ if(listening?.loading)return '正在准备音频…'
  const item=queue[at]
  if(item.word!=null||item.ref)return (queue.length>1?(at+1)+' / '+queue.length+' · ':'')+item.caption
  return item.follow?'完整录音':(at+1)+' / '+queue.length+' · '+(item.src?'配套录音':accents[state.accent]+'合成朗读')
@@ -275,6 +289,7 @@ function playItem({hold=false,seek:jumpTo}={}){
  synth.resume();synth.speak(u)
 }
 function advance(n,auto=false){
+ if(listening)return listening.step(n)
  if(!queue.length)return
  if(!auto&&queue[at].follow&&clipAudio){
   const entry=queue[at],i=Math.min(entry.follow.length-1,Math.max(-1,entry.index+n))
@@ -285,6 +300,7 @@ function advance(n,auto=false){
  playItem()
 }
 function pause(){
+ if(listening)return listening.hold(!paused)
  if(!queue.length)return
  paused=!paused
  if(clipAudio?.inGap){clearTimeout(nextTimer);if(!paused)return advance(1,true)}

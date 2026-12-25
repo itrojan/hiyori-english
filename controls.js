@@ -32,7 +32,10 @@ function progress(){
  modal('学习进度',states.map((s,v)=>`<div class="statline">${btn('vol:'+v,titles[v]+' · '+names[v],'green')}<b>${s.done.length} / ${books[v].length} 课</b></div><div class="bar"><div style="width:${s.done.length/books[v].length*100}%"></div></div><p>掌握 ${s.known.length} / ${bookWords[v].length} 词　收藏 ${s.favs.length}　错题 ${s.wrong.length}</p>`).join('')+btn('collection:due','查看到期复习','primary'))
 }
 function settings(){
- modal('学习设置',`<div class="setting">朗读口音 ${accent()}</div><div class="setting">语速 ${speed()}</div><div class="setting">跟读间隔 ${choices('gap',gaps.map(x=>x+' 秒'),gaps.indexOf(state.gap),'跟读间隔')}</div><div class="setting">播放方式 ${mode()}</div><div class="setting">字体大小 ${choices('large',['标准','大号'],Number(state.large),'字体大小')}</div>
+ modal('学习设置',`<div class="setting">朗读口音 ${accent()}</div><div class="setting">语速 ${speed()}</div><div class="setting">跟读间隔 ${choices('gap',gaps.map(x=>x+' 秒'),gaps.indexOf(state.gap),'跟读间隔')}</div><div class="setting">播放方式 ${mode()}</div>
+ ${canStreamLessons()?'<div class="setting">连续听读 '+continuousToggle()+'</div>':'<p>请在支持网页音频的浏览器中打开 <a href="https://en.tabsix.com/?materials=1">在线听读</a>，使用锁屏播放和跨课连播。</p>'}
+ <p>在课文页点「逐句播放」或「完整录音」，在单词页点「全部播放」。听到声音后可锁屏。支持的手机会显示暂停、继续和切换条目的按钮。</p>
+ <p>跨课连播会按课序听到本册末课。第一册课文跳过共用录音的相邻课，单词按课播放并沿用筛选。列表循环会回到起始课，单句循环会重复当前句、单词或完整录音。</p><div class="setting">字体大小 ${choices('large',['标准','大号'],Number(state.large),'字体大小')}</div>
  <p>单词标为「本课原声」或注明课号时，播放从教材朗读中截取的词音。点单词可以查看出处、试听原句。补充录音来自维基词典、Lingua Libre 和开放语料库，标为原句切片的录音保留了语境中的发音，点词可查署名和许可。缺少合适真人录音时，使用 OpenAI Sound 预先生成的词音，标为「AI 合成」或「教材＋合成」。空格键可暂停或继续。音标为词典读音，部分词仅有一种音标。</p>
  <div class="inline">${btn('backup','导出进度','outline')}${btn('restore','导入进度','outline')}${btn('stats','学习统计','outline')}</div>
  <p>${publicReadings?'四册课文支持英音和美音。播放中切换口音会从当前句重听，暂停时切换会保持暂停。':'可在「我的教材」中打开课文和录音。'}<a href="https://github.com/itrojan/hiyori-english#readme" target="_blank" rel="noopener">来源与使用说明 ↗</a></p><a href="https://ja.tabsix.com" target="_blank" rel="noopener">日和日语 ↗</a>`,'settings')
@@ -71,8 +74,9 @@ document.addEventListener('change',e=>{
   state[key]=key==='gap'?gaps[i]:key==='speed'?rates[i]:key==='large'?!!i:i
   save()
   if(queue.length){
-   if(clipAudio&&key==='speed')clipAudio.playbackRate=state.speed
-   if(!clipAudio&&key==='speed'&&!paused)playItem();else playerBar()
+   if(listening&&['mode','gap','speed'].includes(key))listening.rebuild(key)
+   else if(clipAudio&&key==='speed')clipAudio.playbackRate=state.speed
+   if(!listening){if(!clipAudio&&key==='speed'&&!paused)playItem();else playerBar()}
   }
  }
  render()
@@ -106,6 +110,11 @@ document.addEventListener('click',e=>{
  case 'collection':return collection(x)
  case 'stats':return progress()
  case 'settings':return settings()
+ case 'continuous':
+  state.continuous=!state.continuous;save()
+  $$('[data-do="continuous"]').forEach(b=>b.setAttribute('aria-checked',String(state.continuous)))
+  if(listening)listening.rebuild('continuous')
+  return toast(state.continuous?(state.mode===2?'已开启跨课连播，退出单句循环后生效':'已开启连播，播放到本册末课'):'仅播放当前课')
  case 'backup':return backup()
  case 'restore':return $('#restore').click()
  case 'account':return account?account.open():toast('账号服务还在加载，请稍后重试')

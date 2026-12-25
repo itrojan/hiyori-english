@@ -336,3 +336,27 @@ ruby{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
  .wordByline{font-size:11px}
  .wordDetail .wordSounds{padding:9px}
 }
+
+.continuous{color:#53695f;gap:7px;min-height:34px;padding:0 4px;font-size:13px;white-space:nowrap}
+.continuous span{display:inline-block;width:30px;height:18px;background:#c3cec6;border-radius:12px;padding:3px;transition:background .18s}
+.continuous span:after{content:"";display:block;width:12px;height:12px;border-radius:50%;background:white;box-shadow:0 1px 2px #15362622;transition:transform .18s}
+.continuous[aria-checked=true]{color:var(--green);font-weight:600}
+.continuous[aria-checked=true] span{background:var(--green)}
+.continuous[aria-checked=true] span:after{transform:translateX(12px)}
+.playerInfo small{font-variant-numeric:tabular-nums}
+@media(max-width:620px){
+ .continuous{font-size:12px;gap:5px;padding:0 1px}
+ .tools>div:has(.continuous){width:100%}
+ .tools .continuous{margin-left:auto}
+ .tools:has(.continuous) .mode>svg:first-child{display:none}
+}
+@media(max-width:389px){
+ .tools:has(.continuous)>div{gap:4px}
+ .tools:has(.continuous) .choice,.tools:has(.continuous) .primary{padding-inline:6px}
+}
+@media(max-width:350px){
+ .tools:has(.continuous) .choice{gap:2px;padding-inline:4px}
+ .tools:has(.continuous) .primary{padding-inline:4px}
+ .continuous span{width:26px}
+ .continuous[aria-checked=true] span:after{transform:translateX(8px)}
+}
