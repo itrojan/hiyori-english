@@ -17,7 +17,7 @@
 </header>
 <div class="scrim" data-do="menu"></div>
 <aside><div id="sideTitle"></div><div id="catalog"></div><div id="stats"></div></aside>
-<main><div class="wrap"><div id="banner"></div><div id="tabs"></div><div id="resumeBar" hidden></div><section id="content"></section><div id="turn"></div></div></main>
+<main><div class="wrap"><div id="offlineNote" hidden></div><div id="banner"></div><div id="tabs"></div><div id="resumeBar" hidden></div><section id="content"></section><div id="turn"></div></div></main>
 <div id="player" hidden></div>
 <dialog id="panel"></dialog>
 <div id="toast" role="status"></div>
@@ -29,6 +29,7 @@
 <script src="media.js?v=en1"></script>
 <script src="listening.js?v=en1"></script>
 <script src="playback.js?v=en1"></script>
+<script src="offline.js?v=en1"></script>
 <script src="controls.js?v=en1"></script>
 <script src="auth-sdk.js"></script>
 <script src="cloud.js"></script>

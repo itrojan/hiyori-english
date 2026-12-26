@@ -35,6 +35,7 @@ function settings(compact=false){
  if(compact)return modal('播放设置',listeningSettings(),'playbackSettings')
  modal('学习设置',`<div class="setting">朗读口音 ${accent()}</div><div class="setting">语速 ${speed()}</div><div class="setting">播放方式 ${mode()}</div>
  ${listeningSettings()}
+ ${downloads?'<div class="setting">离线学习 '+btn('downloads',icon('download',16)+'下载与管理','outline')+'</div>':''}
  <div class="setting">字体大小 ${choices('large',['标准','大号'],Number(state.large),'字体大小')}</div>
  ${canStreamLessons()?'<p>在手机和电脑登录同一账号，在一端暂停，另一端点「继续听」即可接着播放。游客续播记录仅保存在当前浏览器。</p>':'<p>请在支持网页音频的浏览器中打开 <a href="https://en.tabsix.com/?materials=1">在线听读</a>，使用锁屏播放和跨课连播。</p>'}
  <p>在课文页点「逐句播放」或「完整录音」，在单词页点「全部播放」。听到声音后可锁屏。支持的手机会显示暂停、继续和切换条目的按钮。</p>

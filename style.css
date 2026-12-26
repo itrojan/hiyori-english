@@ -381,3 +381,41 @@ ruby{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
  .playerInfo{gap:5px}
  .clockButton{padding:4px 6px}
 }
+
+/* Offline course library */
+.material.downloadOpen{bottom:auto;top:15px}
+.lesson.cached .num{position:relative}
+.lesson.cached .num:after{content:'';position:absolute;width:7px;height:7px;bottom:-2px;right:-2px;border-radius:50%;background:#399873;outline:1px solid white}
+#offlineNote,.dlSummary,.dlSpace,.dlRow,#dlProgress>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#offlineNote{padding:10px 13px;margin-bottom:10px;border-radius:10px;background:#e6f3e9;color:var(--strong);font-size:13px}
+#offlineNote button{flex:none}
+.downloadPanel{width:min(530px,94vw)}
+.downloadPanel .modalbody{padding-top:15px}
+.dlIntro{font-size:14px;color:#47665a}
+.dlBooks{display:flex;width:100%;margin:13px 0}
+.dlBooks button{flex:1;font-size:14px}
+.dlSummary{padding:15px;background:#edf6ef;border-radius:12px}
+.dlSummary small{display:block;margin-top:3px}
+.dlSummary button{flex:none}
+.dlSpace{margin-top:12px;color:#556b60;font-size:12px}
+.removeOne{min-height:32px;font-size:13px;color:#886253;padding:0 4px}
+.downloadPanel .dlHint{font-size:12px;line-height:1.65;margin:5px 0 14px}
+.dlRows{border-top:1px solid var(--border)}
+.dlRow{min-height:53px;border-bottom:1px solid var(--border)}
+.dlRow.current .dlTitle{color:var(--strong);font-weight:600}
+.dlTitle{justify-content:flex-start;padding:13px 0;text-align:left;font-size:14px;flex:1;min-width:0}
+.dlTitle span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlTitle small{min-width:23px;font-variant-numeric:tabular-nums}
+.dlTitle em{font-weight:500;line-height:1.5;font-style:normal;white-space:nowrap;background:#e2f2e7;color:var(--green);font-size:11px;padding:2px 5px;border-radius:5px}
+.dlRow .outline{font-variant-numeric:tabular-nums;min-width:95px;height:34px;padding-inline:8px}
+#dlProgress:not(:empty){color:var(--strong);font-size:13px;margin-top:12px}
+#dlProgress progress{width:100%;height:9px;accent-color:var(--green)}
+#dlProgress button{min-height:34px;flex:none}
+@media(max-width:690px){
+ .material.downloadOpen{top:9px}
+ .dlBooks button{padding:6px 4px;font-size:13px}
+ .dlSummary{padding:12px}
+ .dlSpace,#offlineNote{font-size:12px}
+ .dlTitle{gap:4px}
+ .dlRow .outline{min-width:82px}
+}

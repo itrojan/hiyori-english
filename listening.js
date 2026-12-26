@@ -104,7 +104,7 @@ function listeningNeighbor(plan,l,direction){
  for(let j=(paired?l-l%2:l)+stride*direction;j>=0&&j<course.length;j+=stride*direction){
   if(course[j].loading)return null
   const next=listeningGroup(plan.kind,j)
-  if(next.items.length)return next
+  if(next.items.length&&!(downloads&&next.items.some(downloads.missing)))return next
  }
  return null
 }
@@ -268,7 +268,7 @@ function beginListening({kind,seek=0,hold:initialPause=false,pass=1,origin=state
  slider.oninput=()=>{if(cue)jump(cue.start+slider.value/1000*Math.min(cue.length,audio.duration))}
  function visible(){
   if(document.hidden)remember(true)
-  else{sync();highlight(true);system.position(audio)}
+  else{sync();remember(true);highlight(true);system.position(audio)}
  }
  document.addEventListener('visibilitychange',visible)
  function dispose(finished=false){
@@ -416,6 +416,11 @@ function beginListening({kind,seek=0,hold:initialPause=false,pass=1,origin=state
      if(!valid()||!audio.ended||sleepExpired())return
     }
     if(!block.next)return stop({finished:true})
+    if(downloads&&block.next.items.some(downloads.missing)){
+     const next=listeningNeighbor(plan,state.id,1)
+     if(!next)return stop({finished:true})
+     return load(next,0)
+    }
     load(block.next,0,0,upcoming)
    }
    // The embedded first lesson can play before the rest of a book arrives.

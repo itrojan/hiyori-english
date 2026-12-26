@@ -151,9 +151,26 @@ for(const [v,book] of books.entries())for(const [l,lesson] of book.entries()){
  }
 }
 if(used.size!==Object.keys(files).length||readdirSync('audio/dict').some(f=>f.endsWith('.mp3')&&!used.has(f.slice(0,-4))))throw Error('Unreferenced dictionary recording')
-const js=['app','study','library','media','listening','playback','controls'].map(f=>read(f+'.js')).join('\n;\n')
-const version=createHash('sha256').update(raw+readings+british+clippings+supplement+js+read('account.js')+read('bootstrap.js')).digest('hex').slice(0,10)
+// A single download includes both accents. Keep shared lesson tracks and
+// dictionary entries addressable by their original, deduplicated URLs.
+const assets={}
+const packs=books.map((book,v)=>book.map((c,l)=>{
+ const row=book[v===0?l-l%2:l].reading
+ const id=(v+1)+'-'+String(l+1).padStart(3,'0')
+ const paths=new Set(['audio/words/uk-'+id+'.mp3','audio/words/us-'+id+'.mp3',row.uk.audio,row.audio])
+ for(const d of Object.values(c.voices).flat())if(d)paths.add('audio/dict/'+d.id+'.mp3')
+ for(const path of paths)if(!assets[path]){
+  const bytes=readFileSync(path)
+  assets[path]=[bytes.length,createHash('sha256').update(bytes).digest('hex')]
+ }
+ return [...paths]
+}))
+const js=['app','study','library','media','listening','playback','offline','controls'].map(f=>read(f+'.js')).join('\n;\n')
+const hash=createHash('sha256').update(raw+readings+british+clippings+supplement+js+JSON.stringify({assets,packs}))
+for(const name of ['account.js','bootstrap.js','sw.js','style.css','page.template','cloud.js','auth-sdk.js','icon.svg','london.svg','voices.template'])hash.update(read(name))
+const version=hash.digest('hex').slice(0,10)
 const json=obj=>JSON.stringify(obj).replaceAll('<','\\u003c')
+writeFileSync('offline-index.json',json({build:version,assets,packs}))
 writeFileSync('voices.html',read('voices.template').replace('/*VOICE_INDEX*/',()=>json({files,coverage,total:books.flat().reduce((n,lesson)=>n+lesson.w.length,0)})))
 const gaps=coverage.filter(row=>!row[4]).map(([book,lesson,word,a])=>[book,lesson,word,['英音','美音'][a]].join('\t'))
 writeFileSync('voice-gaps.tsv',['\uFEFF册号\t课号\t单词\t待补口音',...gaps].join('\n')+'\n')

@@ -8,6 +8,7 @@ const totals=bs=>types.map(k=>bs.reduce((n,s)=>n+s[k].length,0))
 const uidKey=id=>'english.account.1.'+id
 const loginKey='english.login.v1'
 let user=null, shadow={}, outstanding=null, writing=false, syncTimer, auth, status='', busy=false, needsRefresh=false
+let lastBeacon=0,lastSent=null
 let resumeTimer,lastPost=0,lastPull=0,urgent=false,access=null
 const hasKeys=x=>Object.keys(x).length>0
 const pack=(bs=states,v=volume)=>{
@@ -91,7 +92,19 @@ function schedule(wait){
 function resume(r=user&&(outstanding||read(user.id))){
  return r&&(r.pending.resume||r.data.resume)
 }
+// A backgrounded tab can still receive native media events with its timers frozen.
+// Send only the compact position. Normal account sync acknowledges it on return.
+function sendPosition(force){
+ if(!user||!access||!navigator.onLine)return
+ const now=Date.now()
+ if(!force&&now-lastBeacon<6000)return
+ const pending=(outstanding||read(user.id)).pending.resume
+ if(!pending||pending.id===lastSent&&now-lastBeacon<2000)return
+ lastBeacon=now;lastSent=pending.id
+ fetch(syncURL,{...requestOptions(user.id,access,{resume:pending}),keepalive:true}).catch(()=>{})
+}
 function queueResume(){
+ if(document.hidden)return sendPosition(false)
  if(resumeTimer||!navigator.onLine)return
  resumeTimer=setTimeout(()=>{
   resumeTimer=null
@@ -101,6 +114,7 @@ function queueResume(){
 function flushResume(){
  if(!user||!(outstanding||read(user.id)).pending.resume)return
  urgent=true
+ if(document.hidden)return sendPosition(true)
  if(navigator.onLine)sync()
 }
 function saveResume(position,immediate=false,legacy=false){
@@ -130,7 +144,8 @@ function capture(){
  Object.assign(r.pending,patch)
  shadow=next
  cache(user.id,r)
- status='待同步';paint();schedule(450)
+ status=navigator.onLine?'待同步':'离线，进度暂存本机';paint()
+ if(navigator.onLine)schedule(450)
  return true
 }
 const timed=(url,options={})=>{
@@ -160,7 +175,7 @@ async function exchange(me){
  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('sync')
  const latest=outstanding||read(me.id)
  lastPull=Date.now()
- if(Number.isSafeInteger(data._clock))latest.skew=Math.round(data._clock-(started+lastPull)/2)
+ if(lastPull-started<10000&&Number.isSafeInteger(data._clock))latest.skew=Math.round(data._clock-(started+lastPull)/2)
  for(const k of Object.keys(sent)){
   const unchanged=k==='resume'?latest.pending.resume?.id===sent.resume.id:latest.pending[k]===sent[k]
   if(unchanged)delete latest.pending[k]
@@ -196,6 +211,7 @@ let active=null
 function sync(){
  const me=user
  if(!me)return Promise.resolve()
+ if(!navigator.onLine){status='离线，进度暂存本机';paint();return Promise.resolve()}
  if(active)return active
  writing=true;status='正在同步…';paint()
  const job=()=>exchange(me)
@@ -213,7 +229,7 @@ function changeUser(session){
  if((next?.id||null)===(user?.id||null))return
  stop();cancelSleep()
  if(user)try{localStorage.removeItem(resumeKey())}catch{}
- clearTimeout(resumeTimer);resumeTimer=null;lastPost=lastPull=0;urgent=false
+ clearTimeout(resumeTimer);resumeTimer=null;lastPost=lastPull=lastBeacon=0;lastSent=null;urgent=false
  closePanel();panel.replaceChildren();clearTimeout(syncTimer);active=null;outstanding=null;writing=false;needsRefresh=false
  user=next?{id:next.id,name:next.email||'学习者'}:null
  if(!user){status='';display(guest(),true);return}
@@ -375,25 +391,31 @@ window.addEventListener('storage',e=>{
 account={id:()=>user?.id,signedIn:()=>!!user,save:capture,paint,open,resume,saveResume,flushResume,refreshResume}
 paint()
 if(!cfg||!window.HiyoriAuth)return
+// A session may need a token refresh while the device is offline. Keep the
+// last signed-in profile's edits in its own queue until Auth can reconnect.
+if(!navigator.onLine){
+ const saved=loadJSON(loginKey)
+ if(saved?.user?.id&&saved.refresh_token)changeUser(saved)
+}
 auth=new HiyoriAuth.AuthClient({
  url:cfg.url+'/auth/v1',headers:{apikey:cfg.key},storageKey:loginKey,
  persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,fetch:timed
 })
 auth.onAuthStateChange((event,session)=>{
+ if(event==='INITIAL_SESSION'&&!session&&!navigator.onLine&&loadJSON(loginKey)?.user?.id===user?.id)return
  if(['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT','TOKEN_REFRESHED'].includes(event))changeUser(session)
 })
 window.addEventListener('online',()=>sync())
-window.addEventListener('focus',()=>{if(user&&!document.hidden&&Date.now()-lastPull>2000)sync()})
+window.addEventListener('offline',()=>{if(user){status='离线，进度暂存本机';paint()}})
+window.addEventListener('focus',()=>{if(user&&!document.hidden&&!writing)sync()})
 // pagehide may leave no time for a token refresh or a queued lock. Send
 // only the last small marker and leave it in the retry queue until acked.
-window.addEventListener('pagehide',()=>{
- if(!user||!access||!navigator.onLine)return
- const pending=(outstanding||read(user.id)).pending.resume
- if(pending)fetch(syncURL,{...requestOptions(user.id,access,{resume:pending}),keepalive:true}).catch(()=>{})
-})
+window.addEventListener('pagehide',()=>sendPosition(true))
 document.addEventListener('visibilitychange',()=>{
  if(!user)return
- if(!document.hidden||hasKeys((outstanding||read(user.id)).pending))sync()
+ if(!document.hidden)return sync()
+ sendPosition(true)
+ if(Object.keys((outstanding||read(user.id)).pending).some(k=>k!=='resume'))sync()
 })
 window.addEventListener('pageshow',e=>{if(e.persisted)sync()})
 setInterval(()=>{if(user&&!document.hidden&&navigator.onLine)sync()},45000)

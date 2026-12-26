@@ -1,6 +1,7 @@
 'use strict'
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], pad=x=>String(x).padStart(2,'0')
 const paths={
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
  person:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-1a8 6 0 0 1 16 0v1',
  menu:'M3 6h18M3 12h18M3 18h18', list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
  search:'M18 10.5a7.5 7.5 0 1 1-15 0a7.5 7.5 0 1 1 15 0ZM16 16l5 5',
@@ -95,13 +96,14 @@ function catalog(){
  $('#sideTitle').innerHTML='<b>课程目录</b><small>'+names[volume]+'</small>'+ib('expand',expanded.size?'up':'down',expanded.size?'全部收起':'全部展开')
  $('#catalog').innerHTML=sections().map(u=>{
   const start=u*unitSize(),open=expanded.has(u)
-  return btn('unit:'+u,icon('folder',17)+'第'+('一二三四五六七八九十'[u]||['十一','十二'][u-10])+'单元<small>'+pad(start+1)+' – '+pad(start+unitSize())+'</small>'+icon(open?'up':'down',15),'unit '+(uid()===u?'now':''))+(open?course.slice(start,start+unitSize()).map((l,j)=>btn('lesson:'+(start+j),`<span class="num">${pad(start+j+1)}</span><span>${esc(l.zh)}</span>${has('done',start+j)?icon('done',15):''}`,'lesson '+(state.id===start+j?'selected':''),esc(l.en))).join(''):'')
+  return btn('unit:'+u,icon('folder',17)+'第'+('一二三四五六七八九十'[u]||['十一','十二'][u-10])+'单元<small>'+pad(start+1)+' – '+pad(start+unitSize())+'</small>'+icon(open?'up':'down',15),'unit '+(uid()===u?'now':''))+(open?course.slice(start,start+unitSize()).map((l,j)=>btn('lesson:'+(start+j),`<span class="num">${pad(start+j+1)}</span><span>${esc(l.zh)}</span>${has('done',start+j)?icon('done',15):''}`,'lesson '+(state.id===start+j?'selected':'')+(downloads?.has(volume,start+j)?' cached':''),esc(l.en))).join(''):'')
  }).join('')
  stats()
 }
 function courseHead(){
  const c=C()
- $('#banner').innerHTML=`<div class="title"><div class="tag"><b>第 ${pad(state.id+1)} 课</b> <span>${titles[volume]} · ${names[volume]}</span></div><h1 lang="en" class="${c.en.length>22?'long':''}">${esc(c.en)}</h1><div class="translation">${esc(c.zh)}${speak('title',c.en)}</div></div>`+btn('materials',icon('book',16)+(library.size?'四册教材':publicReadings?'教材设置':'我的教材'),'material')
+ $('#banner').innerHTML=`<div class="title"><div class="tag"><b>第 ${pad(state.id+1)} 课</b> <span>${titles[volume]} · ${names[volume]}</span></div><h1 lang="en" class="${c.en.length>22?'long':''}">${esc(c.en)}</h1><div class="translation">${esc(c.zh)}${speak('title',c.en)}</div></div>`+btn('materials',icon('book',16)+(library.size?'四册教材':publicReadings?'教材设置':'我的教材'),'material')+(downloads?.button()||'')
+ downloads?.indicators()
  $('#tabs').innerHTML=tabs.map((t,i)=>btn('tab:'+i,icon(symbols[i],18)+t+(i<3?'<small>'+[c.w,lines(),c.g][i].length+'</small>':''),'tab '+(state.tab===i?'active':''))).join('')+btn('done',icon('done',17)+(has('done',state.id)?'已学完':'标记学完'),'finish '+(has('done',state.id)?'green':''))
 }
 function render(){

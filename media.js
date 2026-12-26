@@ -73,6 +73,7 @@ function highlight(scroll=false){
  }
 }
 function start(items,i=0,options){
+ if(downloads&&items.some(downloads.missing))return toast('当前离线，这段录音尚未下载')
  stop({replacing:true})
  if(!items.length)return toast('当前没有可以播放的内容')
  if(recording)cancelMic()
