@@ -151,7 +151,7 @@ for(const [v,book] of books.entries())for(const [l,lesson] of book.entries()){
  }
 }
 if(used.size!==Object.keys(files).length||readdirSync('audio/dict').some(f=>f.endsWith('.mp3')&&!used.has(f.slice(0,-4))))throw Error('Unreferenced dictionary recording')
-const js=['app','study','library','media','listening','controls'].map(f=>read(f+'.js')).join('\n;\n')
+const js=['app','study','library','media','listening','playback','controls'].map(f=>read(f+'.js')).join('\n;\n')
 const version=createHash('sha256').update(raw+readings+british+clippings+supplement+js+read('account.js')+read('bootstrap.js')).digest('hex').slice(0,10)
 const json=obj=>JSON.stringify(obj).replaceAll('<','\\u003c')
 writeFileSync('voices.html',read('voices.template').replace('/*VOICE_INDEX*/',()=>json({files,coverage,total:books.flat().reduce((n,lesson)=>n+lesson.w.length,0)})))

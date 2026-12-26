@@ -37,16 +37,18 @@ const titles=['第一册','第二册','第三册','第四册'], names=['英语�
 const tabs=['单词','课文','语法','练习','闪卡','测验'],symbols=['words','book','grammar','list','cards','quiz']
 const modes=['顺序播放','列表循环','单句循环','随机播放'],rates=[.6,.75,.85,1,1.15,1.25,1.5],gaps=[0,.65,1.5,3,5], accents=['英式','美式']
 const keys=books.map((_,v)=>'english.v1.'+v)
-const prefKeys=['speed','gap','mode','hide','large','showIPA','accent','continuous']
+const repeatCounts=[1,2,3,4,5]
+const prefKeys=['speed','gap','mode','hide','large','showIPA','accent','continuous','repeats']
 const indexBook=(b,v)=>b.flatMap((c,l)=>c.w.map((w,i)=>({v,l,w,i,key:l+'-'+i})))
 const bookWords=books.map(indexBook)
 const loadingBooks=[]
 const publicReadings=!!books[0][0].reading,initialTab=publicReadings?1:0
-function newState(){return {id:0,tab:initialTab,favs:[],known:[],wrong:[],done:[],work:{},speed:1,gap:.65,mode:0,continuous:false,hide:false,large:false,showIPA:false,accent:0}}
+function newState(){return {id:0,tab:initialTab,favs:[],known:[],wrong:[],done:[],work:{},speed:1,gap:.65,mode:0,continuous:false,repeats:1,hide:false,large:false,showIPA:false,accent:0}}
 function loadJSON(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 function cleanWork(obj){return Object.fromEntries(Object.entries(obj||{}).filter(([k,v])=>/^\d{1,3}-(?:[a-z]+)-\d{1,3}$/.test(k)&&typeof v==='string'&&v.length<600))}
 function validVolume(v){return Number.isInteger(v)&&books[v]?v:0}
 const states=keys.map(k=>Object.assign(newState(),loadJSON(k)))
+for(const s of states)if(!repeatCounts.includes(s.repeats))s.repeats=1
 let volume=validVolume(loadJSON('english.current')),course=books[volume],state=states[volume],all=bookWords[volume],account=null
 let scope=0,filter=0,blind=false,timer,expanded=new Set(),panel=$('#panel')
 const unitSize=()=>[12,12,10,8][volume],uid=()=>Math.floor(state.id/unitSize()),C=()=>course[state.id],has=(k,x)=>state[k].includes(x)
@@ -103,7 +105,7 @@ function courseHead(){
  $('#tabs').innerHTML=tabs.map((t,i)=>btn('tab:'+i,icon(symbols[i],18)+t+(i<3?'<small>'+[c.w,lines(),c.g][i].length+'</small>':''),'tab '+(state.tab===i?'active':''))).join('')+btn('done',icon('done',17)+(has('done',state.id)?'已学完':'标记学完'),'finish '+(has('done',state.id)?'green':''))
 }
 function render(){
- header();catalog()
+ header();catalog();showResume()
  if(C().loading){
   $('#banner').innerHTML='<div class="title"><h1>'+esc(C().en)+'</h1><div class="translation">'+esc(C().zh)+'</div></div>'
   $('#tabs').innerHTML=$('#turn').innerHTML=''

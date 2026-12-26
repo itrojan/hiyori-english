@@ -30,7 +30,7 @@ function unpack(d){
    const choices=k==='done'?book.map((_,j)=>j):bookWords[i].map(o=>o.key)
    s[k]=choices.filter(key=>d[i+'.'+k+'.'+key]===true)
   }
-  for(const [k,allowed] of Object.entries({speed:rates,gap:gaps,mode:[0,1,2,3],continuous:[true,false],hide:[true,false],large:[true,false],accent:[0,1],showIPA:[true,false]}))
+  for(const [k,allowed] of Object.entries({speed:rates,gap:gaps,mode:[0,1,2,3],continuous:[true,false],repeats:repeatCounts,hide:[true,false],large:[true,false],accent:[0,1],showIPA:[true,false]}))
    if(allowed.includes(d[k]))s[k]=d[k]
   return s
  })
@@ -48,9 +48,9 @@ function display(data,reset=false){
  const before=pack(), next=pack(bs,v)
  if(!reset&&!hasKeys(delta(before,next)))return
  const changedAccent=state.accent!==bs[v].accent
- const changedPlayback=['gap','speed','mode','continuous'].some(k=>state[k]!==bs[v][k])
+ const changedPlayback=['gap','speed','mode','continuous','repeats'].some(k=>state[k]!==bs[v][k])
  const jump=reset||volume!==v||states[v].id!==bs[v].id||states[v].tab!==bs[v].tab
- if(jump){stop();cancelMic();filter=0;scope=0;blind=false;document.body.classList.remove('navopen')}
+ if(jump){if(panel.className==='wordDetail')closePanel();stop();cancelMic();filter=0;scope=0;blind=false;document.body.classList.remove('navopen')}
  states.splice(0,states.length,...bs)
  volume=v;course=books[v];all=bookWords[v];state=states[v]
  shadow=next
@@ -148,6 +148,8 @@ function sync(){
 function changeUser(session){
  const next=session?.user
  if((next?.id||null)===(user?.id||null))return
+ stop();cancelSleep()
+ if(user)clearResume()
  closePanel();panel.replaceChildren();clearTimeout(syncTimer);active=null;outstanding=null;writing=false;needsRefresh=false
  user=next?{id:next.id,name:next.email||'学习者'}:null
  if(!user){status='';display(guest(),true);return}

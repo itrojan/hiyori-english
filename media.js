@@ -33,6 +33,7 @@ const usingLocal=()=>!!(local()?.on&&local().lines?.length)
 const lines=()=>usingLocal()?local().lines:C().text
 const localAudioTag=()=>local()?.packed?'':local()?.on&&local().audio?'<div class="sectionHead">'+btn('localTrack',icon('play',14)+'播放本机录音','outline')+'<small>'+(usingLocal()&&lines().some(a=>a[2]!=null)?'字幕已关联原声':'无时间戳，单句使用合成发音')+'</small></div>':''
 let listening=null
+let ordinaryPass=1
 let queue=[],at=0,paused=false,run=0,nextTimer,clipAudio,rec,stream,voiceURL,recToken=0,speech
 const player=$('#player')
 // A server without byte ranges cannot seek some MP3 streams. Keep at
@@ -53,12 +54,13 @@ async function cacheSpeech(src){
  }
  return seekableFiles.get(src)
 }
-function stop(){
+function stop({replacing=false,finished=false}={}){
  run++;clearTimeout(nextTimer);clearInterval(clipAudio?.poll)
- if(listening){listening.dispose();listening=null}
+ if(listening){listening.dispose(finished);listening=null}
  if(clipAudio){clipAudio.pause();clipAudio=null}
  if(speech){window.speechSynthesis?.cancel();speech=null}
- paused=false;queue=[];player.hidden=true;player.innerHTML='';highlight()
+ if(!replacing&&queue.length)cancelSleep()
+ paused=false;queue=[];player.hidden=true;player.innerHTML='';highlight();showResume()
 }
 function highlight(scroll=false){
  $$('.playing').forEach(x=>x.classList.remove('playing'))
@@ -71,11 +73,11 @@ function highlight(scroll=false){
  }
 }
 function start(items,i=0,options){
- stop()
+ stop({replacing:true})
  if(!items.length)return toast('当前没有可以播放的内容')
  if(recording)cancelMic()
  $$('audio').forEach(el=>el.pause())
- queue=items;at=i
+ queue=items;at=i;ordinaryPass=1;showResume();armSleep()
  if(options?.kind&&canListen(items))return beginListening(options)
  playItem(options)
 }
@@ -109,17 +111,31 @@ function playContext(i){
  closePanel()
  start([entry])
 }
+async function startFilteredWords(options){
+ const token=run
+ if(loadingBooks[volume])await loadingBooks[volume]
+ if(token!==run)return
+ if(course.some(c=>c.loading))return toast('本册目录未加载完整，请稍后重试')
+ const next=listeningNeighbor({kind:'words',cross:true},state.id,1)
+ if(!next)return toast('从本课到册末没有符合筛选条件的单词')
+ changeListeningLesson(next.l,'words')
+ start(next.items,0,{...options,kind:'words'})
+}
 function playWords(indices,current,options){
  // Retain the full list so switching accents can restore words previously skipped.
  const items=indices.map(i=>({...wordEntry(i),indices})).filter(o=>o.src)
  const pos=current==null?0:items.findIndex(o=>o.word===current)
  if(!items.length||pos<0){
   stop()
+  if(!indices.length&&current==null){
+   if(state.continuous&&canStreamLessons()&&state.mode!==2&&sleepFor!==-1)return startFilteredWords(options)
+   return toast('本课没有符合筛选条件的单词')
+  }
   if(!C().wordAudio)return toast('请打开听读包内的网页或在线单词页')
   return toast((current==null?'当前列表的':C().w[current][0]+' · ')+['英音','美音'][state.accent]+'待补录')
  }
  if(current==null&&items.length<indices.length)toast('已跳过 '+(indices.length-items.length)+' 个待补录的词')
- return start(items,pos,{...options,kind:current==null||options?.kind==='words'?'words':state.mode===2?'word':null})
+ return start(items,pos,{...options,kind:current==null||options?.kind==='words'?'words':state.mode===2||state.repeats>1?'word':null})
 }
 function playAll(tag,index,options){
  if(tag==='word'){
@@ -191,10 +207,17 @@ function playerBar(){
  if(!queue.length)return
  player.hidden=false
  const slider=player.querySelector('input[type=range]')
- player.innerHTML=`<div class="playingTitle"><div class="playerInfo"><small>${playerCaption()}</small>${queue[at].dual?recordingSelector(queue[at].word!=null?'单词发音口音':'课文录音口音'):''}</div><b>${esc(blind||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
+ const pass=listening?.pass||ordinaryPass
+ const count=itemRepeats(queue[at])
+ const progress=count>1?'<span class="pass">'+pass+'/'+count+' 遍</span>':''
+ const options=btn('playback',icon('time',15)+'<span data-countdown>'+sleepLabel()+'</span>'+progress,'clockButton','播放设置与定时停止')
+ player.innerHTML=`<div class="playingTitle"><div class="playerInfo"><small>${playerCaption()}</small>${options}${queue[at].dual?recordingSelector(queue[at].word!=null?'单词发音口音':'课文录音口音'):''}</div><b>${esc(blind||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
  <div class="transport">${ib('prev','prev','上一条')+ib('pause',paused?'play':'pause',paused?'继续':'暂停','playPause',17)+ib('next','next','下一条')}</div>
  <div class="playTools">${mode()}${speed()}${ib('stop','close','停止播放')}</div>`
  if(slider&&clipAudio)$('.playingTitle').append(slider)
+}
+function itemRepeats(entry){
+ return (entry.word!=null||entry.tag?.startsWith('s')&&!entry.follow)&&(state.mode!==2||sleepFor===-1)?state.repeats:1
 }
 function playItem({hold=false,seek:jumpTo}={}){
  const entry=queue[at];if(!entry)return stop()
@@ -217,11 +240,13 @@ function playItem({hold=false,seek:jumpTo}={}){
   }
   stop();toast(entry.src?(entry.src.startsWith('audio/')&&publicReadings?'录音暂时无法加载，请检查网络后重试':'无法播放，请检查本机录音或重新导入教材包'):'未能朗读，请检查设备的英语语音或切换口音重试')}
  const complete=()=>{
-  if(token!==run||ended||paused)return
+  if(token!==run||ended||paused||sleepExpired())return
   ended=true
-  if(queue.length===1&&state.mode!==2||state.mode===0&&at===queue.length-1)return stop()
+  const mode=sleepFor===-1?0:state.mode
+  const again=ordinaryPass<itemRepeats(entry)
+  if(!again&&(queue.length===1&&mode!==2||mode===0&&at===queue.length-1))return stop()
   if(clipAudio)clipAudio.inGap=true
-  nextTimer=setTimeout(()=>{if(token!==run||paused)return;advance(1,true)},state.gap*1000)
+  nextTimer=setTimeout(()=>{if(token!==run||paused||sleepExpired())return;advance(1,true)},state.gap*1000)
  }
  if(entry.src){
   const audio=clipAudio=reuse||new Audio(source)
@@ -265,7 +290,7 @@ function playItem({hold=false,seek:jumpTo}={}){
   }
   entry.index=null;audio.jump(jumpTo??entry.t)
   seek.oninput=()=>{if(audio.duration)audio.jump(entry.t+seek.value/1000*((entry.end||audio.duration)-entry.t))}
-  const tick=()=>{if(token!==run||paused||ended||pending!=null)return
+  const tick=()=>{if(token!==run||paused||ended||pending!=null||sleepExpired())return
    followLine(entry,audio.currentTime)
    if(audio.currentTime>=entry.end){audio.pause();clearInterval(audio.poll);complete()}
    progress(audio.currentTime)
@@ -295,8 +320,11 @@ function advance(n,auto=false){
   const entry=queue[at],i=Math.min(entry.follow.length-1,Math.max(-1,entry.index+n))
   clipAudio.jump(i<0?0:entry.follow[i][2]);return
  }
- if(auto&&state.mode===3)at=(at+1+Math.floor(Math.random()*(queue.length-1)))%queue.length
- else if(!auto||state.mode!==2)at=(at+n+queue.length)%queue.length
+ if(auto&&ordinaryPass<itemRepeats(queue[at])){ordinaryPass++;return playItem()}
+ ordinaryPass=1
+ const mode=sleepFor===-1?0:state.mode
+ if(auto&&mode===3)at=(at+1+Math.floor(Math.random()*(queue.length-1)))%queue.length
+ else if(!auto||mode!==2)at=(at+n+queue.length)%queue.length
  playItem()
 }
 function pause(){
