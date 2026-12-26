@@ -82,7 +82,7 @@ const startButton=()=>btn('play',icon('play',14)+'全部播放','primary')
 const hiddenBtn=txt=>btn('hide',icon(state.hide?'blind':'eye',17)+(state.hide?'显示':'隐藏')+txt,'outline')
 const reveal=(str,hidden)=>hidden?btn('reveal',esc(str),'masked','点按查看'):esc(str)
 function header(){
- document.title=C().en+' · 新概念英语'+titles[volume]+' · 日和英语'
+ document.title=C().en+' · 新概念英语'+titles[volume]+' · 英语学习'
  document.body.classList.toggle('large',state.large)
  $('#menu').innerHTML=icon('menu',23)
  $('#shelf').innerHTML=titles.map((a,v)=>`<button data-do="vol:${v}" aria-pressed="${v===volume}">${a}</button>`).join('')+choices('vol',titles,volume,'切换教材')

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>单词发音来源 · 日和英语</title>
+<title>单词发音来源 · 英语学习</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f8f5;color:#233831;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -58,7 +58,7 @@ footer{margin-top:18px}
 </head>
 <body>
 <main>
-<nav><a id="home" href="./?words=1">← 日和英语 · 单词</a><a download href="voice-synthetic.tsv">下载含合成语音的词表 ↓</a></nav>
+<nav><a id="home" href="./?words=1">← 英语学习 · 单词</a><a download href="voice-synthetic.tsv">下载含合成语音的词表 ↓</a></nav>
 <h1>单词发音来源</h1>
 <p>四册按课统计，英音和美音分别列出。优先使用教材原声，再补充可公开复用的真人录音。缺少合适真人录音时，用 OpenAI Sound 生成示范，逐条标为「AI 合成」或「教材＋合成」。</p>
 <div class="stats" id="stats"></div>
@@ -106,7 +106,7 @@ el('stats').innerHTML=accents.map((name,i)=>{
  const ready=total-rows.filter(r=>!r[4]).length,generated=rows.filter(r=>synthetic(r[4])).length
  return `<div><strong>${name} · 可听 ${ready} 条</strong>真人 ${ready-generated} 条　含合成 ${generated} 条</div>`
 }).join('')
-if(location.protocol==='file:')el('home').href='打开日和英语.html'
+if(location.protocol==='file:')el('home').href='打开英语学习.html'
 let active,page=0
 function stop(){
  if(!active)return

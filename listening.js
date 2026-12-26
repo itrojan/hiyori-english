@@ -185,7 +185,7 @@ function useSystemPlayer(actions){
    const lesson=titles[volume]+' · 第 '+(state.id+1)+' 课'
    const title=blind?'盲听练习':entry.follow?C().en:entry.s
    const type=entry.word!=null?entry.caption:entry.follow?'完整录音':'逐句播放'
-   try{session.metadata=new MediaMetadata({title,artist:lesson+' · '+label+' · '+type,album:'日和英语 · 新概念英语',
+   try{session.metadata=new MediaMetadata({title,artist:lesson+' · '+label+' · '+type,album:'英语学习 · 新概念英语',
     artwork:[{src:new URL('icon.svg',document.baseURI).href,type:'image/svg+xml',sizes:'any'}]})}catch{}
   },
   position(audio){

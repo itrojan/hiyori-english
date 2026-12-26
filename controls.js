@@ -46,7 +46,7 @@ function settings(compact=false){
 }
 function backup(){
  const link=document.createElement('a')
- link.download='日和英语-'+new Date().toISOString().slice(0,10)+'.json'
+ link.download='英语学习-'+new Date().toISOString().slice(0,10)+'.json'
  link.href=URL.createObjectURL(new Blob([JSON.stringify({site:'hiyori-english',volume,states})],{type:'application/json'}))
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
@@ -64,7 +64,7 @@ $('#restore').onchange=async e=>{
    return next
   })
   states.splice(0,4,...merged);state=states[volume];save();go(volume,state.id,state.tab);toast('已合并四册进度')
- }catch{toast('请使用日和英语导出的 JSON 备份')}
+ }catch{toast('请使用「英语学习」导出的 JSON 备份')}
 }
 document.addEventListener('change',e=>{
  const key=e.target.dataset.select,i=Number(e.target.value)

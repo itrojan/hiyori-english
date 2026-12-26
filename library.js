@@ -122,13 +122,13 @@ function libraryPanel(){
  <p>英音、美音各 276 段。第一册相邻两课共用一段。播放中切换口音会从当前句开始，便于对比跟读。</p>
  <div class="inline">${btn('readPack',icon('play',14)+'听读本课','primary')}${btn('pickPack','导入本机 ZIP','outline')}</div>
  <input type="file" id="packFile" hidden accept=".zip,application/zip">
- <p class="fine">在线听读无需导入。可选用日和英语四册 ZIP 替代在线录音，材料仅保存在当前浏览器中。</p></div>`
+ <p class="fine">在线听读无需导入。也可导入「英语学习」四册 ZIP 包，使用本机录音。材料仅保存在当前浏览器中。</p></div>`
  const note=folder?'已从本机文件夹载入，请将网页和 audio 文件夹保存在一起。':
   libraryMode==='session'?'浏览器无法保存材料。本次可用，关闭后需重新导入。':
   '保存在当前浏览器，不上传，也不随账号同步。同一浏览器中的其他账号也能使用。清除网站数据或更换设备后需重新导入。'
  return `<div class="packBox">
  <b>${ready?(library.get('0-0').uk?'四册已就绪 · 英美双音':'四册已就绪 · 本机美音'):'四册课文与录音'}</b>
- <p>${ready?'348 课可听读，第一册相邻两课共用一段录音。':'选择日和英语四册 ZIP，无需解压。导入后按课显示双语课文，可逐句点读、跟读和搜索。'}</p>
+ <p>${ready?'348 课可听读，第一册相邻两课共用一段录音。':'选择「英语学习」四册 ZIP 包，无需解压。导入后按课显示双语课文，可逐句点读、跟读和搜索。'}</p>
  <div class="inline">${ready?btn('readPack',icon('play',14)+'听读本课','primary'):''}
  ${folder?'':btn('pickPack',ready?'重新导入':'导入四册 ZIP',ready?'outline':'primary')+ (ready?btn('removePack','移除四册','outline'):'')}</div>
  <input type="file" id="packFile" hidden accept=".zip,application/zip">
@@ -153,7 +153,7 @@ async function importPack(file){
   mountLibrary(data,mode)
   useLibrary()
   info=mode==='session'?'存储空间不足或不可用，四册仅本次有效':'四册已保存 · '+(data.format===packFormat?552:276)+' 段录音可点读'
- }catch{info='无法读取四册包，请选择完整、未经重新压缩的日和英语 ZIP'}
+ }catch{info='无法读取四册包，请选择完整、未经重新压缩的「英语学习」四册 ZIP 包'}
  finally{libraryBusy=false}
  if(panel.open&&$('#packStatus'))materials()
  toast(info)

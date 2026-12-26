@@ -198,7 +198,7 @@ if(process.argv.includes('--offline')){
  const uri=f=>'data:image/svg+xml;base64,'+Buffer.from(read(f)).toString('base64')
  const attachWords='if(window.HIYORI_LOCAL_BOOKS){const audioMap='+json(books.map(b=>b.map(({wordAudio,voices})=>({wordAudio,voices}))))+';books.forEach((b,v)=>b.forEach((l,i)=>Object.assign(l,audioMap[v][i])))}'
  const page=html(read('style.css').replace('url(london.svg)','url('+uri('london.svg')+')')+'\n.accountBtn{display:none!important}',script(raw+';'+attachWords)+script(js))
- writeFileSync('../日和英语-四册离线版.html',page.replace('href="icon.svg"','href="'+uri('icon.svg')+'"'))
+ writeFileSync('../英语学习-四册离线版.html',page.replace('href="icon.svg"','href="'+uri('icon.svg')+'"'))
 }
 console.log(version)
 
