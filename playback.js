@@ -62,33 +62,48 @@ document.addEventListener('visibilitychange',()=>{
  if(!sleepExpired()&&!document.hidden)updateClock()
 })
 
-// Keep only one small local bookmark per identity. Never store audio, text
-// or per-second progress in the cloud-synced learning record.
+// Only coordinates travel between devices. Guest positions stay local.
 const resumeKey=()=>'english.resume.1.'+(account?.id()||'guest')
-function bookmark(){
- const p=loadJSON(resumeKey())
+function validPosition(p){
  if(!p||!['lines','words','full'].includes(p.kind)||!Number.isInteger(p.v)||!Number.isInteger(p.l)||
     !books[p.v]?.[p.l]||!Number.isInteger(p.index)||p.index<0||p.index>=500||
     !Number.isFinite(p.offset)||p.offset<0||p.offset>3600||
     !Number.isInteger(p.origin)||p.origin<0||p.origin>p.l||
     !repeatCounts.includes(p.pass)||!Number.isInteger(p.filter)||!filters[p.filter]||
-    ![0,1,2].includes(p.scope)||![0,1].includes(p.accent))return null
- return p
+    ![0,1,2].includes(p.scope)||![0,1].includes(p.accent)||
+    !Number.isInteger(p.line)||p.line< -1||p.line>=500)return null
+ const {v,l,kind,index,line,offset,pass,filter,scope,origin,accent}=p
+ return {v,l,kind,index,line,offset,pass,filter,scope,origin,accent}
+}
+function bookmark(){
+ return validPosition(account?.signedIn()?account.resume()?.position:loadJSON(resumeKey()))
 }
 function clearResume(){
- try{localStorage.removeItem(resumeKey())}catch{}
+ if(account?.signedIn())account.saveResume(null,true)
+ else try{localStorage.removeItem(resumeKey())}catch{}
  showResume()
 }
 function showResume(){
  const bar=$('#resumeBar')
- const p=!queue.length&&canStreamLessons()&&bookmark()
+ const handoff=paused&&listening?.remotePosition?.()
+ const p=(!queue.length||handoff)&&canStreamLessons()&&bookmark()
  bar.hidden=!p
  if(!p){bar.innerHTML='';return}
  const where=p.kind==='full'?'完整录音 '+clockText(Math.floor(p.offset)):
   '第 '+(p.index+1)+(p.kind==='words'?' 个单词':' 句')+(p.pass>1?' · 第 '+p.pass+' 遍':'')
- bar.innerHTML=btn('resume',icon('play',13)+'继续听 <span>'+titles[p.v]+'第 '+(p.l+1)+' 课 · '+where+'</span>','resumeLink')+ib('forget','close','清除续播记录','',16)
+ const caption=handoff?'接着听云端进度':'继续听'
+ bar.innerHTML=btn('resume',icon('play',13)+caption+' <span>'+titles[p.v]+'第 '+(p.l+1)+' 课 · '+where+'</span>','resumeLink')+ib('forget','close',account?.signedIn()?'清除账号续播记录':'清除续播记录','',16)
 }
 async function resumeLast(){
+ if(account?.signedIn()){
+  const user=account.id()
+  if(paused&&listening?.remotePosition?.())stop()
+  const button=$('[data-do=resume]')
+  if(button){button.disabled=true;button.textContent='正在同步…'}
+  await account.refreshResume()
+  if(account.id()!==user||queue.length)return
+  showResume()
+ }
  const p=bookmark()
  if(!p)return showResume()
  if(books[p.v][p.l].loading){
@@ -118,19 +133,33 @@ async function resumeLast(){
 }
 function createHistory(kind){
  const key=resumeKey(),v=volume
+ const signed=account?.signedIn()
  let lastCue,lastTime,lastSaved
  return {
+  remotePosition:()=>signed&&!!lastSaved&&lastSaved!==account.resume()?.id,
   write(cue,time,origin,force){
-   if(!force&&cue===lastCue&&Math.abs(time-lastTime)<2)return
+   if(key!==resumeKey())return
+   // Closing or hiding a paused player must not republish its stale position.
+   if(cue===lastCue&&Math.abs(time-lastTime)<(force ? .005 : 2)){
+    if(force&&signed)account.flushResume()
+    return
+   }
    lastCue=cue;lastTime=time
    const item=cue.group.items[cue.index]
    const offset=Math.max(0,time-cue.start)
    if(!Number.isFinite(offset))return
-   const data=JSON.stringify({v,l:cue.group.l,kind,index:item.word??cue.index,
-    line:item.index??-1,offset,pass:cue.pass||1,filter,scope,origin,accent:state.accent})
+   const position={v,l:cue.group.l,kind,index:item.word??cue.index,
+    line:item.index??-1,offset,pass:cue.pass||1,filter,scope,origin,accent:state.accent}
+   if(signed){lastSaved=account.saveResume(position,force);return}
+   const data=JSON.stringify(position)
    try{localStorage.setItem(key,data);lastSaved=data}catch{}
   },
   finish(){
+   if(key!==resumeKey())return
+   if(signed){
+    if(lastSaved&&account.resume()?.id===lastSaved)account.saveResume(null,true)
+    return
+   }
    try{if(lastSaved&&localStorage.getItem(key)===lastSaved)localStorage.removeItem(key)}catch{}
   }
  }

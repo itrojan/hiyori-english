@@ -36,7 +36,7 @@ function settings(compact=false){
  modal('学习设置',`<div class="setting">朗读口音 ${accent()}</div><div class="setting">语速 ${speed()}</div><div class="setting">播放方式 ${mode()}</div>
  ${listeningSettings()}
  <div class="setting">字体大小 ${choices('large',['标准','大号'],Number(state.large),'字体大小')}</div>
- ${canStreamLessons()?'<p>中途退出后，点「继续听」可从上次的位置接着听。续播记录仅保存在本机当前浏览器。</p>':'<p>请在支持网页音频的浏览器中打开 <a href="https://en.tabsix.com/?materials=1">在线听读</a>，使用锁屏播放和跨课连播。</p>'}
+ ${canStreamLessons()?'<p>在手机和电脑登录同一账号，在一端暂停，另一端点「继续听」即可接着播放。游客续播记录仅保存在当前浏览器。</p>':'<p>请在支持网页音频的浏览器中打开 <a href="https://en.tabsix.com/?materials=1">在线听读</a>，使用锁屏播放和跨课连播。</p>'}
  <p>在课文页点「逐句播放」或「完整录音」，在单词页点「全部播放」。听到声音后可锁屏。支持的手机会显示暂停、继续和切换条目的按钮。</p>
  <p>跨课连播会按课序听到本册末课。第一册课文跳过共用录音的相邻课，单词按课播放并沿用筛选。列表循环会回到起始课，单句循环会重复当前句、单词或完整录音。</p>
  <p>单词标为「本课原声」或注明课号时，播放从教材朗读中截取的词音。点单词可以查看出处、试听原句。补充录音来自维基词典、Lingua Libre 和开放语料库，标为原句切片的录音保留了语境中的发音，点词可查署名和许可。缺少合适真人录音时，使用 OpenAI Sound 预先生成的词音，标为「AI 合成」或「教材＋合成」。空格键可暂停或继续。音标为词典读音，部分词仅有一种音标。</p>

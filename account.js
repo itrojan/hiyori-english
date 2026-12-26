@@ -8,6 +8,7 @@ const totals=bs=>types.map(k=>bs.reduce((n,s)=>n+s[k].length,0))
 const uidKey=id=>'english.account.1.'+id
 const loginKey='english.login.v1'
 let user=null, shadow={}, outstanding=null, writing=false, syncTimer, auth, status='', busy=false, needsRefresh=false
+let resumeTimer,lastPost=0,lastPull=0,urgent=false,access=null
 const hasKeys=x=>Object.keys(x).length>0
 const pack=(bs=states,v=volume)=>{
  const out={volume:v}
@@ -85,6 +86,41 @@ function schedule(wait){
  clearTimeout(syncTimer)
  syncTimer=setTimeout(()=>sync(),wait)
 }
+// Resume updates are independent of the lesson/quiz diff. Reading a cloud
+// position never marks it as a new edit on this device.
+function resume(r=user&&(outstanding||read(user.id))){
+ return r&&(r.pending.resume||r.data.resume)
+}
+function queueResume(){
+ if(resumeTimer||!navigator.onLine)return
+ resumeTimer=setTimeout(()=>{
+  resumeTimer=null
+  if(user&&(outstanding||read(user.id)).pending.resume)sync()
+ },Math.max(0,lastPost+10000-Date.now()))
+}
+function flushResume(){
+ if(!user||!(outstanding||read(user.id)).pending.resume)return
+ urgent=true
+ if(navigator.onLine)sync()
+}
+function saveResume(position,immediate=false,legacy=false){
+ if(!user)return
+ const r=outstanding||read(user.id)
+ const id=crypto.randomUUID()
+ // Timestamp the actual listening event, not a subsequent offline retry.
+ const at=legacy?1:Math.max((resume(r)?.at||0)+1,Date.now()+(r.skew||0))
+ r.pending.resume=position?{at,id,position}:{at,id,cleared:true}
+ cache(user.id,r)
+ if(!writing){status=navigator.onLine?'待同步':'离线，进度暂存本机';paint()}
+ if(immediate)flushResume()
+ else queueResume()
+ return id
+}
+async function refreshResume(){
+ if(!user||!navigator.onLine)return
+ if(active)await active
+ if(user&&(needsRefresh||Date.now()-lastPull>2000))await sync()
+}
 function capture(){
  if(!user)return false
  const next=pack(), patch=delta(shadow,next)
@@ -101,22 +137,44 @@ const timed=(url,options={})=>{
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),18000)
  return fetch(url,{...options,signal:ctrl.signal}).finally(()=>clearTimeout(timer))
 }
+function requestOptions(id,token,changes){
+ const body=JSON.stringify({owner_id:id,changes})
+ return {method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.key,Authorization:'Bearer '+token},
+  body,keepalive:document.hidden&&body.length<15000}
+}
+const syncURL=cfg?.url+'/rest/v1/rpc/english_sync'
 async function exchange(me){
  if(user!==me)return
  const {data:{session},error}=await auth.getSession()
+ if(user!==me)return
  if(error||session?.user.id!==me.id)throw Error('session')
  const sent={...(outstanding||read(me.id)).pending}
- const res=await timed(cfg.url+'/rest/v1/rpc/english_sync',{method:'POST',
-  headers:{'Content-Type':'application/json',apikey:cfg.key,Authorization:'Bearer '+session.access_token},
-  body:JSON.stringify({owner_id:me.id,changes:sent})})
+ const started=Date.now()
+ if(sent.resume){
+  lastPost=started;urgent=false;clearTimeout(resumeTimer);resumeTimer=null
+ }
+ const res=await timed(syncURL,requestOptions(me.id,session.access_token,sent))
  if(!res.ok)throw Error(res.status===401?'session':'offline')
  const data=await res.json()
  if(user!==me)return
  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('sync')
  const latest=outstanding||read(me.id)
- for(const k of Object.keys(sent))if(latest.pending[k]===sent[k])delete latest.pending[k]
+ lastPull=Date.now()
+ if(Number.isSafeInteger(data._clock))latest.skew=Math.round(data._clock-(started+lastPull)/2)
+ for(const k of Object.keys(sent)){
+  const unchanged=k==='resume'?latest.pending.resume?.id===sent.resume.id:latest.pending[k]===sent[k]
+  if(unchanged)delete latest.pending[k]
+ }
  const cloud=unpack(data)
  latest.data=pack(cloud.books,cloud.v)
+ const record=data.resume
+ if(record&&Number.isSafeInteger(record.at)&&record.at>0&&typeof record.id==='string'&&record.id.length<=64){
+  const position=validPosition(record.position)
+  if(position||record.cleared===true){
+   latest.data.resume=record.cleared?{at:record.at,id:record.id,cleared:true}:{at:record.at,id:record.id,position}
+   if(latest.pending.resume?.at<=record.at)delete latest.pending.resume
+  }
+ }
  cache(me.id,latest)
  const result=unpack({...latest.data,...latest.pending})
  const different=hasKeys(delta(shadow,pack(result.books,result.v)))
@@ -127,8 +185,12 @@ async function exchange(me){
  if(different&&(queue.length||!accountOpen&&(panel.open||practicing))){
   needsRefresh=true
  }else{display(result);needsRefresh=false}
+ showResume()
  status=hasKeys(latest.pending)?'待同步':needsRefresh?'有新进度，点立即同步查看':'已同步'
- if(hasKeys(latest.pending))schedule(100)
+ if(hasKeys(latest.pending)){
+  if(urgent||Object.keys(latest.pending).some(k=>k!=='resume'))schedule(100)
+  else queueResume()
+ }
 }
 let active=null
 function sync(){
@@ -147,13 +209,20 @@ function sync(){
 }
 function changeUser(session){
  const next=session?.user
+ access=session?.access_token
  if((next?.id||null)===(user?.id||null))return
  stop();cancelSleep()
- if(user)clearResume()
+ if(user)try{localStorage.removeItem(resumeKey())}catch{}
+ clearTimeout(resumeTimer);resumeTimer=null;lastPost=lastPull=0;urgent=false
  closePanel();panel.replaceChildren();clearTimeout(syncTimer);active=null;outstanding=null;writing=false;needsRefresh=false
  user=next?{id:next.id,name:next.email||'学习者'}:null
  if(!user){status='';display(guest(),true);return}
  const local=read(user.id)
+ // Migrate the previous signed-in, device-only record once. It has no time
+ // information, so any cloud record (including a clear) takes precedence.
+ const legacy=validPosition(loadJSON(resumeKey()))
+ if(legacy&&!resume(local))saveResume(legacy,false,true)
+ if(legacy)try{localStorage.removeItem(resumeKey())}catch{}
  status='正在同步…'
  display(unpack({...local.data,...local.pending}),true)
  schedule(0)
@@ -179,7 +248,7 @@ function myPage(){
  const hasGuest=stats.some(Boolean)||g.v||g.books.some(b=>b.id||b.tab!==initialTab||hasKeys(b.work))
  modal('我的账号',`<div class="who"><span>${icon('person',24)}</span><div><b id="whoName"></b><div role="status" id="syncStatus"></div></div>
  <button class="outline" data-account="sync" id="syncNow">立即同步</button></div>
- <div id="myTotals"></div><p>四册进度、练习作答、当前课次和学习设置自动同步。共用设备请在学完后退出账号。</p>
+ <div id="myTotals"></div><p>四册进度、练习作答、学习设置和续播位置自动同步。在这台设备暂停，等显示「已同步」后，在另一台设备点「继续听」。共用设备请在学完后退出账号。</p>
  ${hasGuest?`<div class="mergeBox"><b>本机游客记录</b><p>收藏 ${stats[0]} 词 · 掌握 ${stats[1]} 词 · 学完 ${stats[3]} 课</p>
  <button data-account="merge" class="outline">合并游客进度</button></div>`:''}
  <div id="accountNote" role="alert"></div>
@@ -266,6 +335,7 @@ document.addEventListener('click',async e=>{
   // The user explicitly chose to discard any unsent changes on a shared device.
   const session=loadJSON(loginKey)
   if(session&&session.user?.id!==me.id)return location.reload()
+  stop()
   localStorage.removeItem(uidKey(me.id))
   localStorage.removeItem(loginKey)
   changeUser(null)
@@ -273,6 +343,7 @@ document.addEventListener('click',async e=>{
   return
  }
  case 'logout':{
+  stop()
   if(active)await active
   if(me!==user)return
   if(hasKeys((outstanding||read(me.id)).pending)){
@@ -299,8 +370,9 @@ function offlineLogout(){
 }
 window.addEventListener('storage',e=>{
  if(user&&e.key===loginKey&&!e.newValue)changeUser(null)
+ if(user&&e.key===uidKey(user.id))showResume()
 })
-account={id:()=>user?.id,signedIn:()=>!!user,save:capture,paint,open}
+account={id:()=>user?.id,signedIn:()=>!!user,save:capture,paint,open,resume,saveResume,flushResume,refreshResume}
 paint()
 if(!cfg||!window.HiyoriAuth)return
 auth=new HiyoriAuth.AuthClient({
@@ -311,6 +383,14 @@ auth.onAuthStateChange((event,session)=>{
  if(['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT','TOKEN_REFRESHED'].includes(event))changeUser(session)
 })
 window.addEventListener('online',()=>sync())
+window.addEventListener('focus',()=>{if(user&&!document.hidden&&Date.now()-lastPull>2000)sync()})
+// pagehide may leave no time for a token refresh or a queued lock. Send
+// only the last small marker and leave it in the retry queue until acked.
+window.addEventListener('pagehide',()=>{
+ if(!user||!access||!navigator.onLine)return
+ const pending=(outstanding||read(user.id)).pending.resume
+ if(pending)fetch(syncURL,{...requestOptions(user.id,access,{resume:pending}),keepalive:true}).catch(()=>{})
+})
 document.addEventListener('visibilitychange',()=>{
  if(!user)return
  if(!document.hidden||hasKeys((outstanding||read(user.id)).pending))sync()

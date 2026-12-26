@@ -210,7 +210,7 @@ function beginListening({kind,seek=0,hold:initialPause=false,pass=1,origin=state
  slider.setAttribute('aria-label','录音进度')
  let revision=0,request,plan,batch,upcoming,cue,objectURL,requestedOffset=seek
  const history=kind!=='word'&&createHistory(kind)
- const session=listening={loading:true,blocked:false,dispose,step,hold,rebuild,refresh:()=>system.track(queue[at])}
+ const session=listening={loading:true,blocked:false,dispose,step,hold,rebuild,remotePosition:history?.remotePosition,refresh:()=>system.track(queue[at])}
  const active=()=>listening===session
  const system=useSystemPlayer({
   play:()=>hold(false),pause:()=>hold(true),stop:()=>{if(active())stop()},
@@ -246,7 +246,8 @@ function beginListening({kind,seek=0,hold:initialPause=false,pass=1,origin=state
   const length=Math.min(cue.length,audio.duration)
   if(length>0)slider.value=Math.min(1000,1000*offset/length)
   followLine(queue[at],offset)
-  remember(false,now)
+  // A seek while paused may be the last interaction before switching devices.
+  remember(paused,now)
  }
  function jump(time){
   if(!batch||session.loading)return
@@ -302,7 +303,7 @@ function beginListening({kind,seek=0,hold:initialPause=false,pass=1,origin=state
   if(value){audio.pause();remember(true)}
   else if(!session.loading||retry)play()
   system.state(value?'paused':session.loading?'none':'playing')
-  display()
+  display();showResume()
  }
  function step(n){
   if(!active()||session.loading||sleepExpired())return
