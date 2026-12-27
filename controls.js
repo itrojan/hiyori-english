@@ -44,7 +44,7 @@ function settings(compact=false){
  <p>跨课连播会按课序听到本册末课。第一册课文跳过共用录音的相邻课，单词按课播放并沿用筛选。列表循环会回到起始课，单句循环会重复当前句、单词或完整录音。</p>
  <p>单词标为「本课原声」或注明课号时，播放从教材朗读中截取的词音。点单词可以查看出处、试听原句。补充录音来自维基词典、Lingua Libre 和开放语料库，标为原句切片的录音保留了语境中的发音，点词可查署名和许可。缺少合适真人录音时，使用 OpenAI Sound 预先生成的词音，标为「AI 合成」或「教材＋合成」。空格键可暂停或继续。按 ⌘ ⇧ P 切换播放，⌘ ⇧ ← 或 → 切换条目。音标为词典读音，部分词仅有一种音标。</p>
  <div class="inline">${btn('backup','导出进度','outline')}${btn('restore','导入进度','outline')}${btn('stats','学习统计','outline')}</div>
- <p>${publicReadings?'四册课文支持英音和美音。播放中切换口音会从当前句重听，暂停时切换会保持暂停。':'可在「我的教材」中打开课文和录音。'}<a href="https://github.com/itrojan/hiyori-english#readme" target="_blank" rel="noopener">来源与使用说明 ↗</a></p><a href="https://ja.tabsix.com" target="_blank" rel="noopener">日语学习 ↗</a>`,'settings')
+ <p>${publicReadings?'四册课文支持英音和美音。播放中切换口音会从当前句重听，暂停时切换会保持暂停。':'可在「我的教材」中打开课文和录音。'}<a href="https://github.com/itrojan/hiyori-english#readme" target="_blank" rel="noopener">来源与使用说明 ↗</a></p>`,'settings')
 }
 function backup(){
  const link=document.createElement('a')

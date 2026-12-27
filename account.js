@@ -256,7 +256,7 @@ function loginForm(create=false){
  <label>密码<input required type="password" name="password" autocomplete="${create?'new':'current'}-password" minlength="8" maxlength="64" placeholder="至少 8 位"></label>
  ${create?'<label>确认密码<input type="password" name="again" autocomplete="new-password" required placeholder="再输入一次密码"></label>':''}
  <div id="accountNote" role="alert"></div><button type="submit" class="primary">${create?'注册并登录':'登录并同步'}</button></form>
- <p>${create?'与日语学习共用账号，请使用独立密码，暂不支持邮件找回。':'与日语学习共用账号。英语进度单独保存，可在手机和电脑之间同步。'}</p>
+ <p>${create?'请使用独立密码并妥善保管，暂不支持邮件找回。':'在手机和电脑上登录同一账号，即可同步四册的学习进度。'}</p>
  <p class="fine">游客记录仅留在本机，登录后可自行合并。</p>
  ${btn('close','继续以游客身份学习','guestLink')}`,'accountPanel')
 }
