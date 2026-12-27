@@ -181,7 +181,7 @@ function transportCommand(action){
  playAll()
 }
 function playerSummary(){
- const entry=queue[at],conceal=blind||state.tab===3&&exType===1
+ const entry=queue[at],conceal=blind||entry?.mask||state.tab===3&&exType===1
  return {title:conceal?'听力练习':entry?.s||C().en,
   lesson:titles[volume]+' · 第 '+(state.id+1)+' 课 · '+(state.accent?'美音':'英音'),
   counter:entry?(at+1)+' / '+queue.length:bookmark()?'继续听':'准备播放',

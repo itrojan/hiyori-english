@@ -191,7 +191,7 @@ function wordPage(){
  const synthetic=list.filter(o=>dictionaryVoice(o.i)?.source==='sound').length
  const sources=C().wordAudio?`<div class="wordSounds"><div class="voiceOverview"><b>可听 ${count} / ${list.length} · 真人 ${count-synthetic}${synthetic?' · 含合成 '+synthetic:''}</b><a href="voices.html" target="_blank" rel="noopener">发音来源 ↗</a></div>${recordingSelector('单词发音口音')}</div>`:''
  return `<div class="tools"><div>${startButton()}${mode()}${speed()}${C().wordAudio?continuousToggle():accent()}</div><div>${hiddenBtn('释义')}${wordFilter()}</div></div>
- <div class="sheet words">${sources}<div class="row labels"><span>单词 <small>${list.length}</small></span><span>国际音标</span><span>词性</span><span>中文释义</span><span>收藏　掌握</span></div>
+ ${learn.wordTools()}<div class="sheet words">${sources}<div class="row labels"><span>单词 <small>${list.length}</small></span><span>国际音标</span><span>词性</span><span>中文释义</span><span>收藏　掌握</span></div>
  ${list.map(({w,key,i})=>`<div class="row" id="word-${i}" data-track="w${i}">
  <div class="vocab">${wordButton(i)}<div class="wordName">${btn('detail:'+i,esc(w[0]),'english',esc('查看 '+w[0]+' 的用法'))}${C().wordAudio?wordLabel(i):''}</div></div>
  <div class="ipa">/${esc(phonetic(w,i))}/</div><div><span class="pill ${/动词/.test(w[2])?'verb':/形容|副词/.test(w[2])?'adj':/名词/.test(w[2])?'noun':''}">${esc(w[2])}</span></div>
@@ -205,6 +205,6 @@ function detail(i){
  const controls=C().wordAudio?`<div class="wordSounds"><b>${clip?'课文原声':wordCaption(i)}</b>${recordingSelector('单词发音口音')}</div>`:''
  const note=wordNote(i)
  const source=ref?`<div class="sourceLine"><b>${titles[v-1]} · 第 ${num} 课 · ${index===-1?'课文标题':index?'正文第 '+index+' 句':'听前问题'}</b>${example?btn('context:'+i,icon('play',14)+(index===-1?'听开场':'听原句'),'outline'):''}</div>`:''
- modal('单词详解',`<h2 data-lexeme="${i}">${esc(w[0])} ${wordButton(i)}</h2><div class="ipa">/${esc(phonetic(w,i))}/</div><p><span class="pill">${esc(w[2])}</span>　${esc(w[3])}</p><p>${esc(w[4])}</p>${controls}<div class="fine soundCredit">${note}</div>${source}${example?'<p lang="en">'+esc(example[0])+'</p><p>'+esc(example[1])+'</p>':''}<a target="_blank" rel="noopener noreferrer" href="https://dictionary.cambridge.org/search/english-chinese-simplified/direct/?q=${encodeURIComponent(w[0])}">查阅剑桥词典 ↗</a>`,'wordDetail')
+ modal('单词详解',`<h2 data-lexeme="${i}">${esc(w[0])} ${wordButton(i)}</h2><div class="ipa">/${esc(phonetic(w,i))}/</div><p><span class="pill">${esc(w[2])}</span>　${esc(w[3])}</p><p>${esc(w[4])}</p>${controls}<div class="fine soundCredit">${note}</div>${learn.wordCard(learn.here(i))}${source}${example&&example[0]!==C().examples[i][1]?'<p lang="en">'+esc(example[0])+'</p><p>'+esc(example[1])+'</p>':''}<a target="_blank" rel="noopener noreferrer" href="https://dictionary.cambridge.org/search/english-chinese-simplified/direct/?q=${encodeURIComponent(w[0])}">查阅剑桥词典 ↗</a>`,'wordDetail')
 }
 

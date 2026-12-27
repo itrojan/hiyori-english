@@ -2,14 +2,14 @@
 'use strict'
 function partialNotice(){return books.some(b=>b.some(c=>c.loading))?'<p class="fine">仅显示已加载的内容，其他课程载入后会自动补全。</p>':''}
 function search(){
- modal('搜索四册','<input class="query" type="search" aria-label="搜索四册" placeholder="搜索课号、单词、课文、语法或短语…"><div id="results"></div>')
+ modal('搜索四册','<input class="query" type="search" aria-label="搜索四册" placeholder="搜索课号、单词、课文、语法或短语…"><div class="lx-filters"><select aria-label="搜索册次" id="findBook"><option value="">全部四册</option><option value="0">第一册</option><option value="1">第二册</option><option value="2">第三册</option><option value="3">第四册</option></select><select id="findType" aria-label="搜索内容"><option value="">全部类型</option><option value="lesson">课名</option><option value="word">单词</option><option value="book">课文</option><option value="grammar">语法</option><option value="phrase">短语</option><option value="example">例句</option></select></div><div id="results"></div>')
  const input=$('.query');input.focus()
  input.oninput=()=>{
   const q=input.value.toLowerCase().trim()
-  const result=[]
-  const add=(v,l,t,type,i,en,zh)=>result.push({v,l,t,type,i,en,zh,e:en.toLowerCase()===q||zh===q})
+  const result=[],fv=$('#findBook').value,ft=$('#findType').value
+  const add=(v,l,t,type,i,en,zh)=>(!ft||ft===type||ft==='book'&&type==='sent')&&result.push({v,l,t,type,i,en,zh,e:en.toLowerCase()===q||zh===q||type==='lesson'&&Number(q)===l+1})
   books.forEach((book,v)=>book.forEach((c,l)=>{
-   if(!q&&v!==volume)return
+   if(fv!==''?+fv!==v:!q&&v!==volume)return
    const match=(...parts)=>parts.join(' ').toLowerCase().includes(q)
    if(!q||match(c.zh,c.en)||Number(q)===l+1)add(v,l,(publicReadings||library.size)?1:0,'lesson',0,c.en,c.zh)
    if(!q)return
@@ -19,19 +19,16 @@ function search(){
    c.g.forEach(([name,def,pattern,usage],i)=>{
     if(match(name,def,pattern,usage))add(v,l,2,'grammar',i,name,[pattern,def,usage].find(s=>match(s))||pattern)
    })
+   if(ft==='example')c.examples?.forEach((r,i)=>{if(match(r[1],r[2]))add(v,l,0,'example',i,r[1],r[2])})
    c.p.forEach(([p,u],i)=>{if(match(p,u))add(v,l,2,'phrase',i,p,u)})
   }))
   $('#results').innerHTML=(q?partialNotice()+'<p>共 '+result.length+' 项'+(result.length>100?'，显示前 100 项':'')+'</p>':'<p>当前册目录</p>')+
    result.sort((a,b)=>Number(b.e)-Number(a.e)).slice(0,100).map(o=>btn(['hit',o.v,o.l,o.t,o.type,o.i].join(':'),`<span><b>${esc(o.en)}</b><br>${esc(o.zh)}</span><small>${titles[o.v]} · ${o.l+1} 课${{book:' · 教材',grammar:' · 语法',phrase:' · 短语'}[o.type]||''}</small>`,'hit')).join('')
  }
+ $('#findBook').onchange=$('#findType').onchange=input.oninput
  input.oninput()
 }
-function collection(type='favs'){
- const arr=bookWords.flat().filter(o=>type==='due'?due(o):states[o.v][type].includes(o.key))
- modal('复习本',`<div class="seg">${['favs','wrong','due'].map((k,i)=>btn('collection:'+k,['我的收藏','错题词','到期复习'][i],type===k?'on':'')).join('')}</div>
- <span data-collection="${type}"></span>${partialNotice()}<p>共 ${arr.length} 词，点击单词回到对应课程。</p>
- ${arr.map(o=>btn('hit:'+o.v+':'+o.l+':0:word:'+o.i,`<span><b>${esc(o.w[0])}</b>　${esc(o.w[3])}</span><small>${titles[o.v]} · ${o.l+1} 课</small>`,'hit')).join('')||'<p>给单词点星即可收藏。完成闪卡或测验后，系统会安排复习。</p>'}`)
-}
+function collection(type='favs'){return learn.collection(type)}
 function progress(){
  modal('学习进度',states.map((s,v)=>`<div class="statline">${btn('vol:'+v,titles[v]+' · '+names[v],'green')}<b>${s.done.length} / ${books[v].length} 课</b></div><div class="bar"><div style="width:${s.done.length/books[v].length*100}%"></div></div><p>掌握 ${s.known.length} / ${books[v].reduce((n,c)=>n+(c.count??c.w.length),0)} 词　收藏 ${s.favs.length}　错题 ${s.wrong.length}</p>`).join('')+btn('collection:due','查看到期复习','primary'))
 }
@@ -47,7 +44,7 @@ function settings(compact=false){
  <p>跨课连播会按课序听到本册末课。第一册课文跳过共用录音的相邻课，单词按课播放并沿用筛选。列表循环会回到起始课，单句循环会重复当前句、单词或完整录音。</p>
  <p>单词标为「本课原声」或注明课号时，播放从教材朗读中截取的词音。点单词可以查看出处、试听原句。补充录音来自维基词典、Lingua Libre 和开放语料库，标为原句切片的录音保留了语境中的发音，点词可查署名和许可。缺少合适真人录音时，使用 OpenAI Sound 预先生成的词音，标为「AI 合成」或「教材＋合成」。空格键可暂停或继续。按 ⌘ ⇧ P 切换播放，⌘ ⇧ ← 或 → 切换条目。音标为词典读音，部分词仅有一种音标。</p>
  <div class="inline">${btn('backup','导出进度','outline')}${btn('restore','导入进度','outline')}${btn('stats','学习统计','outline')}</div>
- <p>${publicReadings?'四册课文支持英音和美音。播放中切换口音会从当前句重听，暂停时切换会保持暂停。':'可在「我的教材」中打开课文和录音。'}<a href="https://github.com/itrojan/hiyori-english#readme" target="_blank" rel="noopener">来源与使用说明 ↗</a></p><a href="https://ja.tabsix.com" target="_blank" rel="noopener">日和日语 ↗</a>`,'settings')
+ <p>${publicReadings?'四册课文支持英音和美音。播放中切换口音会从当前句重听，暂停时切换会保持暂停。':'可在「我的教材」中打开课文和录音。'}<a href="https://github.com/itrojan/hiyori-english#readme" target="_blank" rel="noopener">来源与使用说明 ↗</a></p><a href="https://ja.tabsix.com" target="_blank" rel="noopener">日语学习 ↗</a>`,'settings')
 }
 function backup(){
  const link=document.createElement('a')
@@ -113,6 +110,7 @@ document.addEventListener('click',e=>{
  case 'reveal':el.classList.toggle('masked');return
  case 'search':return search()
  case 'hit':scope=filter=0;if(type==='lesson'&&z==='1')return useLibrary(i,Number(y))
+  if(type==='example'){go(i,+y,0,'word-'+idx);return detail(+idx)}
   if(type==='book')return useLibrary(i,Number(y),'sent-'+idx)
   if(type==='sent'){packOn=false;const m=resources.get(i+'-'+y);if(m)m.on=false}
   return go(i,Number(y),Number(z),type+'-'+idx)
@@ -170,7 +168,7 @@ document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}
   return
  }
- if(e.repeat)return
+ if(e.repeat||e.isComposing||e.keyCode===229)return
  if(e.code==='Space'&&queue.length){e.preventDefault();pause()}
  if(/^[1-4]$/.test(e.key))$('[data-do="quiz:'+(+e.key-1)+'"],[data-do="pick:'+(+e.key-1)+'"]')?.click()
 })

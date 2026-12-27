@@ -15,17 +15,17 @@ function textPage(){
  const active=original?recordingFor(track):null
  const time=active?Math.round(active.duration):0
  const segment=track?`<div class="seg">${btn('readPack','教材课文',original?'on':'')}${btn('imitate','配套仿写',!local?'on':'')}</div>`:''
- return `<div class="tools"><div>${original?btn('play',icon('play',14)+'逐句播放','primary'):startButton()}${mode()}${speed()}${original?continuousToggle():accent()}</div><div>${btn('blind',icon(blind?'eye':'blind',16)+(blind?'显示原句':'盲听'),'outline')}${btn('ipa','音标注音','outline '+(state.showIPA?'green':''))}${hiddenBtn('译文')}</div></div>
+ return `<div class="tools"><div>${original?btn('play',icon('play',14)+'逐句播放','primary'):startButton()}${mode()}${speed()}${original?continuousToggle():accent()}</div><div>${learn.lookupToggle()}${btn('blind',icon(blind?'eye':'blind',16)+(blind?'显示原句':'盲听'),'outline')}${btn('ipa','音标注音','outline '+(state.showIPA?'green':''))}${hiddenBtn('译文')}</div></div>
  <div class="sheet">${track?`<div class="sectionHead packHead">${segment}${original?btn('localTrack',icon('play',14)+'完整录音  '+Math.floor(time/60)+':'+pad(time%60),'outline'):btn('materials',local?'单课材料':'我的教材','green')}</div>`:`<div class="sectionHead"><b>${local?'本机课文':C().r?'配套听读 · 原创情景与仿写':'配套听读 · 句型仿写'}</b>${btn('materials',icon('folder',16)+(local?'切换材料':'导入课文或录音'),'green')}</div>`}
  ${original?`<div class="readingNote recordingHead"><b>听前问题</b><span>${volume===0?'第 '+n+'、'+(n+1)+' 课共用录音':'第 '+(state.id+1)+' 课'}${active.dual?'':' · 本机音频'}</span>${active.dual?recordingSelector():''}</div>`:localAudioTag()}
  ${lines().map(([en,zh],i)=>`${original&&i===1?'<div class="readingNote"><b>课文</b></div>':''}${!local&&i===C().r&&i>0?'<div class="sectionHead"><b>句型仿写</b></div>':''}<div class="sentence" id="sent-${i}" data-track="s${i}"><small>${pad(i+1)}</small>
- ${speak('sent:'+i,en)}<div><div class="line" lang="en">${blind?reveal(en,true):annotated(en)}</div><div class="sub">${reveal(zh,state.hide||blind)}</div><div class="clip"></div></div>
+ ${speak('sent:'+i,en)}<div><div class="line" lang="en">${blind?reveal(en,true):learn.annotate(en)}</div><div class="sub">${reveal(zh,state.hide||blind)}</div><div class="clip"></div></div>
  ${ib('record:'+i,'mic','录音跟读，仅在本机回放','record')}</div>`).join('')}</div>
  <p class="fine">麦克风用于跟读对比，录音只留在当前页面。${original?'字幕和译文供听读参考，如有出入请以纸质教材为准。':local||track?'':'本页使用配套例句，可在「我的教材」中导入教材原文。'}</p>`
 }
 function grammarPage(){
- return `<div class="tools"><div><strong>语法与常用表达</strong></div><div>${btn('phrases',icon('down',16)+'短语搭配 '+C().p.length,'outline')}</div></div>
- <div class="sheet">${C().g.map(([name,def,pattern,usage],i)=>`<article id="grammar-${i}"><h3><small>${pad(i+1)}</small>${esc(name)}</h3><p>${esc(def)}</p><div class="pattern">${esc(pattern)}</div><p>${esc(usage)}</p></article>`).join('')}</div>
+ return `<div class="tools"><div><strong>语法与常用表达</strong> ${learn.grammarTools()}</div><div>${btn('phrases',icon('down',16)+'短语搭配 '+C().p.length,'outline')}</div></div>
+ <div class="sheet">${C().g.map(([name,def,pattern,usage],i)=>`<article id="grammar-${i}"><h3><small>${pad(i+1)}</small>${esc(name)}</h3><p>${esc(def)}</p><div class="pattern">${esc(pattern)}</div><p>${esc(usage)}</p>${learn.grammar(i)}</article>`).join('')}</div>
  <h3 id="phrases">短语搭配</h3><div class="sheet">${C().p.map(([p,u],i)=>`<div class="phrase" id="phrase-${i}">${speak('phrase:'+i,p)}<div><strong lang="en">${esc(p)}</strong><div class="sub">${esc(u)}</div></div></div>`).join('')}</div>`
 }
 function resetPractice(){practice=card=quiz=null;parts=[];exNo=0}
@@ -47,25 +47,25 @@ function exercisePage(){
  const {key,answer,en,zh,cloze,choices,tokens}=practice[exNo]
  const result=state.work[key],right=result?.startsWith('+')
  const prompt=[esc(cloze),btn('sample',icon('audio',22)+' 听句子','outline'),esc(zh),esc(zh)][exType]
- return `<div class="tools"><div class="seg">${exTypes.map((s,i)=>btn('exType:'+i,s,i===exType?'on':'')).join('')}</div><div>已答 ${practice.filter(q=>state.work[q.key]).length} / ${practice.length}</div></div>
+ return `${learn.exerciseTools()}<div class="tools"><div class="seg">${exTypes.map((s,i)=>btn('exType:'+i,s,i===exType?'on':'')).join('')}</div><div>已答 ${practice.filter(q=>state.work[q.key]).length} / ${practice.length}</div></div>
  <div class="sheet stage worksheet"><div class="hint">${['选择合适的单词','听写完整英文句子','依次点选词块，拼出原句','用英文表达，再对照参考句自评'][exType]}</div><h2>${prompt}</h2>
  ${!exType?'<p>'+esc(zh)+'</p>':''}
  ${result?`<h3 class="${right?'pass':'fail'}">${right?'回答正确':'再练一次'}</h3><p>你的答案　${esc(result.slice(1))}</p><div class="answer">${speak('sample',en)}${esc(en)}<p>${esc(zh)}</p></div>${exType===3?btn('grade:'+(!right?1:0),right?'标为需要复习':'自评正确','outline'):''}${btn('retry','重做此题','outline')}`:
  exType===0?`<div class="options">${choices.map((a,i)=>btn('pick:'+i,esc(a),'outline')).join('')}</div>`:
  exType===2?`<div class="arranged">${parts.map((p,i)=>btn('remove:'+i,esc(tokens[p]),'outline')).join('')||'点选下方单词'}</div><div class="bank">${tokens.map((p,i)=>parts.includes(i)?'':btn('part:'+i,esc(p),'outline')).join('')}</div>${btn('submit','检查答案','primary')}`:
- `<form id="answerForm"><textarea id="response" maxlength="500" required placeholder="输入英文…" aria-label="英文答案" lang="en" spellcheck="false"></textarea><button class="primary">${exType===3?'对照参考句':'提交答案'}</button></form>`}
+ `<form id="answerForm"><textarea id="response" maxlength="500" required placeholder="输入英文…" aria-label="英文答案" lang="en" spellcheck="false">${esc(state.work[learn.draftKey()]||"")}</textarea><button class="primary">${exType===3?'对照参考句':'提交答案'}</button></form>`}
  <div class="pages">${practice.map((q,i)=>btn('exNo:'+i,i+1,(state.work[q.key]?.startsWith('+')?'correct':state.work[q.key]?'incorrect':'')+(exNo===i?' here':''))).join('')}</div></div>`
 }
 function submitAnswer(s){
  const q=practice[exNo];if(!s.trim())return toast('请先作答')
- state.work[q.key]=(norm(q.answer)===norm(s)?'+':'-')+s.slice(0,500);parts=[];save();paintContent()
+ delete state.work[learn.draftKey()];state.work[q.key]=(norm(q.answer)===norm(s)?'+':'-')+s.slice(0,500);parts=[];save();paintContent()
 }
-function review(o,ok){
+function review(o,ok,preserve=false){
  const s=states[o.v],k=o.l+'-review-'+o.i
  const stage=ok?Math.min(5,(Number(s.work[k]?.split('/')[0])||0)+1):0
  s.work[k]=stage+'/'+(Date.now()+[600000,86400000,259200000,604800000,1209600000,2592000000][stage])
  const mark=(a,yes)=>{s[a]=s[a].filter(i=>i!==o.key);if(yes)s[a].push(o.key)}
- mark('wrong',!ok);mark('known',ok);save()
+ mark('wrong',!ok);if(!preserve)mark('known',ok);save()
 }
 function deckTop(d){return `<div class="tools"><div>${wordFilter()}</div><div>${d.num<d.list.length?d.num+1:d.num} / ${d.list.length} ${btn('restart',icon('loop',16)+'重新开始','outline')}</div></div>`}
 function endDeck(d){
@@ -80,9 +80,9 @@ function quizPage(){
  if(!quiz)quiz={list:shuffle(wordList()),num:0,ok:0}
  const o=quiz.list[quiz.num]
  if(!o)return deckTop(quiz)+endDeck(quiz)
- if(!quiz.options)quiz.options=shuffle([...new Set([o.w[3],...shuffle(C().w).map(w=>w[3])])].slice(0,4))
+ if(!quiz.options)quiz.options=shuffle([...new Set([o.w[3],...shuffle([...C().w,...bookWords[volume].slice(0,120).map(x=>x.w)]).filter(w=>w[0].toLowerCase()!==o.w[0].toLowerCase()&&w[1]!==o.w[1]).map(w=>w[3])])].slice(0,4))
  const answered=quiz.choice!=null
- return deckTop(quiz)+`<div class="sheet stage"><div class="hint">选择正确的中文释义</div><h2>${esc(o.w[0])} ${wordButton(o.i,'sample')}</h2><div class="actions"><small class="deckSource">${wordCaption(o.i)}</small>${recordingSelector('单词发音口音')}</div><div class="options">${quiz.options.map((s,i)=>btn('quiz:'+i,esc(s),'outline '+(answered?s===o.w[3]?'correct':i===quiz.choice?'incorrect':'':''))).join('')}</div>${answered?`<p>${quiz.options[quiz.choice]===o.w[3]?'回答正确，已记录掌握':'已加入错题，绿色为正确答案'}</p>${btn('nextQuiz',quiz.num+1===quiz.list.length?'查看结果':'下一题','primary')}`:''}</div>`
+ return deckTop(quiz)+learn.quizSwitch()+`<div class="sheet stage"><div class="hint">${learn.audioQuiz&&!answered?'听发音，选择中文释义':'选择正确的中文释义'}</div><h2>${learn.audioQuiz&&!answered?learn.hear(o):esc(o.w[0])+' '+wordButton(o.i,'sample')}</h2><div class="actions"><small class="deckSource">${learn.audioQuiz&&!answered?'':wordCaption(o.i)}</small>${recordingSelector('单词发音口音')}</div><div class="options">${quiz.options.map((s,i)=>btn('quiz:'+i,esc(s),'outline '+(answered?s===o.w[3]?'correct':i===quiz.choice?'incorrect':'':''))).join('')}</div>${answered?`<p>${quiz.options[quiz.choice]===o.w[3]?'回答正确，已记录掌握':'已加入错题，绿色为正确答案'}</p>${btn('nextQuiz',quiz.num+1===quiz.list.length?'查看结果':'下一题','primary')}`:''}</div>`
 }
 function studyAction(a,i){
  switch(a){
@@ -106,6 +106,7 @@ function studyAction(a,i){
  default:return
  }
  paintContent()
+ if(a==='nextQuiz'&&learn.audioQuiz){stop();if(quiz?.list[quiz.num])play([quiz.list[quiz.num]],'word',false,true)}
 }
 document.addEventListener('submit',e=>{if(e.target.id==='answerForm'){e.preventDefault();submitAnswer($('#response').value)}})
 

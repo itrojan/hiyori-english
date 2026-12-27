@@ -419,3 +419,24 @@ ruby{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
  .dlTitle{gap:4px}
  .dlRow .outline{min-width:82px}
 }
+
+/* Focused practice and review controls, shared with the packaged classroom. */
+.lx-tools,.lx-head,.lx-row,.lx-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lx-tools{margin:12px 0}.lx-tools small,.lx-sub,.lx-head,.lx-row small{font-size:13px;color:#527269;line-height:1.6}
+.lx-tools .lx-sub{padding:3px 8px;background:#f4f7f5;border-radius:6px}
+.lx-btn,.lx-inline,.lx-row button{font:inherit;cursor:pointer;color:#195c50;background:none;border:0}
+.lx-btn{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;background:#fff;border:1px solid #cedfd6;font-size:14px;line-height:1.45;font-weight:550;padding:7px 12px;border-radius:9px;min-height:35px;overflow-wrap:anywhere;max-width:100%}
+.lx-btn:hover,.lx-inline:hover{background:#e5f1e9}.lx-btn.selected{background:#176151;color:white;border-color:#176151}.lx-btn:disabled{opacity:.62;cursor:default}
+.lx-card{border:1px solid #d5e7db;border-left:3px solid #36846f;background:#f5f9f4;border-radius:10px;padding:15px 17px;margin:15px 0;line-height:1.78;font-size:15px;overflow-wrap:anywhere}
+.lx-card [lang=en],.lx-card [lang=ja]{font-size:18px;color:#183c32;margin:6px 0}.lx-card mark{color:#125244;background:#fae199;border-radius:4px;padding:0 2px}
+.lx-card .lx-tools:last-child{margin-bottom:0}.lx-card summary,.lx-compare summary{cursor:pointer;color:#24594a;font-weight:550;line-height:1.7}
+.lx-compare{padding:10px 0}.lx-compare .lx-btn{margin:5px 0;width:100%;justify-content:space-between;text-align:left}
+button.lx-inline{display:inline;border-radius:3px;padding:0;line-height:inherit;vertical-align:baseline;color:inherit;text-decoration:underline dotted #8fb3a8;text-underline-offset:4px;white-space:normal}
+.lx-panel{width:min(640px,94vw)}.lx-opts{display:grid;gap:9px;margin:14px 0}.lx-opts .lx-btn{justify-content:flex-start;text-align:left;padding:12px}
+.lx-row{border-bottom:1px solid #deebe4;padding:10px 0;flex-wrap:nowrap}.lx-row>button:nth-child(2){flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}.lx-row small{display:block}.lx-row button.lx-btn{flex:none}
+.lx-input{padding:12px;border:1px solid #b7cdc3;font:inherit;font-size:17px;resize:vertical;border-radius:10px;min-height:99px;width:100%;box-sizing:border-box;background:white;color:#1d382f;display:block;margin:10px 0}
+.lx-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.lx-clip,.lx-clip audio{display:block;max-width:100%;min-width:0}.lx-clip audio{height:36px;width:250px}.line .lx-tools{margin:7px 0 0}.line .lx-tools .lx-btn{font:500 13px/1.4 -apple-system,"PingFang SC",sans-serif;min-height:32px;padding:5px 10px}
+.lx-opts+.lx-tools,.lx-head{margin-top:10px}
+.lx-filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.lx-filters select{font:inherit;font-size:14px;color:#1b574c;background:white;padding:6px;border:1px solid #d3e3db;border-radius:6px}
+@media(max-width:650px){.lx-btn{padding:6px 9px;font-size:13px}.lx-card{padding:12px}.lx-tools{gap:6px}.lx-row{gap:4px}.lx-panel .modalbody{padding:14px}.lx-clip:has(audio){width:100%}}

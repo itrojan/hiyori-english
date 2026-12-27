@@ -153,20 +153,32 @@ for(const [v,book] of books.entries())for(const [l,lesson] of book.entries()){
 if(used.size!==Object.keys(files).length||readdirSync('audio/dict').some(f=>f.endsWith('.mp3')&&!used.has(f.slice(0,-4))))throw Error('Unreferenced dictionary recording')
 // A single download includes both accents. Keep shared lesson tracks and
 // dictionary entries addressable by their original, deduplicated URLs.
+const details=read('lesson-extra.json')
+const extra=JSON.parse(details)
 const assets={}
 const packs=books.map((book,v)=>book.map((c,l)=>{
  const row=book[v===0?l-l%2:l].reading
  const id=(v+1)+'-'+String(l+1).padStart(3,'0')
  const paths=new Set(['audio/words/uk-'+id+'.mp3','audio/words/us-'+id+'.mp3',row.uk.audio,row.audio])
  for(const d of Object.values(c.voices).flat())if(d)paths.add('audio/dict/'+d.id+'.mp3')
+ const add=extra[(v+1)+'-'+(l+1)]
+ if(!add||add.examples.length!==c.w.length||add.gramEx.length!==c.g.length)throw Error('例句数量异常 '+id)
+ Object.assign(c,add)
+ for(const [i,r] of c.examples.entries()){
+  if(!r[1]||!r[2]||!r[1].slice(r[3],r[4])||![3,5].includes(r[5].length))throw Error('例句缺失 '+id+' '+i)
+ }
+ for(const src of [...c.examples.map(r=>r[5]),...c.gramEx.map(r=>r[2])]){
+  if(src.length===3){if(src[0]!==v||src[1]!==l-(v===0?l%2:0)||!row.lines[src[2]])throw Error('录音索引不符')
+  }else for(const accent of ['uk','us'])paths.add('audio/words/'+accent+'-more'+src[0]+'.mp3')
+ }
  for(const path of paths)if(!assets[path]){
   const bytes=readFileSync(path)
   assets[path]=[bytes.length,createHash('sha256').update(bytes).digest('hex')]
  }
  return [...paths]
 }))
-const js=['app','study','library','media','listening','playback','offline','controls'].map(f=>read(f+'.js')).join('\n;\n')
-const hash=createHash('sha256').update(raw+readings+british+clippings+supplement+js+JSON.stringify({assets,packs}))
+const js=['app','study','library','media','listening','playback','offline','learning','controls'].map(f=>read(f+'.js')).join('\n;\n')
+const hash=createHash('sha256').update(details+raw+readings+british+clippings+supplement+js+JSON.stringify({assets,packs}))
 for(const name of ['account.js','bootstrap.js','sw.js','style.css','page.template','cloud.js','auth-sdk.js','icon.svg','london.svg','voices.template'])hash.update(read(name))
 const version=hash.digest('hex').slice(0,10)
 const json=obj=>JSON.stringify(obj).replaceAll('<','\\u003c')

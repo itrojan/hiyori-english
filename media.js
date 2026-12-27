@@ -85,15 +85,15 @@ function start(items,i=0,options){
 function wordReading([v,l]){
  return books[v-1][l-1]?.reading||library.get(packKey(v-1,l-1))
 }
-function wordEntry(i,l=state.id){
- const lesson=course[l]
+function wordEntry(i,l=state.id,v=volume){
+ const lesson=books[v][l]
  const item={s:lesson.w[i][0],tag:'w'+i,word:i,dual:true}
  const clip=lesson.wordAudio?.[i]?.[state.accent]
  if(!clip){
   const d=lesson.voices?.[i]?.[state.accent]
   return d?{...item,src:'audio/dict/'+d.id+'.mp3',t:0,caption:voiceName(d)}:item
  }
- const code=volume+1+'-'+String(l+1).padStart(3,'0')
+ const code=v+1+'-'+String(l+1).padStart(3,'0')
  const src='audio/words/'+(state.accent?'us-':'uk-')+code+'.mp3'
  return {...item,src,t:clip[0]/100,end:clip[1]/100,caption:sourceCaption(sourceOf(clip),l)}
 }
@@ -163,6 +163,7 @@ function resumeRecording(){
  if(listening)return listening.rebuild('accent')
  const item=queue[at]
  if(!item?.dual)return
+ if(item.expand)return learn.changeAccent({hold:paused})
  const options={hold:paused}
  if(item.word!=null)return playWords(item.indices||[item.word],item.word,options)
  if(item.ref){
@@ -212,7 +213,7 @@ function playerBar(){
  const count=itemRepeats(queue[at])
  const progress=count>1?'<span class="pass">'+pass+'/'+count+' 遍</span>':''
  const options=btn('playback',icon('time',15)+'<span data-countdown>'+sleepLabel()+'</span>'+progress,'clockButton','播放设置与定时停止')
- player.innerHTML=`<div class="playingTitle"><div class="playerInfo"><small>${playerCaption()}</small>${options}${queue[at].dual?recordingSelector(queue[at].word!=null?'单词发音口音':'课文录音口音'):''}</div><b>${esc(blind||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
+ player.innerHTML=`<div class="playingTitle"><div class="playerInfo"><small>${playerCaption()}</small>${options}${queue[at].dual?recordingSelector(queue[at].word!=null?'单词发音口音':'课文录音口音'):''}</div><b>${esc(blind||queue[at]?.mask||state.tab===3&&exType===1?'听力练习':queue[at].s)}</b></div>
  <div class="transport">${ib('prev','prev','上一条')+ib('pause',paused?'play':'pause',paused?'继续':'暂停','playPause',17)+ib('next','next','下一条')}</div>
  <div class="playTools">${mode()}${speed()}${ib('stop','close','停止播放')}</div>`
  if(slider&&clipAudio)$('.playingTitle').append(slider)
@@ -243,7 +244,7 @@ function playItem({hold=false,seek:jumpTo}={}){
  const complete=()=>{
   if(token!==run||ended||paused||sleepExpired())return
   ended=true
-  const mode=sleepFor===-1?0:state.mode
+  const mode=sleepFor===-1?0:queue[at]?.repeatOne?2:state.mode
   const again=ordinaryPass<itemRepeats(entry)
   if(!again&&(queue.length===1&&mode!==2||mode===0&&at===queue.length-1))return stop()
   if(clipAudio)clipAudio.inGap=true
@@ -323,7 +324,7 @@ function advance(n,auto=false){
  }
  if(auto&&ordinaryPass<itemRepeats(queue[at])){ordinaryPass++;return playItem()}
  ordinaryPass=1
- const mode=sleepFor===-1?0:state.mode
+ const mode=sleepFor===-1?0:queue[at]?.repeatOne?2:state.mode
  if(auto&&mode===3)at=(at+1+Math.floor(Math.random()*(queue.length-1)))%queue.length
  else if(!auto||mode!==2)at=(at+n+queue.length)%queue.length
  playItem()
