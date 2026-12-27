@@ -180,10 +180,12 @@ const packs=books.map((book,v)=>book.map((c,l)=>{
 const js=['app','study','library','media','listening','playback','offline','learning','controls'].map(f=>read(f+'.js')).join('\n;\n')
 const hash=createHash('sha256').update(details+raw+readings+british+clippings+supplement+js+JSON.stringify({assets,packs}))
 for(const name of ['account.js','bootstrap.js','sw.js','style.css','page.template','cloud.js','auth-sdk.js','icon.svg','london.svg','voices.template'])hash.update(read(name))
+// Include changes to the browser-only preview in cache invalidation.
+hash.update(preview.toString())
 const version=hash.digest('hex').slice(0,10)
 const json=obj=>JSON.stringify(obj).replaceAll('<','\\u003c')
 writeFileSync('offline-index.json',json({build:version,assets,packs}))
-writeFileSync('release.json',json({build:version}))
+
 writeFileSync('voices.html',read('voices.template').replace('/*VOICE_INDEX*/',()=>json({files,coverage,total:books.flat().reduce((n,lesson)=>n+lesson.w.length,0)})))
 const gaps=coverage.filter(row=>!row[4]).map(([book,lesson,word,a])=>[book,lesson,word,['英音','美音'][a]].join('\t'))
 writeFileSync('voice-gaps.tsv',['\uFEFF册号\t课号\t单词\t待补口音',...gaps].join('\n')+'\n')
@@ -216,7 +218,74 @@ function html(css,code){
  return template.replace(/<link rel="stylesheet".+>/,()=>'<style>'+css+'</style>')+code+'</body></html>'
 }
 const prelude='const release='+json(version)+',books='+json(boot)+',ipa='+json(dict(ipa,first))+',american='+json(dict(american,first))
-writeFileSync('index.html',html(read('style.css'),script(prelude)+script(js)+script(read('cloud.js'))+script(read('bootstrap.js'))))
+// Put the preview before the large stylesheet, even on a slowly delivered
+// document. It is read-only, uses the existing first lesson, and makes no
+// additional request. The desktop client has the full course locally.
+function preview(){
+ const logo='data:image/svg+xml;base64,'+Buffer.from(read('icon.svg')).toString('base64')
+ const words=first[0].w.slice(0,9).map(w=>[w[0]+'  '+w[1],w[3]])
+ const lines=first[0].reading.lines.slice(0,8).map(r=>r.slice(0,2))
+ return `<style>
+ #quickStart{position:fixed;inset:0;z-index:100;overflow:auto;background:#f8f9f6;color:#193d36;padding:5vh 5vw;font:16px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
+ #quickStart[hidden],#quickStart [hidden]{display:none}
+ #quickStart section{margin:auto;max-width:660px;border-radius:18px;background:white;padding:22px;border:1px solid #dae8e1}
+ #quickStart b{display:flex;align-items:center;gap:10px;font-size:20px}
+ #quickStart p,#quickStart small{color:#4a665d;font-size:14px}
+ #quickStart small{display:block;margin-top:3px}
+ #quickStart div{border-top:1px solid #e7efe9;padding:10px 0}
+ #quickStart button{font:inherit;border:0;border-radius:10px;background:#eaf3ed;color:#14604c;padding:6px 16px;margin:0 10px 12px 0}
+ #quickStart button[aria-pressed=true]{background:#196652;color:white}
+ html.waitingArt body #banner{background-image:none!important}
+ </style><div id="quickStart" hidden><section><b><img width="44" height="44" src="${logo}" alt="">英语学习</b>
+ <p role="status">第 1 课 · Excuse me!　正在打开完整课堂…</p>
+ <article><button>课文</button><button>单词</button><main></main></article>
+ <footer hidden><p>网络较慢，正在继续加载。</p><button>重新载入</button></footer></section></div>`+
+ script(`;(()=>{
+ const box=document.getElementById('quickStart')
+ if(location.protocol==='tauri:'){box.remove();return}
+ document.documentElement.classList.add('waitingArt')
+ const article=box.querySelector('article'),list=box.querySelector('main')
+ const pairs=${json([lines,words])}
+ const label=box.querySelector('p')
+ let book=0,lesson=0
+ try{
+  book=JSON.parse(localStorage.getItem('english.current'))||0
+  lesson=JSON.parse(localStorage.getItem('english.v1.'+book))?.id||0
+  if(!Number.isInteger(book)||book<0||book>3||!Number.isInteger(lesson)||lesson<0){book=0;lesson=0}
+ }catch{}
+ if(book||lesson||location.hash==='#register'){
+  label.textContent=location.hash==='#register'?'正在打开注册页面…':'正在打开第 '+(book+1)+' 册 · 第 '+(lesson+1)+' 课…'
+  article.hidden=true
+ }else{
+  const tabs=article.querySelectorAll('button')
+  const show=i=>{
+   tabs.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
+   list.replaceChildren()
+   for(const [en,zh] of pairs[i]){
+    const row=document.createElement('div'),sub=document.createElement('small')
+    row.textContent=en;sub.textContent=zh;row.appendChild(sub);list.appendChild(row)
+   }
+  }
+  tabs.forEach((b,i)=>b.onclick=()=>{show(i);box.dataset.tab=i?'0':'1'})
+  show(new URLSearchParams(location.search).get('words')==='1'?1:0)
+ }
+ box.querySelector('footer button').onclick=()=>location.reload()
+ const t1=setTimeout(()=>{box.hidden=false},200)
+ const t2=setTimeout(()=>{box.querySelector('footer').hidden=false},9000)
+ window.finishPreview=()=>{
+  clearTimeout(t1);clearTimeout(t2)
+  const choice=box.dataset.tab;box.remove()
+  if(choice&&volume===0&&state.id===0&&state.tab!==+choice)go(0,0,+choice)
+  setTimeout(()=>document.documentElement.classList.remove('waitingArt'),2000)
+ }
+})()`)
+}
+
+const early=preview()
+const home=html(read('style.css'),script(prelude)+script(js)+script(read('cloud.js'))+script(read('bootstrap.js')))
+ .replace(/<style>([\s\S]*?)<\/style>([\s\S]*?)<body>/,(_,css,tail)=>tail+'<body>'+early+'<style>'+css+'</style>')
+writeFileSync('index.html',home)
+writeFileSync('release.json',json({build:version,htmlSha:createHash('sha256').update(home).digest('hex')}))
 if(process.argv.includes('--offline')){
  const uri=f=>'data:image/svg+xml;base64,'+Buffer.from(read(f)).toString('base64')
  const attachWords='if(window.HIYORI_LOCAL_BOOKS){const audioMap='+json(books.map(b=>b.map(({wordAudio,voices})=>({wordAudio,voices}))))+';books.forEach((b,v)=>b.forEach((l,i)=>Object.assign(l,audioMap[v][i])))}'

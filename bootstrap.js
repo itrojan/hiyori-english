@@ -1,4 +1,5 @@
 'use strict'
+window.finishPreview?.()
 // One background book at a time. A user-selected book can bypass this queue.
 // On macOS all files are local. Loading those in parallel does not use the network.
 const pending=new Set([0,1,2,3])
@@ -55,7 +56,7 @@ async function readBook(v,attempt){
  const tick=()=>{clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),20000+attempt*8000)}
  tick()
  try{
-  const res=await fetch(bookUrl(v)+(attempt?'&try='+attempt:''),{signal:ctl.signal,priority:v===volume?'high':'low'})
+  const res=await fetch(bookUrl(v)+(attempt?'&try='+attempt:''),{signal:ctl.signal,priority:'low',cache:attempt?'reload':'force-cache'})
   if(!res.ok||res.status===206)throw Error()
   let data
   if(res.body?.getReader){
@@ -72,10 +73,13 @@ async function readBook(v,attempt){
   return data
  }finally{clearTimeout(timer)}
 }
-function requestBook(v){
+function requestBook(v,priority){
  if(!pending.has(v))return Promise.resolve(true)
  if(flights.has(v))return flights.get(v)
- const waiting=retryResource(n=>readBook(v,n)).then(data=>{
+ // Start the selected lesson before the 1 MB+ volume on a slow
+ // connection. The book still starts if the byte range stalls.
+ const first=priority?Promise.race([priority,waitBriefly(5500)]):Promise.resolve()
+ const waiting=first.then(()=>retryResource(n=>readBook(v,n))).then(data=>{
   if(!data){failed.add(v);statusLine();return false}
   const redraw=v===volume&&C().loading
   books[v].splice(1,data.lessons.length,...data.lessons)
@@ -90,12 +94,12 @@ function requestBook(v){
 }
 async function loadSlice(v,l){
  const entry=books[v][l],span=entry?.span
- if(!span||!entry.loading||builtIn||!window.crypto?.subtle||navigator.serviceWorker?.controller)return false
+ if(!span||!entry.loading||builtIn||!window.crypto?.subtle||navigator.serviceWorker?.controller?.scriptURL?.includes('/sw.js'))return false
  const key=v+'-'+l
  if(slices.has(key))return slices.get(key)
  const item=(async()=>{
   const [start,end,sha]=span,ctl=new AbortController()
-  const timer=setTimeout(()=>ctl.abort(),10000)
+  const timer=setTimeout(()=>ctl.abort(),16000)
   try{
    const response=await fetch(bookUrl(v)+'&lesson='+l,{signal:ctl.signal,priority:'high',headers:{Range:'bytes='+start+'-'+end}})
    if(response.status!==206){ctl.abort();return false}
@@ -114,17 +118,22 @@ async function loadSlice(v,l){
 }
 window.prioritizeLesson=async(v,l)=>{
  statusLine()
- if(!pending.has(v)||failed.has(v))return
- const ready=requestBook(v)
- if(!books[v][l].loading||builtIn)return ready
+ if(!pending.has(v))return
+ if(failed.has(v)){
+  if(!navigator.onLine||!books[v][l].loading)return
+  failed.delete(v)
+ }
+ if(!books[v][l].loading||builtIn)return requestBook(v)
  const focus=async()=>{
   // The first volume uses the preceding lesson's reading for each even lesson.
   if(!v&&l%2&&books[v][l-1].loading)await loadSlice(v,l-1)
-  if(!v&&l%2&&books[v][l-1].loading)return ready
-  if(!await loadSlice(v,l))return ready
+  if(!v&&l%2&&books[v][l-1].loading)return false
+  if(!await loadSlice(v,l))return false
   if(pending.has(v))refreshBook(v,v===volume&&state.id===l)
+  return true
  }
- return Promise.race([ready,focus()])
+ const first=focus(),ready=requestBook(v,first)
+ return Promise.race([ready,first.then(ok=>ok||ready)])
 }
 async function drainBooks(){
  if(draining)return
@@ -141,8 +150,9 @@ async function drainBooks(){
 }
 async function loadCourse(){
  failed.clear();accountError=false
- window.prioritizeLesson(volume,state.id)
- drainBooks()
+ const begin=()=>{window.prioritizeLesson(volume,state.id);drainBooks()}
+ if(!builtIn&&location.hash==='#register'&&!account)setTimeout(begin,3000)
+ else begin()
  if(running||account)return
  running=true
  // Login and offline session recovery must not wait on unrelated books.
@@ -152,3 +162,16 @@ async function loadCourse(){
 }
 window.addEventListener('online',loadCourse)
 loadCourse()
+
+// Speed up later visits without installing the full offline library.
+// A manual offline installation always owns the scope once requested.
+;(()=>{
+ if(!/^https?:$/.test(location.protocol)||!window.isSecureContext||!navigator.serviceWorker)return
+ const sw=navigator.serviceWorker
+ const start=async()=>{
+  if(!navigator.onLine)return
+  const reg=await sw.getRegistration('/')
+  if(!reg)await sw.register('/home-worker.js',{scope:'/',updateViaCache:'none'})
+ }
+ window.addEventListener('load',()=>setTimeout(()=>start().catch(()=>{}),3500),{once:true})
+})()

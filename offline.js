@@ -259,7 +259,7 @@ const downloads=(()=>{
  document.addEventListener('visibilitychange',()=>{
   if(!document.hidden&&data&&!job)scan().then(()=>redraw()).catch(()=>{})
  })
- if(supported&&navigator.serviceWorker.controller){
+ if(supported&&navigator.serviceWorker.controller&&new URL(navigator.serviceWorker.controller.scriptURL).pathname==='/sw.js'){
   scan().catch(()=>{})
   if(!offline())ensureShell().catch(()=>{})
   // Some devices report Wi-Fi as online even if the site is unreachable.
@@ -279,7 +279,7 @@ const downloads=(()=>{
 ;(()=>{
  if(!downloads||typeof release==='undefined')return
  let next='',last=0,busy=false
- const describe=()=>next?'新版教材已就绪':busy?'正在检查…':'当前版本 '+release
+ const describe=()=>'当前版本 '+release+(next?' · 新版教材已就绪':busy?' · 正在检查…':'')
  function paint(){
   const note=$('#versionNote'),button=$('[data-do="webUpdate"]')
   if(note)note.textContent=describe()
@@ -290,7 +290,7 @@ const downloads=(()=>{
   if(next){
    if(!manual)return
    if(queue.length||recording)return toast('请先停止播放或跟读，再刷新更新')
-   location.reload();return
+   const url=new URL(location.href);url.searchParams.set('v',next);location.replace(url);return
   }
   if(!navigator.onLine)return manual&&toast('当前离线，联网后可检查更新')
   last=Date.now();busy=true;paint()
