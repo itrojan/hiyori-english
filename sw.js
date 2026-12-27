@@ -7,7 +7,7 @@ const shellPrefix='hiyori-english-shell-',shellName=shellPrefix+release
 const soundName='hiyori-english-audio-1'
 const versioned=name=>name+'?v='+release
 const core=['index.html','account.js','auth-sdk.js','offline-index.json',...[1,2,3,4].map(v=>'volume'+v+'.json')]
-const images=['icon.svg','london.svg','voices.html']
+const images=['icon.svg','london.svg','voices.html','voice-synthetic.tsv']
 const required=[...core.map(versioned),...images]
 
 async function installShell(){
