@@ -188,7 +188,8 @@ const boot=books.map((b,v)=>{
  return [b[0],...lessons.map(({en,zh})=>({en,zh,w:[],text:[],p:[],g:[],loading:true}))]
 })
 const script=s=>'<script>\n'+s.replace(/<\/script/gi,'<\\/script')+'\n</script>\n'
-const template=read('page.template').split('<script')[0].replace('<div id="banner">','<div id="loadState" role="status"></div><div id="banner">')
+const mark=read('icon.svg').trim().replace('width="1024" height="1024"','width="40" height="40" aria-hidden="true"')
+const template=read('page.template').split('<script')[0].replace('<!-- inline-brand -->',()=>mark).replace('href="icon.svg"','href="icon.svg?v='+version+'"').replace('<div id="banner">','<div id="loadState" role="status"></div><div id="banner">')
 function html(css,code){
  return template.replace(/<link rel="stylesheet".+>/,()=>'<style>'+css+'</style>')+code+'</body></html>'
 }
@@ -198,7 +199,7 @@ if(process.argv.includes('--offline')){
  const uri=f=>'data:image/svg+xml;base64,'+Buffer.from(read(f)).toString('base64')
  const attachWords='if(window.HIYORI_LOCAL_BOOKS){const audioMap='+json(books.map(b=>b.map(({wordAudio,voices})=>({wordAudio,voices}))))+';books.forEach((b,v)=>b.forEach((l,i)=>Object.assign(l,audioMap[v][i])))}'
  const page=html(read('style.css').replace('url(london.svg)','url('+uri('london.svg')+')')+'\n.accountBtn{display:none!important}',script(raw+';'+attachWords)+script(js))
- writeFileSync('../英语学习-四册离线版.html',page.replace('href="icon.svg"','href="'+uri('icon.svg')+'"'))
+ writeFileSync('../英语学习-四册离线版.html',page.replace('href="icon.svg?v='+version+'"','href="'+uri('icon.svg')+'"'))
 }
 console.log(version)
 

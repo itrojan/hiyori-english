@@ -25,8 +25,8 @@ function textPage(){
 }
 function grammarPage(){
  return `<div class="tools"><div><strong>语法与常用表达</strong></div><div>${btn('phrases',icon('down',16)+'短语搭配 '+C().p.length,'outline')}</div></div>
- <div class="sheet">${C().g.map(([name,def,pattern,usage],i)=>`<article><h3><small>${pad(i+1)}</small>${esc(name)}</h3><p>${esc(def)}</p><div class="pattern">${esc(pattern)}</div><p>${esc(usage)}</p></article>`).join('')}</div>
- <h3 id="phrases">短语搭配</h3><div class="sheet">${C().p.map(([p,u],i)=>`<div class="phrase">${speak('phrase:'+i,p)}<div><strong lang="en">${esc(p)}</strong><div class="sub">${esc(u)}</div></div></div>`).join('')}</div>`
+ <div class="sheet">${C().g.map(([name,def,pattern,usage],i)=>`<article id="grammar-${i}"><h3><small>${pad(i+1)}</small>${esc(name)}</h3><p>${esc(def)}</p><div class="pattern">${esc(pattern)}</div><p>${esc(usage)}</p></article>`).join('')}</div>
+ <h3 id="phrases">短语搭配</h3><div class="sheet">${C().p.map(([p,u],i)=>`<div class="phrase" id="phrase-${i}">${speak('phrase:'+i,p)}<div><strong lang="en">${esc(p)}</strong><div class="sub">${esc(u)}</div></div></div>`).join('')}</div>`
 }
 function resetPractice(){practice=card=quiz=null;parts=[];exNo=0}
 const exTypes=['选词填空','听写','连词成句','中译英']

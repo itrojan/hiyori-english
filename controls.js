@@ -1,7 +1,7 @@
 
 'use strict'
 function search(){
- modal('搜索四册','<input class="query" type="search" aria-label="搜索四册" placeholder="输入英文、中文或课号…"><div id="results"></div>')
+ modal('搜索四册','<input class="query" type="search" aria-label="搜索四册" placeholder="搜索课号、单词、课文、语法或短语…"><div id="results"></div>')
  const input=$('.query');input.focus()
  input.oninput=()=>{
   const q=input.value.toLowerCase().trim()
@@ -15,10 +15,13 @@ function search(){
    c.w.forEach(([w,,,m],i)=>{if(match(w,m))add(v,l,0,'word',i,w,m)})
    if(v!==0||l%2===0)packed(v,l)?.lines.forEach(([s,z],i)=>{if(match(s,z))add(v,l,1,'book',i,s,z)})
    c.text.forEach(([s,z],i)=>{if(match(s,z))add(v,l,1,'sent',i,s,z)})
-   c.p.forEach(([p,u],i)=>{if(match(p))add(v,l,2,'phrases',i,p,u)})
+   c.g.forEach(([name,def,pattern,usage],i)=>{
+    if(match(name,def,pattern,usage))add(v,l,2,'grammar',i,name,[pattern,def,usage].find(s=>match(s))||pattern)
+   })
+   c.p.forEach(([p,u],i)=>{if(match(p,u))add(v,l,2,'phrase',i,p,u)})
   }))
   $('#results').innerHTML=(q?'<p>共 '+result.length+' 项'+(result.length>100?'，显示前 100 项':'')+'</p>':'<p>当前册目录</p>')+
-   result.sort((a,b)=>Number(b.e)-Number(a.e)).slice(0,100).map(o=>btn(['hit',o.v,o.l,o.t,o.type,o.i].join(':'),`<span><b>${esc(o.en)}</b><br>${esc(o.zh)}</span><small>${titles[o.v]} · ${o.l+1} 课${o.type==='book'?' · 教材':''}</small>`,'hit')).join('')
+   result.sort((a,b)=>Number(b.e)-Number(a.e)).slice(0,100).map(o=>btn(['hit',o.v,o.l,o.t,o.type,o.i].join(':'),`<span><b>${esc(o.en)}</b><br>${esc(o.zh)}</span><small>${titles[o.v]} · ${o.l+1} 课${{book:' · 教材',grammar:' · 语法',phrase:' · 短语'}[o.type]||''}</small>`,'hit')).join('')
  }
  input.oninput()
 }
@@ -110,7 +113,7 @@ document.addEventListener('click',e=>{
  case 'hit':scope=filter=0;if(type==='lesson'&&z==='1')return useLibrary(i,Number(y))
   if(type==='book')return useLibrary(i,Number(y),'sent-'+idx)
   if(type==='sent'){packOn=false;const m=resources.get(i+'-'+y);if(m)m.on=false}
-  return go(i,Number(y),Number(z),type==='phrases'?type:type+'-'+idx)
+  return go(i,Number(y),Number(z),type+'-'+idx)
  case 'favorites':return collection()
  case 'collection':return collection(x)
  case 'stats':return progress()
@@ -161,7 +164,11 @@ panel.addEventListener('click',e=>{if(e.target===panel&&!(e.clientX>=panel.getBo
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')document.body.classList.remove('navopen')
  if(e.target.matches('input,textarea,select')||panel.open)return
- if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}
+ if(e.metaKey||e.ctrlKey||e.altKey){
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search()}
+  return
+ }
+ if(e.repeat)return
  if(e.code==='Space'&&queue.length){e.preventDefault();pause()}
  if(/^[1-4]$/.test(e.key))$('[data-do="quiz:'+(+e.key-1)+'"],[data-do="pick:'+(+e.key-1)+'"]')?.click()
 })

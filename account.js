@@ -404,6 +404,11 @@ auth=new HiyoriAuth.AuthClient({
 auth.onAuthStateChange((event,session)=>{
  if(event==='INITIAL_SESSION'&&!session&&!navigator.onLine&&loadJSON(loginKey)?.user?.id===user?.id)return
  if(['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT','TOKEN_REFRESHED'].includes(event))changeUser(session)
+ if(event==='INITIAL_SESSION'&&/^https?:$/.test(location.protocol)&&location.hash==='#register'&&!panel.open){
+  history.replaceState(null,'',location.pathname+location.search)
+  if(session)myPage()
+  else loginForm(true)
+ }
 })
 window.addEventListener('online',()=>sync())
 window.addEventListener('offline',()=>{if(user){status='离线，进度暂存本机';paint()}})

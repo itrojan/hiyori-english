@@ -86,7 +86,7 @@ function header(){
  document.body.classList.toggle('large',state.large)
  $('#menu').innerHTML=icon('menu',23)
  $('#shelf').innerHTML=titles.map((a,v)=>`<button data-do="vol:${v}" aria-pressed="${v===volume}">${a}</button>`).join('')+choices('vol',titles,volume,'切换教材')
- $('#headtools').innerHTML=btn('search',icon('search')+'<span>搜索单词、课文…</span><kbd>⌘ K</kbd>','search','搜索四册')+btn('favorites',icon('star',19)+'<span>我的收藏</span>','favorites','我的收藏')+ib('settings','gear','学习设置','',21)+btn('account',icon('person',18)+'<span>登录</span>','accountBtn','登录与学习账号')
+ $('#headtools').innerHTML=btn('search',icon('search')+'<span>搜索四册内容…</span><kbd>⌘ K</kbd>','search','搜索四册')+btn('favorites',icon('star',19)+'<span>我的收藏</span>','favorites','我的收藏')+ib('settings','gear','学习设置','',21)+btn('account',icon('person',18)+'<span>登录</span>','accountBtn','登录与学习账号')
  account?.paint()
 }
 function stats(){
