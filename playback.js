@@ -108,7 +108,8 @@ async function resumeLast(){
  if(!p)return showResume()
  if(books[p.v][p.l].loading){
   const token=run
-  await loadingBooks[p.v]
+  if(window.prioritizeLesson)await window.prioritizeLesson(p.v,p.l)
+  else await loadingBooks[p.v]
   if(token!==run)return
   if(books[p.v][p.l].loading)return toast('教材尚未加载，请检查网络后重试')
  }
@@ -164,3 +165,31 @@ function createHistory(kind){
   }
  }
 }
+
+// The menu bar, mini window and keyboard all control the same lesson queue.
+function transportCommand(action){
+ if(action==='stop')return stop()
+ if(recording)return toast('请先结束跟读录音')
+ if(action==='prev'||action==='next')return queue.length?advance(action==='prev'?-1:1):toast('请先播放课文或单词')
+ if(queue.length){
+  if(action==='toggle'||action==='play'&&paused||action==='pause'&&!paused)return pause()
+  return
+ }
+ if(!['play','toggle'].includes(action)||C().loading)return
+ if(bookmark())return resumeLast()
+ if(state.tab>1)go(volume,state.id,1)
+ playAll()
+}
+function playerSummary(){
+ const entry=queue[at],conceal=blind||state.tab===3&&exType===1
+ return {title:conceal?'听力练习':entry?.s||C().en,
+  lesson:titles[volume]+' · 第 '+(state.id+1)+' 课 · '+(state.accent?'美音':'英音'),
+  counter:entry?(at+1)+' / '+queue.length:bookmark()?'继续听':'准备播放',
+  active:!!entry,playing:!!entry&&!paused}
+}
+document.addEventListener('keydown',event=>{
+ if((!event.metaKey&&!event.ctrlKey)||!event.shiftKey||event.altKey||panel.open||
+    event.target.closest('input,select,textarea,[contenteditable]'))return
+ const key={KeyP:'toggle',ArrowLeft:'prev',ArrowRight:'next'}[event.code]
+ if(key){event.preventDefault();if(!event.repeat)transportCommand(key)}
+})

@@ -1,13 +1,19 @@
-
 'use strict'
-// The first lesson of every volume lives in the document. Fetch each remaining
-// volume independently so a slow request does not block reading or playback.
+// One background book at a time. A user-selected book can bypass this queue.
+// On macOS all files are local. Loading those in parallel does not use the network.
 const pending=new Set([0,1,2,3])
 const loader=$('#loadState')
-let running=false
+const builtIn=location.protocol==='tauri:'
+const flights=new Map(),slices=new Map()
+let running=false,draining=false,failed=new Set(),accountError=false
+const bookUrl=v=>'volume'+(v+1)+'.json?v='+release
+const waitBriefly=ms=>new Promise(ok=>setTimeout(ok,ms))
 async function retryResource(fetchOne){
  for(let round=0;round<3;round++){
-  try{return await fetchOne(round)}catch{if(round===2)return false}
+  try{return await fetchOne(round)}catch{
+   if(round===2||(!navigator.onLine&&!builtIn))return false
+   await waitBriefly(350*(round+1))
+  }
  }
 }
 function script(name){
@@ -18,44 +24,131 @@ function script(name){
   document.head.append(el)
  }))
 }
-async function loadVolume(v){
- const data=await retryResource(async attempt=>{
-  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),(12+attempt*9)*1000)
-  try{
-   const res=await fetch('volume'+(v+1)+'.json?v='+release+(attempt?'&try='+attempt:''),{signal:ctl.signal})
-   if(!res.ok)throw Error()
-   const data=await res.json()
-   if(data.build!==release||data.lessons.length!==books[v].length-1)throw Error()
-   return data
-  }finally{clearTimeout(timer)}
- })
- if(!data)return
- books[v].splice(1,data.lessons.length,...data.lessons)
- Object.assign(ipa,data.uk);Object.assign(american,data.us)
+function statusLine(){
+ const waiting=C().loading
+ const retry=failed.size||accountError
+ const text=failed.has(volume)&&waiting?'本册暂时无法加载。':waiting?'优先加载本课，首课可直接学习。':
+  failed.size?'部分教材待重试，已打开的课程仍可学习。':accountError?'账号连接暂不可用。':''
+ loader.innerHTML=text+(retry?' <button id="retryCourse">重试</button>':'')
+ const btn=$('#retryCourse')
+ if(btn)btn.onclick=loadCourse
+}
+function refreshBook(v,redraw){
  bookWords[v]=indexBook(books[v],v)
- pending.delete(v)
  if(v===volume){
   all=bookWords[v]
-  if(state.id!==0){resetPractice();render();showCurrent()}
+  if(redraw&&!C().loading){resetPractice();render();showCurrent()}
  }
  if(panel.open&&$('.query'))$('.query').oninput()
+ const list=panel.open&&panel.querySelector('[data-collection]')
+ if(list){
+  const top=panel.querySelector('.modalbody').scrollTop
+  collection(list.dataset.collection)
+  panel.querySelector('.modalbody').scrollTop=top
+ }
+ statusLine()
+}
+// A large file can take minutes on a train. Reset the deadline on progress.
+async function readBook(v,attempt){
+ const ctl=new AbortController()
+ let timer
+ const tick=()=>{clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),20000+attempt*8000)}
+ tick()
+ try{
+  const res=await fetch(bookUrl(v)+(attempt?'&try='+attempt:''),{signal:ctl.signal,priority:v===volume?'high':'low'})
+  if(!res.ok||res.status===206)throw Error()
+  let data
+  if(res.body?.getReader){
+   const stream=res.body.getReader(),decode=new TextDecoder()
+   let text=''
+   for(;;){
+    const {done,value}=await stream.read()
+    if(done)break
+    tick();text+=decode.decode(value,{stream:true})
+   }
+   data=JSON.parse(text+decode.decode())
+  }else data=await res.json()
+  if(data.build!==release||data.lessons.length!==books[v].length-1)throw Error()
+  return data
+ }finally{clearTimeout(timer)}
+}
+function requestBook(v){
+ if(!pending.has(v))return Promise.resolve(true)
+ if(flights.has(v))return flights.get(v)
+ const waiting=retryResource(n=>readBook(v,n)).then(data=>{
+  if(!data){failed.add(v);statusLine();return false}
+  const redraw=v===volume&&C().loading
+  books[v].splice(1,data.lessons.length,...data.lessons)
+  Object.assign(ipa,data.uk);Object.assign(american,data.us)
+  pending.delete(v);failed.delete(v)
+  refreshBook(v,redraw)
+  return true
+ }).finally(()=>flights.delete(v))
+ flights.set(v,waiting)
+ loadingBooks[v]=waiting
+ return waiting
+}
+async function loadSlice(v,l){
+ const entry=books[v][l],span=entry?.span
+ if(!span||!entry.loading||builtIn||!window.crypto?.subtle||navigator.serviceWorker?.controller)return false
+ const key=v+'-'+l
+ if(slices.has(key))return slices.get(key)
+ const item=(async()=>{
+  const [start,end,sha]=span,ctl=new AbortController()
+  const timer=setTimeout(()=>ctl.abort(),10000)
+  try{
+   const response=await fetch(bookUrl(v)+'&lesson='+l,{signal:ctl.signal,priority:'high',headers:{Range:'bytes='+start+'-'+end}})
+   if(response.status!==206){ctl.abort();return false}
+   const raw=await response.arrayBuffer()
+   if(raw.byteLength!==end-start+1)return false
+   const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',raw))
+   if(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')!==sha)return false
+   const lesson=JSON.parse(new TextDecoder().decode(raw))
+   if(entry!==books[v][l])return false
+   books[v][l]=lesson
+   return true
+  }catch{return false}finally{clearTimeout(timer)}
+ })().finally(()=>slices.delete(key))
+ slices.set(key,item)
+ return item
+}
+window.prioritizeLesson=async(v,l)=>{
+ statusLine()
+ if(!pending.has(v)||failed.has(v))return
+ const ready=requestBook(v)
+ if(!books[v][l].loading||builtIn)return ready
+ const focus=async()=>{
+  // The first volume uses the preceding lesson's reading for each even lesson.
+  if(!v&&l%2&&books[v][l-1].loading)await loadSlice(v,l-1)
+  if(!v&&l%2&&books[v][l-1].loading)return ready
+  if(!await loadSlice(v,l))return ready
+  if(pending.has(v))refreshBook(v,v===volume&&state.id===l)
+ }
+ return Promise.race([ready,focus()])
+}
+async function drainBooks(){
+ if(draining)return
+ draining=true
+ try{
+  if(builtIn){await Promise.all([...pending].map(requestBook));return}
+  while(pending.size){
+   const v=[volume,...pending].find(n=>pending.has(n)&&!failed.has(n))
+   if(v===undefined)break
+   await requestBook(v)
+   if(pending.size)await waitBriefly(navigator.connection?.saveData?1000:70)
+  }
+ }finally{draining=false;statusLine()}
 }
 async function loadCourse(){
+ failed.clear();accountError=false
+ window.prioritizeLesson(volume,state.id)
+ drainBooks()
  if(running||account)return
  running=true
- loader.textContent=''
- if(C().loading)loader.textContent='正在加载教材，首课可直接学习。'
- const sdk=window.HiyoriAuth||script('auth-sdk')
- await Promise.all([...pending].map(v=>loadingBooks[v]=loadVolume(v)))
- if(pending.size)loader.innerHTML='部分课程暂未加载，已打开的课程可继续学习。<button id="retryCourse">重新加载</button>'
- else {
-  loader.textContent=''
-  if(await sdk&&window.HiyoriAuth&&await script('account')&&account){running=false;return}
-  loader.innerHTML='账号服务暂未连接，当前为游客模式。<button id="retryCourse">重新连接</button>'
- }
- running=false
- $('#retryCourse').onclick=loadCourse
+ // Login and offline session recovery must not wait on unrelated books.
+ try{
+  if(!(window.HiyoriAuth||await script('auth-sdk'))||!window.HiyoriAuth||!await script('account')||!account)accountError=true
+ }finally{running=false;statusLine()}
 }
 window.addEventListener('online',loadCourse)
 loadCourse()
-

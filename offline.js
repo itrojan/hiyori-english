@@ -274,3 +274,42 @@ const downloads=(()=>{
  }
  return {button,has,indicators,missing}
 })()
+
+// Keep old tabs usable while an update propagates. No forced reload mid-lesson.
+;(()=>{
+ if(!downloads||typeof release==='undefined')return
+ let next='',last=0,busy=false
+ const describe=()=>next?'新版教材已就绪':busy?'正在检查…':'当前版本 '+release
+ function paint(){
+  const note=$('#versionNote'),button=$('[data-do="webUpdate"]')
+  if(note)note.textContent=describe()
+  if(button)button.textContent=next?'刷新更新':'检查更新'
+ }
+ async function check(manual=false){
+  if(busy||!manual&&(document.hidden||!navigator.onLine||Date.now()-last<900000))return
+  if(next){
+   if(!manual)return
+   if(queue.length||recording)return toast('请先停止播放或跟读，再刷新更新')
+   location.reload();return
+  }
+  if(!navigator.onLine)return manual&&toast('当前离线，联网后可检查更新')
+  last=Date.now();busy=true;paint()
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000)
+  try{
+   const res=await fetch('release.json?t='+Math.floor(last/60000),{cache:'no-store',signal:abort.signal})
+   const data=await res.json()
+   if(!res.ok||!/^[a-f0-9]{10}$/.test(data.build))throw Error()
+   if(data.build!==release){
+    next=data.build
+    toast('有新版教材，可在学习设置中刷新')
+   }else if(manual)toast('已是最新版')
+  }catch{if(manual)toast('暂时无法检查，请稍后重试')}
+  finally{clearTimeout(timer);busy=false;paint()}
+ }
+ downloads.settings=()=>'<div class="setting"><span id="versionNote">'+describe()+'</span>'+btn('webUpdate',next?'刷新更新':'检查更新','outline')+'</div>'
+ document.addEventListener('click',e=>{if(e.target.closest('[data-do="webUpdate"]'))check(true)})
+ document.addEventListener('visibilitychange',()=>check())
+ window.addEventListener('online',()=>{last=0;check()})
+ last=Date.now()
+ setInterval(()=>check(),900000)
+})()

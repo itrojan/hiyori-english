@@ -29,7 +29,8 @@ function unpack(d){
   const prefix=i+'.work.'
   s.work=cleanWork(Object.fromEntries(Object.entries(d).filter(([k])=>k.startsWith(prefix)).map(([k,v])=>[k.slice(prefix.length),v])))
   for(const k of types){
-   const choices=k==='done'?book.map((_,j)=>j):bookWords[i].map(o=>o.key)
+   // Preserve flags for books still streaming in the background.
+   const choices=k==='done'?book.map((_,j)=>j):book.flatMap((c,l)=>Array.from({length:c.count??c.w.length},(_,n)=>l+'-'+n))
    s[k]=choices.filter(key=>d[i+'.'+k+'.'+key]===true)
   }
   for(const [k,allowed] of Object.entries({speed:rates,gap:gaps,mode:[0,1,2,3],continuous:[true,false],repeats:repeatCounts,hide:[true,false],large:[true,false],accent:[0,1],showIPA:[true,false]}))

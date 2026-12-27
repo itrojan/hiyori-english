@@ -109,6 +109,7 @@ function courseHead(){
 function render(){
  header();catalog();showResume()
  if(C().loading){
+  window.prioritizeLesson?.(volume,state.id)
   $('#banner').innerHTML='<div class="title"><h1>'+esc(C().en)+'</h1><div class="translation">'+esc(C().zh)+'</div></div>'
   $('#tabs').innerHTML=$('#turn').innerHTML=''
   $('#content').innerHTML='<div class="empty">正在载入本课… '+btn('first','先学本册第一课','green')+'</div>'
@@ -127,6 +128,7 @@ function go(v,l,t,target){
  closePanel();stop();cancelMic();document.body.classList.remove('navopen')
  const change=v!==volume||l!==state.id
  volume=v;course=books[v];all=bookWords[v];state=states[v];state.id=l;state.tab=t
+ if(!C().loading)window.prioritizeLesson?.(v,l)
  if(change){scope=filter=0;expanded.clear()}
  blind=false;expanded.add(uid());resetPractice()
  save();render();showCurrent();window.scrollTo(0,0)

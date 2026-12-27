@@ -171,6 +171,7 @@ for(const name of ['account.js','bootstrap.js','sw.js','style.css','page.templat
 const version=hash.digest('hex').slice(0,10)
 const json=obj=>JSON.stringify(obj).replaceAll('<','\\u003c')
 writeFileSync('offline-index.json',json({build:version,assets,packs}))
+writeFileSync('release.json',json({build:version}))
 writeFileSync('voices.html',read('voices.template').replace('/*VOICE_INDEX*/',()=>json({files,coverage,total:books.flat().reduce((n,lesson)=>n+lesson.w.length,0)})))
 const gaps=coverage.filter(row=>!row[4]).map(([book,lesson,word,a])=>[book,lesson,word,['英音','美音'][a]].join('\t'))
 writeFileSync('voice-gaps.tsv',['\uFEFF册号\t课号\t单词\t待补口音',...gaps].join('\n')+'\n')
@@ -184,8 +185,17 @@ function dict(tbl,rows){
 const first=books.map(b=>b[0])
 const boot=books.map((b,v)=>{
  const lessons=b.slice(1)
- writeFileSync('volume'+(v+1)+'.json',json({build:version,lessons,uk:dict(ipa,lessons),us:dict(american,lessons)}))
- return [b[0],...lessons.map(({en,zh})=>({en,zh,w:[],text:[],p:[],g:[],loading:true}))]
+ const raw=json({build:version,lessons,uk:dict(ipa,lessons),us:dict(american,lessons)})
+ writeFileSync('volume'+(v+1)+'.json',raw)
+ // The small directory lets a slow connection read one authenticated lesson
+ // with an HTTP byte range before the rest of the book arrives.
+ let pos=Buffer.byteLength(raw.slice(0,raw.indexOf('"lessons":[')+11))
+ return [b[0],...lessons.map(c=>{
+  const text=json(c),start=pos
+  pos+=Buffer.byteLength(text)+1
+  return {en:c.en,zh:c.zh,w:[],text:[],p:[],g:[],loading:true,count:c.w.length,
+   span:[start,pos-2,createHash('sha256').update(text).digest('hex')]}
+ })]
 })
 const script=s=>'<script>\n'+s.replace(/<\/script/gi,'<\\/script')+'\n</script>\n'
 const mark=read('icon.svg').trim().replace('width="1024" height="1024"','width="40" height="40" aria-hidden="true"')
